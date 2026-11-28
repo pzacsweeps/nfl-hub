@@ -7,10 +7,11 @@
 <meta property="og:title" content="NFL 2026 Hub">
 <meta property="og:description" content="Schedule, injuries, matchups, prop checks and player cards vs defence-vs-position ranks. By @PZACSweeps.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>NFL 2026 Hub</title>
+<title>NFL Hub</title>
+<link rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: stadium-scoreboard band (yard-line texture, NFL blue) with a red/white rule over a black field; four views switched by slanted broadcast tabs; square edges everywhere, slants mark anything you can press. Single dark look by design. */
 :root{
@@ -236,25 +237,101 @@ tr.venue td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 .plog td.hit{background:color-mix(in srgb,var(--win) 14%,transparent)}
 .plog td.miss{background:color-mix(in srgb,var(--loss) 12%,transparent)}
 .prop-out{font:700 16px var(--mono);padding:0 16px 14px}
+
+/* ===== NBA-hub look (shared with the EuroLeague / NBA hubs), NFL blue + red ===== */
+:root{
+  --bg:#0a0c10; --surface:#151922; --surface-2:#11141b; --line:#232937; --line-2:#2d3546;
+  --fg:#f2f4f8; --muted:#8d97ab; --navy:#0c1430;
+  --gold:#3e6fe0; --gold-ink:#7aa0f7; --red:#e23a4e; --clay:#e23a4e;
+  --win:#1fc46b; --loss:#ff4d5e;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:Inter,system-ui,sans-serif;
+  --slant:inset(0 round 8px); --slant-sm:inset(0 round 6px);
+}
+body{font-size:14px;-webkit-font-smoothing:antialiased}
+body::before{background:var(--bg)}
+.top{background:linear-gradient(180deg,#0c1430 0%,var(--bg) 100%);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;flex-wrap:wrap}
+.brand{flex-direction:row;align-items:center;gap:12px}
+.logo{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;flex:0 0 38px}
+.brand h1{font:800 26px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.brand h1 span{color:var(--red)}
+.status{gap:8px;margin-top:3px}
+.chip,.chip + .chip{background:none;clip-path:none;padding:0;margin:0;font:400 12px var(--font);text-transform:none;letter-spacing:0;color:var(--muted)}
+.chip + .chip::before{content:"·";margin-right:8px}
+.tabs{gap:4px;padding-top:4px;margin-top:4px}
+.tab,.tab[aria-selected="true"]{clip-path:none;background:none;font:600 14px var(--font);text-transform:none;letter-spacing:.01em;color:var(--muted);padding:12px 16px 13px;border-bottom:3px solid transparent;border-radius:0}
+.tab:hover{background:none;color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--red)}
+main{padding-block:20px 40px}
+.view-head h2{font:700 24px/1 var(--display);letter-spacing:.05em}
+.field label{font:600 11px var(--font);letter-spacing:.06em}
+select,input[type=search],input[type=number]{font:500 14px var(--font);background-color:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;min-height:38px}
+select{padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%238d97ab'/%3E%3C/svg%3E")}
+select:hover,input[type=search]:hover{border-color:var(--line-2)}
+select:focus,input[type=search]:focus,input[type=number]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--line-2)}
+.btn{font:600 14px var(--font);background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;clip-path:none;min-height:38px}
+.btn:hover{background:var(--surface-2);border-color:var(--gold);color:var(--fg)}
+.seg{gap:0;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.seg button{clip-path:none;font:600 13px var(--font);text-transform:none;letter-spacing:0;background:var(--surface-2);padding:8px 14px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#fff}
+.pills{gap:6px}
+.pills button{clip-path:none;border-radius:999px;font:600 12px var(--font);border:1px solid var(--line);background:var(--surface-2);padding:6px 12px}
+.pills button[aria-pressed="true"]{background:rgba(62,111,224,.14);border-color:var(--gold);color:var(--fg)}
+.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-h{padding:14px 16px}
+.panel-h h3{font:700 18px var(--display);letter-spacing:.05em}
+.panel-h h3::before{display:none}
+.panel-h .sub{font:400 12px var(--font);color:var(--dim,#5d667a)}
+th{font:600 11px var(--font);letter-spacing:.05em;border-bottom:1px solid var(--line);background:var(--surface-2)}
+tbody tr:nth-child(even) td{background:none}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.rk{border-radius:4px;font:600 12px var(--font)}
+.edge{border-radius:4px;font:600 13px var(--font)}
+.game{border-radius:12px;border-left:1px solid var(--line)}
+.game .meta{font:600 11px var(--font);letter-spacing:.04em;border-bottom:1px solid var(--line)}
+.sc{font:700 22px/1 var(--display)}
+.st{border-radius:4px;font:700 10px var(--font);letter-spacing:.04em;padding:3px 7px}
+.inj-team td{background:var(--surface-2);font:700 16px var(--display);letter-spacing:.05em}
+.vs-head .vs{clip-path:none;background:none;color:var(--gold);font:800 24px var(--display)}
+.vs-head .big{font:700 24px/1 var(--display);letter-spacing:.03em}
+.vs-head .rec{font:500 12px var(--font);letter-spacing:0}
+.ph .pos{border-radius:6px;font:700 16px/1 var(--display);background:var(--gold)}
+.ph h3{font:700 32px/1 var(--display);letter-spacing:.03em}
+.statline .kv span:last-child{font:700 24px/1 var(--display)}
+.kv span:first-child{font:600 11px var(--font);letter-spacing:.05em}
+.kpi{border-radius:8px;border:1px solid var(--line);border-left-width:3px}
+.kpi b{font:700 22px/1.1 var(--display)}
+.kpi span{font:600 10px var(--font);letter-spacing:.05em}
+.kpi i{font:400 11px var(--font)}
+.dvp-cell{border-radius:8px}
+.upd{border-radius:6px;overflow:hidden;font:500 12px var(--font)!important}
+.upd::before{clip-path:none;font:700 12px var(--display);padding:4px 10px}
+.legend{font:500 12px var(--font);text-transform:none;letter-spacing:0}
+.ramp{border-radius:3px;clip-path:none}
+.prop-out{font:600 14px var(--font)}
+footer{border-top:1px solid var(--line);box-shadow:none}
+footer .wrap{font:400 12px var(--font);letter-spacing:0;padding-block:16px 24px}
+footer .unoff{color:var(--dim,#5d667a)}
+@media (max-width:600px){.status{flex-direction:column;gap:0}.chip + .chip::before{display:none}.tabs{width:100%}.tab,.tab[aria-selected="true"]{flex:1;padding:11px 4px 12px;font-size:13px;white-space:nowrap}}
 </style>
 </head>
 <body>
 
 
-<div class="mast"><div class="wrap">
+<header class="top"><div class="wrap top-in">
   <div class="brand">
-    <h1>NFL 2026 <span>Hub</span></h1>
+    <img class="logo" src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" width="38" height="38">
+    <div><h1>NFL <span>Hub</span></h1><div class="status" id="status"></div></div>
   </div>
-  <div class="status" id="status"></div>
-</div></div>
-<div class="tabs-band"><div class="wrap">
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-v="schedule" id="tab-schedule">Schedule &amp; Results</button>
-    <button class="tab" role="tab" data-v="injuries" id="tab-injuries">Injury Report</button>
+    <button class="tab" role="tab" data-v="schedule" id="tab-schedule">Schedule</button>
+    <button class="tab" role="tab" data-v="injuries" id="tab-injuries">Injuries</button>
     <button class="tab" role="tab" data-v="matchup" id="tab-matchup">Matchup</button>
     <button class="tab" role="tab" data-v="player" id="tab-player">Player Card</button>
   </div>
-</div></div>
+</div></header>
 
 <main class="wrap">
   <!-- SCHEDULE -->
@@ -333,6 +410,7 @@ tr.venue td{background:color-mix(in srgb,var(--gold) 7%,transparent)}
 </main>
 <footer><div class="wrap">
   <span>Built by <b>PZAC Sweeps</b> · X <b>@PZACSweeps</b> · TikTok <b>@pzac6</b></span>
+  <span class="unoff">Unofficial fan site, not affiliated with the NFL or ESPN.</span>
   <span id="foot-src"></span>
 </div></footer>
 
@@ -405,7 +483,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{sho
 /* ---------- header ---------- */
 const totalInj=D.teams.reduce((n,t)=>n+t.injuries.length,0);
 $("#inj-upd").textContent=D.injUpdated;
-$("#status").innerHTML=`<span class="chip">Results through <b>Week ${D.lastWeek}</b></span><span class="chip">Injuries updated <b>${esc(D.injUpdatedShort)}</b></span>`;
+$("#status").innerHTML=`<span class="chip">2026 season · through Week ${D.lastWeek}</span><span class="chip">injuries ${esc(D.injUpdatedShort)}</span>`;
 $("#foot-src").textContent=`Data: ${D.source} · season-to-date per-game averages`;
 
 /* ================= SCHEDULE ================= */
@@ -653,7 +731,7 @@ function propPanel(p){
      const vs=p.games.filter(g=>{const rr=D.dvp[g.opp]?.rank[dk];return rr!=null&&Math.abs(rr-r)<=6}).map(g=>pval(g,pp.stat));
      return{r,dk,h:vs.filter(v=>v>line).length,n:vs.length}})():null;
   const lab=PSTATS[p.pos].find(x=>x[0]===pp.stat)[1];
-  return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3><span class="sub">pick a stat and the bookie's line · ticks in the game log show each game against it · below: what the defence allowed</span></div>
+  return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3><span class="sub">pick a stat and the bookie's line · ticks in the game log show each game against it · defence comparison under the game log</span></div>
     <div class="prop-in">
       <div class="field"><label for="pp-stat">Stat</label><select id="pp-stat">${PSTATS[p.pos].map(([k,l])=>`<option value="${k}" ${k===pp.stat?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
@@ -665,7 +743,7 @@ function propPanel(p){
       <div class="kpi"><span>Average</span><b>${n?fmt(avg,pp.stat==="td"||pp.stat==="ptd"||pp.stat==="int"?"2":"1"):"–"}</b><i>median ${med??"–"}</i></div>
       <div class="kpi"><span>Range</span><b>${n?sorted[0]+"–"+sorted[n-1]:"–"}</b><i>low – high</i></div>
       ${softer?`<div class="kpi"><span>Next: ${ab(ng.opp)} (rank ${softer.r} vs ${p.pos})</span><b>${softer.n?Math.round(softer.h/softer.n*100)+"%":"–"}</b><i>over in ${softer.h}/${softer.n} vs defences ranked ${Math.max(1,softer.r-6)}–${Math.min(32,softer.r+6)}</i></div>`:""}
-    </div>${defPanel(p,line,lab)}</div>`;
+    </div></div>`;
 }
 // what the chosen defence allowed to this position, game by game (the leading player at the position each game)
 function defPanel(p,line,lab){
@@ -681,7 +759,7 @@ function defPanel(p,line,lab){
     WR:{recyds:"wrry",rec:"wrrec",tgt:"wrrec",rr:"wrry",td:"wrry"},TE:{recyds:"tery",rec:"terec",tgt:"terec",rr:"tery",td:"tery"}};
   const dk=DK[p.pos][pp.stat]||MAINSTAT[p.pos][2],rk1=D.dvp[def]?.rank[dk];
   const fmtv=v=>Number.isInteger(v)?v:fmt(v);
-  return `<div class="panel-h" style="border-top:1px solid var(--line)"><h3>${ab(def)} defence vs ${p.pos}s</h3><span class="sub">leading ${p.pos} against ${ab(def)} each game · ${esc(lab)} vs your line ${line}</span></div>
+  return `<div class="panel-h"><h3>${ab(def)} defence vs ${p.pos}s</h3><span class="sub">leading ${p.pos} against ${ab(def)} each game · ${esc(lab)} vs your line ${line}</span></div>
     <div class="prop-in"><div class="field"><label for="pp-def">Defence</label><select id="pp-def">${TEAMS.filter(x=>x!==p.team).map(x=>`<option value="${esc(x)}" ${x===def?"selected":""}>${esc(x)}${ng&&x===ng.opp?" (next opponent)":""}</option>`).join("")}</select></div></div>
     <div class="kpis">
       <div class="kpi ${pct==null?"":pct>=60?"good":pct<=40?"bad":""}"><span>Opposing ${p.pos} over ${line}</span><b>${pct??"–"}${pct!=null?"%":""}</b><i>${h}/${n} games vs ${ab(def)}</i></div>
@@ -721,10 +799,11 @@ function renderPlayer(){
   body.innerHTML=`<div class="view" style="gap:16px">
     <div class="panel"><div class="ph"><div><h3><span class="pos">${p.pos}</span>${esc(p.name)}</h3><div class="muted" style="margin-top:4px">${esc(p.team)} · ${n} game${n===1?"":"s"} logged · ${D.summary[p.team].record}</div>${p.stints?`<div class="muted" style="margin-top:2px">Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(" → ")} · all games shown</div>`:""}</div>
       <div class="statline">${line.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join("")}</div></div></div>
-    ${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""} · blue outline = most relevant for a ${p.pos}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     ${pp_html}
     <div class="panel log plog"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
       <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div></div>
+    <div class="panel">${defPanel(p,pp.line,plab)}</div>
+${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""} · blue outline = most relevant for a ${p.pos}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     <p class="note-small">Opponent figures are each defence's season-to-date averages through Week ${D.lastWeek}, matching the tracker. Avg row on the right shows the average rank of the defences faced.</p>
   </div>`;
   bindProp();
