@@ -788,10 +788,10 @@ function renderPlayer(){
     <div class="panel"><div class="ph"><div><h3><span class="pos">${p.pos}</span>${esc(p.name)}</h3><div class="muted" style="margin-top:4px">${esc(p.team)} · ${n} game${n===1?"":"s"} logged · ${D.summary[p.team].record}</div>${p.stints?`<div class="muted" style="margin-top:2px">Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(" → ")} · all games shown</div>`:""}</div>
       <div class="statline">${line.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join("")}</div></div></div>
     ${pp_html}
+    ${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""} · blue outline = most relevant for a ${p.pos}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     <div class="panel log plog"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
       <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div></div>
     <div class="panel">${defPanel(p,pp.line,plab)}</div>
-${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""} · blue outline = most relevant for a ${p.pos}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     <p class="note-small">Opponent figures are each defence's season-to-date averages through Week ${D.lastWeek}, matching the tracker. Avg row on the right shows the average rank of the defences faced.</p>
   </div>`;
   bindProp();
