@@ -315,6 +315,8 @@ footer{border-top:1px solid var(--line);box-shadow:none}
 footer .wrap{font:400 12px var(--font);letter-spacing:0;padding-block:16px 24px}
 footer .unoff{color:var(--dim,#5d667a)}
 @media (max-width:600px){.status{flex-direction:column;gap:0}.chip + .chip::before{display:none}.tabs{width:100%}.tab,.tab[aria-selected="true"]{flex:1;padding:11px 4px 12px;font-size:13px;white-space:nowrap}}
+#mu-units th,#mu-units td{padding:8px 7px}
+#mu-units td:first-child{white-space:normal;min-width:96px}
 </style>
 </head>
 <body>
@@ -604,11 +606,11 @@ function renderMatchup(){
     <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
   const unit=(O,Df)=>{const so=D.teamStats[O],sd=D.teamStats[Df];
     return `<div class="panel"><div class="panel-h"><h3>${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
-    <div class="scroll"><table><thead><tr><th>Stat</th><th class="r">Off / G</th><th class="c">Rk</th><th class="r">Def allows / G</th><th class="c">Rk</th><th class="r">Blend</th><th class="c">Edge</th></tr></thead><tbody>
+    <div class="scroll"><table><thead><tr><th>Stat</th><th class="c">Edge</th><th class="r">Off/G</th><th class="c">Rk</th><th class="r">Allows/G</th><th class="c">Rk</th><th class="r">Blend</th></tr></thead><tbody>
     ${D.stats.map(s=>{const ov=so.off[s.key],dv=sd.def[s.key],orr=so.offRank[s.key],dr=sd.defRank[s.key];
       const blend=ov!=null&&dv!=null?(ov+dv)/2:null;const e=orr!=null&&dr!=null?dr-orr:null;
       const ec=e==null?"zero":e>0?"pos":e<0?"neg":"zero";
-      return `<tr><td>${esc(s.label)}</td><td class="r num">${fmt(ov,s.fmt)}</td><td class="c">${rk(orr)}</td><td class="r num">${fmt(dv,s.fmt)}</td><td class="c">${rk(dr)}</td><td class="r num">${fmt(blend,s.fmt)}</td><td class="c"><span class="edge ${ec}">${e==null?"–":(e>0?"+":"")+e}</span></td></tr>`}).join("")}
+      return `<tr><td>${esc(s.label)}</td><td class="c"><span class="edge ${ec}">${e==null?"–":(e>0?"+":"")+e}</span></td><td class="r num">${fmt(ov,s.fmt)}</td><td class="c">${rk(orr)}</td><td class="r num">${fmt(dv,s.fmt)}</td><td class="c">${rk(dr)}</td><td class="r num">${fmt(blend,s.fmt)}</td></tr>`}).join("")}
     </tbody></table></div></div>`};
   if(mu._pair!==A+"|"+B){mu._pair=A+"|"+B;gpProjection()}renderGameProps();
   $("#mu-units").innerHTML=unit(A,B)+unit(B,A);
