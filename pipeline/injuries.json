@@ -122,7 +122,7 @@
 {
 "player": "Jaylin Simpson",
 "pos": "CB",
-"injury": "Knee",
+"injury": "Coach's Decision",
 "status": "No designation",
 "tier": "reserve"
 },
@@ -151,15 +151,8 @@
 "player": "Trey Moore",
 "pos": "LB",
 "injury": "Ankle",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
-},
-{
-"player": "Jordan Phillips",
-"pos": "DT",
-"injury": "Biceps",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
 },
 {
 "player": "Zeek Biggers",
@@ -167,6 +160,13 @@
 "injury": "Knee - Meniscus",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Jordan Phillips",
+"pos": "DT",
+"injury": "Biceps",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Malik Willis",
@@ -183,11 +183,11 @@
 "tier": "starter"
 },
 {
-"player": "Cole Turner",
-"pos": "TE",
-"injury": "Undisclosed",
+"player": "De'Von Achane",
+"pos": "RB",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
+"tier": "star"
 },
 {
 "player": "Rene Konga",
@@ -197,11 +197,11 @@
 "tier": "reserve"
 },
 {
-"player": "De'Von Achane",
-"pos": "RB",
-"injury": "Knee - ACL",
+"player": "Cole Turner",
+"pos": "TE",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
-"tier": "star"
+"tier": "reserve"
 }
 ]
 },
@@ -226,7 +226,7 @@
 "player": "A.J. Brown",
 "pos": "WR",
 "injury": "Hamstring",
-"status": "IR \u00b7 earliest return Wk 16 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 16",
 "tier": "star"
 },
 {
@@ -279,6 +279,27 @@
 "tier": "starter"
 },
 {
+"player": "Harold Landry III",
+"pos": "LB",
+"injury": "Undisclosed",
+"status": "PUP \u00b7 eligible to return",
+"tier": "reserve"
+},
+{
+"player": "Khalil Jacobs",
+"pos": "LB",
+"injury": "Undisclosed",
+"status": "IR \u00b7 eligible to return",
+"tier": "reserve"
+},
+{
+"player": "Quintayvious Hutchins",
+"pos": "LB",
+"injury": "Knee",
+"status": "IR \u00b7 eligible to return",
+"tier": "backup"
+},
+{
 "player": "Dell Pettus",
 "pos": "S",
 "injury": "Ankle",
@@ -291,27 +312,6 @@
 "injury": "Ankle",
 "status": "IR \u00b7 eligible to return",
 "tier": "starter"
-},
-{
-"player": "Khalil Jacobs",
-"pos": "LB",
-"injury": "Undisclosed",
-"status": "IR \u00b7 eligible to return",
-"tier": "reserve"
-},
-{
-"player": "Harold Landry III",
-"pos": "LB",
-"injury": "Undisclosed",
-"status": "PUP \u00b7 eligible to return",
-"tier": "reserve"
-},
-{
-"player": "Quintayvious Hutchins",
-"pos": "LB",
-"injury": "Knee",
-"status": "IR \u00b7 eligible to return",
-"tier": "backup"
 },
 {
 "player": "TreVeyon Henderson",
@@ -389,6 +389,13 @@
 "tier": "backup"
 },
 {
+"player": "Anez Cooper",
+"pos": "G",
+"injury": "Shoulder",
+"status": "IR \u00b7 earliest return Wk 14",
+"tier": "reserve"
+},
+{
 "player": "Francisco Mauigoa",
 "pos": "LB",
 "injury": "Quadriceps",
@@ -400,13 +407,6 @@
 "pos": "DE",
 "injury": "Knee",
 "status": "PUP \u00b7 earliest return Wk 14",
-"tier": "reserve"
-},
-{
-"player": "Anez Cooper",
-"pos": "G",
-"injury": "Shoulder",
-"status": "IR \u00b7 earliest return Wk 14",
 "tier": "reserve"
 },
 {
@@ -431,11 +431,11 @@
 "tier": "backup"
 },
 {
-"player": "Kingsley Jonathan",
-"pos": "DE",
-"injury": "Thigh",
+"player": "Arian Smith",
+"pos": "WR",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
+"tier": "backup"
 },
 {
 "player": "Chip Trayanum",
@@ -445,11 +445,11 @@
 "tier": "reserve"
 },
 {
-"player": "Arian Smith",
-"pos": "WR",
-"injury": "Knee - ACL",
+"player": "Kingsley Jonathan",
+"pos": "DE",
+"injury": "Thigh",
 "status": "IR \u00b7 no return date",
-"tier": "backup"
+"tier": "reserve"
 }
 ]
 },
@@ -522,7 +522,7 @@
 {
 "player": "Aeneas Peebles",
 "pos": "DT",
-"injury": "Elbow",
+"injury": "Coach's Decision",
 "status": "No designation",
 "tier": "backup"
 },
@@ -544,14 +544,14 @@
 "player": "Bilhal Kone",
 "pos": "CB",
 "injury": "Lower Body",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 14",
 "tier": "reserve"
 },
 {
 "player": "Ethan Pocic",
 "pos": "C",
 "injury": "Knee",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 14",
 "tier": "starter"
 },
 {
@@ -597,16 +597,16 @@
 "tier": "backup"
 },
 {
-"player": "Danny Pinter",
-"pos": "G",
-"injury": "Knee",
+"player": "Skylar Thompson",
+"pos": "QB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Skylar Thompson",
-"pos": "QB",
-"injury": "Undisclosed",
+"player": "Danny Pinter",
+"pos": "G",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -679,18 +679,18 @@
 "tier": "starter"
 },
 {
+"player": "Ja'Sir Taylor",
+"pos": "CB",
+"injury": "Undisclosed",
+"status": "IR \u00b7 earliest return Wk 13",
+"tier": "reserve"
+},
+{
 "player": "Oren Burks",
 "pos": "LB",
 "injury": "Groin",
 "status": "IR \u00b7 earliest return Wk 15",
 "tier": "starter"
-},
-{
-"player": "Ja'Sir Taylor",
-"pos": "CB",
-"injury": "Undisclosed",
-"status": "IR \u00b7 eligible to return",
-"tier": "reserve"
 },
 {
 "player": "Cashius Howell",
@@ -817,6 +817,20 @@
 "tier": "starter"
 },
 {
+"player": "Edefuan Ulofoshio",
+"pos": "LB",
+"injury": "Biceps",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Alex Wright",
+"pos": "DE",
+"injury": "Achilles",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Damarri Mathis",
 "pos": "CB",
 "injury": "Undisclosed",
@@ -829,20 +843,6 @@
 "injury": "Neck",
 "status": "PUP \u00b7 no return date",
 "tier": "starter"
-},
-{
-"player": "Alex Wright",
-"pos": "DE",
-"injury": "Achilles",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Edefuan Ulofoshio",
-"pos": "LB",
-"injury": "Biceps",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
 }
 ]
 },
@@ -878,16 +878,16 @@
 "tier": "backup"
 },
 {
-"player": "Jack Sawyer",
-"pos": "LB",
-"injury": "Knee",
+"player": "Brandin Echols",
+"pos": "CB",
+"injury": "Quadriceps",
 "status": "Hurt \u00b7 listed questionable for Wk 13",
 "tier": "backup"
 },
 {
-"player": "Brandin Echols",
-"pos": "CB",
-"injury": "Quadriceps",
+"player": "Jack Sawyer",
+"pos": "LB",
+"injury": "Knee",
 "status": "Hurt \u00b7 listed questionable for Wk 13",
 "tier": "backup"
 },
@@ -899,18 +899,18 @@
 "tier": "reserve"
 },
 {
-"player": "Sebastian Joseph-Day",
-"pos": "DT",
-"injury": "Triceps",
-"status": "IR \u00b7 earliest return Wk 13",
-"tier": "backup"
-},
-{
 "player": "Donte Kent",
 "pos": "CB",
 "injury": "Undisclosed",
 "status": "PUP \u00b7 earliest return Wk 13",
 "tier": "reserve"
+},
+{
+"player": "Sebastian Joseph-Day",
+"pos": "DT",
+"injury": "Triceps",
+"status": "IR \u00b7 earliest return Wk 13",
+"tier": "backup"
 },
 {
 "player": "Mason McCormick",
@@ -969,7 +969,7 @@
 {
 "player": "Blake Fisher",
 "pos": "T",
-"injury": null,
+"injury": "Coach's Decision",
 "status": "No designation",
 "tier": "backup"
 },
@@ -1058,25 +1058,25 @@
 "tier": "starter"
 },
 {
-"player": "Azeez Al-Shaair",
-"pos": "LB",
-"injury": "Groin",
-"status": "IR \u00b7 earliest return Wk 15",
-"tier": "starter"
+"player": "British Brooks",
+"pos": "RB",
+"injury": "Hamstring",
+"status": "IR \u00b7 earliest return Wk 13",
+"tier": "reserve"
 },
 {
 "player": "Sam Hagen",
 "pos": "T",
 "injury": "Undisclosed",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
 },
 {
-"player": "British Brooks",
-"pos": "RB",
-"injury": "Hamstring",
-"status": "IR \u00b7 eligible to return",
-"tier": "reserve"
+"player": "Azeez Al-Shaair",
+"pos": "LB",
+"injury": "Groin",
+"status": "IR \u00b7 earliest return Wk 15",
+"tier": "starter"
 },
 {
 "player": "Jaylin Noel",
@@ -1107,6 +1107,20 @@
 "tier": "reserve"
 },
 {
+"player": "E.J. Speed",
+"pos": "LB",
+"injury": "Quadriceps",
+"status": "PUP \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Dylan Horton",
+"pos": "DE",
+"injury": "Achilles",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Graham Mertz",
 "pos": "QB",
 "injury": "Knee - ACL",
@@ -1124,20 +1138,6 @@
 "player": "Solomon Byrd",
 "pos": "DE",
 "injury": "Ankle",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "E.J. Speed",
-"pos": "LB",
-"injury": "Quadriceps",
-"status": "PUP \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Dylan Horton",
-"pos": "DE",
-"injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1224,6 +1224,13 @@
 "tier": "starter"
 },
 {
+"player": "Micheal Clemons",
+"pos": "DE",
+"injury": "Toe",
+"status": "IR \u00b7 earliest return Wk 14",
+"tier": "backup"
+},
+{
 "player": "Caden Curry",
 "pos": "DE",
 "injury": "Wrist",
@@ -1238,18 +1245,18 @@
 "tier": "starter"
 },
 {
-"player": "Micheal Clemons",
-"pos": "DE",
-"injury": "Toe",
-"status": "IR \u00b7 eligible to return",
-"tier": "backup"
-},
-{
 "player": "Jaylon Carlies",
 "pos": "LB",
 "injury": "Neck",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "backup"
+},
+{
+"player": "Akeem Davis-Gaither",
+"pos": "LB",
+"injury": "Knee",
+"status": "IR \u00b7 earliest return Wk 15",
+"tier": "starter"
 },
 {
 "player": "Mo Alie-Cox",
@@ -1259,11 +1266,11 @@
 "tier": "reserve"
 },
 {
-"player": "Akeem Davis-Gaither",
-"pos": "LB",
-"injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 15",
-"tier": "starter"
+"player": "D.J. Montgomery",
+"pos": "WR",
+"injury": "Abdomen",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Cameron Mitchell",
@@ -1278,13 +1285,6 @@
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
-},
-{
-"player": "D.J. Montgomery",
-"pos": "WR",
-"injury": "Abdomen",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
 }
 ]
 },
@@ -1294,7 +1294,7 @@
 {
 "player": "Matt Dickerson",
 "pos": "DT",
-"injury": "Neck",
+"injury": "Coach's Decision",
 "status": "No designation",
 "tier": "backup"
 },
@@ -1309,7 +1309,7 @@
 "player": "BJ Green II",
 "pos": "DE",
 "injury": "Forearm",
-"status": "OUT \u00b7 returning from IR",
+"status": "IR \u00b7 earliest return Wk 13 \u00b7 placed this week",
 "tier": "reserve"
 },
 {
@@ -1337,7 +1337,7 @@
 "player": "Patrick Mekari",
 "pos": "G",
 "injury": "Back",
-"status": "OUT \u00b7 returning from IR",
+"status": "IR \u00b7 earliest return Wk 13 \u00b7 placed this week",
 "tier": "reserve"
 },
 {
@@ -1364,7 +1364,7 @@
 {
 "player": "Danny Striggow",
 "pos": "DE",
-"injury": "Concussion",
+"injury": "Coach's Decision",
 "status": "No designation",
 "tier": "backup"
 },
@@ -1393,27 +1393,27 @@
 "player": "Caleb Ransaw",
 "pos": "S",
 "injury": "Knee",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
 },
 {
 "player": "Zach Durfee",
 "pos": "DE",
 "injury": "Upper Body",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
-},
-{
-"player": "DaVon Hamilton",
-"pos": "DT",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
 },
 {
 "player": "Eric Murray",
 "pos": "S",
 "injury": "Elbow",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
+},
+{
+"player": "DaVon Hamilton",
+"pos": "DT",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
 },
@@ -1432,6 +1432,13 @@
 "tier": "reserve"
 },
 {
+"player": "Sam Mustipher",
+"pos": "C",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Jared Bartlett",
 "pos": "LB",
 "injury": "Leg",
@@ -1441,13 +1448,6 @@
 {
 "player": "Garrett DiGiorgio",
 "pos": "T",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Sam Mustipher",
-"pos": "C",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -1535,6 +1535,13 @@
 "tier": "starter"
 },
 {
+"player": "Jackson Slater",
+"pos": "G",
+"injury": "Foot",
+"status": "IR \u00b7 earliest return Wk 13",
+"tier": "backup"
+},
+{
 "player": "Tyjae Spears",
 "pos": "RB",
 "injury": "Knee",
@@ -1549,11 +1556,11 @@
 "tier": "starter"
 },
 {
-"player": "Jackson Slater",
-"pos": "G",
-"injury": "Foot",
-"status": "IR \u00b7 eligible to return",
-"tier": "backup"
+"player": "Tommy Townsend",
+"pos": "P",
+"injury": "Knee",
+"status": "IR \u00b7 earliest return Wk 14",
+"tier": "reserve"
 },
 {
 "player": "Peter Skoronski",
@@ -1561,13 +1568,6 @@
 "injury": "Hamstring",
 "status": "IR \u00b7 earliest return Wk 14",
 "tier": "starter"
-},
-{
-"player": "Tommy Townsend",
-"pos": "P",
-"injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 14",
-"tier": "reserve"
 },
 {
 "player": "James Williams",
@@ -1620,7 +1620,7 @@
 "player": "Sai'vion Jones",
 "pos": "DE",
 "injury": "Hamstring",
-"status": "IR \u00b7 earliest return Wk 16 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 16",
 "tier": "backup"
 },
 {
@@ -1638,13 +1638,6 @@
 "tier": "reserve"
 },
 {
-"player": "Nick Gargiulo",
-"pos": "G",
-"injury": "Knee - ACL",
-"status": "PUP \u00b7 earliest return Wk 13",
-"tier": "reserve"
-},
-{
 "player": "Frank Crum",
 "pos": "T",
 "injury": "Undisclosed",
@@ -1657,6 +1650,13 @@
 "injury": "Ankle",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
+},
+{
+"player": "Nick Gargiulo",
+"pos": "G",
+"injury": "Knee - ACL",
+"status": "PUP \u00b7 earliest return Wk 13",
+"tier": "reserve"
 },
 {
 "player": "Eyioma Uwazurike",
@@ -1673,13 +1673,6 @@
 "tier": "starter"
 },
 {
-"player": "Matt Henningsen",
-"pos": "DE",
-"injury": "Achilles",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Michael Deiter",
 "pos": "C",
 "injury": "Quadriceps",
@@ -1690,6 +1683,13 @@
 "player": "Levelle Bailey",
 "pos": "LB",
 "injury": "Leg",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Matt Henningsen",
+"pos": "DE",
+"injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1755,16 +1755,16 @@
 "tier": "backup"
 },
 {
-"player": "L'Jarius Sneed",
-"pos": "CB",
-"injury": "Knee",
+"player": "Josh Simmons",
+"pos": "T",
+"injury": "Back",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "starter"
 },
 {
-"player": "Josh Simmons",
-"pos": "T",
-"injury": "Back",
+"player": "L'Jarius Sneed",
+"pos": "CB",
+"injury": "Knee",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "starter"
 },
@@ -1797,15 +1797,15 @@
 "tier": "reserve"
 },
 {
-"player": "John Michael Gyllenborg",
-"pos": "TE",
-"injury": "Knee",
+"player": "Jimmy Holiday",
+"pos": "WR",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Jimmy Holiday",
-"pos": "WR",
+"player": "Matt Waletzko",
+"pos": "T",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -1818,9 +1818,9 @@
 "tier": "reserve"
 },
 {
-"player": "Matt Waletzko",
-"pos": "T",
-"injury": "Undisclosed",
+"player": "John Michael Gyllenborg",
+"pos": "TE",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1861,7 +1861,7 @@
 "player": "Tim Keenan III",
 "pos": "DT",
 "injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 17 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 17",
 "tier": "reserve"
 },
 {
@@ -1889,7 +1889,7 @@
 "player": "Jackson Powers-Johnson",
 "pos": "G",
 "injury": "Achilles",
-"status": "IR \u00b7 earliest return Wk 17 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 17",
 "tier": "starter"
 },
 {
@@ -1914,16 +1914,16 @@
 "tier": "reserve"
 },
 {
-"player": "Chigozie Anusiem",
-"pos": "CB",
-"injury": "Knee",
+"player": "Brennan Jackson",
+"pos": "LB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Brennan Jackson",
-"pos": "LB",
-"injury": "Undisclosed",
+"player": "Chigozie Anusiem",
+"pos": "CB",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -2031,23 +2031,23 @@
 "tier": "backup"
 },
 {
-"player": "Trey Lance",
-"pos": "QB",
-"injury": "Groin",
-"status": "IR \u00b7 eligible to return",
-"tier": "backup"
-},
-{
-"player": "Trevor Penning",
+"player": "Rashawn Slater",
 "pos": "T",
-"injury": "Concussion",
+"injury": "Ankle",
 "status": "IR \u00b7 eligible to return",
-"tier": "backup"
+"tier": "star"
 },
 {
 "player": "Alec Ingold",
 "pos": "FB",
 "injury": "Shoulder",
+"status": "IR \u00b7 eligible to return",
+"tier": "backup"
+},
+{
+"player": "Trey Lance",
+"pos": "QB",
+"injury": "Groin",
 "status": "IR \u00b7 eligible to return",
 "tier": "backup"
 },
@@ -2059,11 +2059,11 @@
 "tier": "reserve"
 },
 {
-"player": "Rashawn Slater",
+"player": "Trevor Penning",
 "pos": "T",
-"injury": "Ankle",
+"injury": "Concussion",
 "status": "IR \u00b7 eligible to return",
-"tier": "star"
+"tier": "backup"
 },
 {
 "player": "Rodney Shelley",
@@ -2169,11 +2169,11 @@
 "tier": "backup"
 },
 {
-"player": "Princeton Fant",
-"pos": "TE",
-"injury": "Knee - ACL + MCL",
+"player": "Malik Davis",
+"pos": "RB",
+"injury": "Hip",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
+"tier": "backup"
 },
 {
 "player": "Matt Hennessy",
@@ -2183,11 +2183,11 @@
 "tier": "reserve"
 },
 {
-"player": "Malik Davis",
-"pos": "RB",
-"injury": "Hip",
+"player": "Princeton Fant",
+"pos": "TE",
+"injury": "Knee - ACL + MCL",
 "status": "IR \u00b7 no return date",
-"tier": "backup"
+"tier": "reserve"
 },
 {
 "player": "Kelvin Gilliam Jr.",
@@ -2258,25 +2258,25 @@
 "tier": "starter"
 },
 {
-"player": "Greg Newsome II",
-"pos": "CB",
-"injury": "Ankle",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "starter"
-},
-{
 "player": "Chauncey Golston",
 "pos": "DE",
 "injury": "Neck",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
 },
 {
 "player": "Korie Black",
 "pos": "CB",
 "injury": "Undisclosed",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
+},
+{
+"player": "Greg Newsome II",
+"pos": "CB",
+"injury": "Ankle",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "starter"
 },
 {
 "player": "Tyrone Tracy Jr.",
@@ -2300,22 +2300,15 @@
 "tier": "reserve"
 },
 {
-"player": "Calvin Austin III",
-"pos": "WR",
-"injury": "Knee",
+"player": "Thaddeus Dixon",
+"pos": "CB",
+"injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
 "player": "Roy Robertson-Harris",
 "pos": "DE",
-"injury": "Achilles",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Thaddeus Dixon",
-"pos": "CB",
 "injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -2328,11 +2321,11 @@
 "tier": "star"
 },
 {
-"player": "Jaxson Dart",
-"pos": "QB",
-"injury": "Knee - Meniscus",
+"player": "Gunner Olszewski",
+"pos": "WR",
+"injury": "Achilles",
 "status": "IR \u00b7 no return date",
-"tier": "star"
+"tier": "reserve"
 },
 {
 "player": "Jarrick Bernard-Converse",
@@ -2342,16 +2335,23 @@
 "tier": "reserve"
 },
 {
-"player": "Rico Payton",
-"pos": "CB",
-"injury": "Undisclosed",
+"player": "Calvin Austin III",
+"pos": "WR",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Gunner Olszewski",
-"pos": "WR",
-"injury": "Achilles",
+"player": "Jaxson Dart",
+"pos": "QB",
+"injury": "Knee - Meniscus",
+"status": "IR \u00b7 no return date",
+"tier": "star"
+},
+{
+"player": "Rico Payton",
+"pos": "CB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -2403,18 +2403,18 @@
 "tier": "starter"
 },
 {
-"player": "Cooper DeJean",
-"pos": "CB",
-"injury": "Concussion",
-"status": "Hurt \u00b7 listed questionable for Wk 13",
-"tier": "starter"
-},
-{
 "player": "Gabe Hall",
 "pos": "DT",
 "injury": "Wrist",
 "status": "Hurt \u00b7 listed questionable for Wk 13",
 "tier": "reserve"
+},
+{
+"player": "Cooper DeJean",
+"pos": "CB",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 13",
+"tier": "starter"
 },
 {
 "player": "Tank Bigsby",
@@ -2452,13 +2452,6 @@
 "tier": "star"
 },
 {
-"player": "Andre' Sam",
-"pos": "S",
-"injury": "Foot",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Tucker Large",
 "pos": "S",
 "injury": "Undisclosed",
@@ -2469,6 +2462,13 @@
 "player": "Johnny Wilson",
 "pos": "WR",
 "injury": "Knee",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Andre' Sam",
+"pos": "S",
+"injury": "Foot",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -2555,6 +2555,13 @@
 "tier": "reserve"
 },
 {
+"player": "Lucas Patrick",
+"pos": "C",
+"injury": "Back",
+"status": "QUESTIONABLE",
+"tier": "reserve"
+},
+{
 "player": "Marvin Jones Jr.",
 "pos": "LB",
 "injury": "Undisclosed",
@@ -2576,18 +2583,18 @@
 "tier": "backup"
 },
 {
-"player": "Javon Kinlaw",
-"pos": "DT",
-"injury": "Knee - MCL",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "Jeremy McNichols",
 "pos": "RB",
 "injury": "Foot",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Javon Kinlaw",
+"pos": "DT",
+"injury": "Knee - MCL",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Daron Payne",
@@ -2693,15 +2700,15 @@
 "tier": "starter"
 },
 {
-"player": "Hayden Large",
-"pos": "TE",
+"player": "Tony Fields II",
+"pos": "LB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
 },
 {
-"player": "Tony Fields II",
-"pos": "LB",
+"player": "Hayden Large",
+"pos": "TE",
 "injury": "Undisclosed",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
@@ -2714,15 +2721,15 @@
 "tier": "reserve"
 },
 {
-"player": "Braxton Jones",
-"pos": "T",
+"player": "Kentavius Street",
+"pos": "DE",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
 },
 {
-"player": "Kentavius Street",
-"pos": "DE",
+"player": "Braxton Jones",
+"pos": "T",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
@@ -2735,9 +2742,9 @@
 "tier": "backup"
 },
 {
-"player": "Nikola Kalinic",
-"pos": "TE",
-"injury": "Knee",
+"player": "Nephi Sewell",
+"pos": "LB",
+"injury": "Concussion",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -2749,10 +2756,10 @@
 "tier": "reserve"
 },
 {
-"player": "Coby Bryant",
-"pos": "CB",
+"player": "Nikola Kalinic",
+"pos": "TE",
 "injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 15",
+"status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
@@ -2763,17 +2770,17 @@
 "tier": "reserve"
 },
 {
-"player": "Nephi Sewell",
-"pos": "LB",
-"injury": "Concussion",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Ruben Hyppolite II",
 "pos": "LB",
 "injury": "Shoulder",
 "status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Coby Bryant",
+"pos": "CB",
+"injury": "Knee",
+"status": "IR \u00b7 earliest return Wk 15",
 "tier": "reserve"
 }
 ]
@@ -2817,16 +2824,16 @@
 "tier": "backup"
 },
 {
-"player": "Ben Bartch",
-"pos": "T",
-"injury": "Foot",
+"player": "Devin White",
+"pos": "LB",
+"injury": "Forearm",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
 },
 {
-"player": "Devin White",
-"pos": "LB",
-"injury": "Forearm",
+"player": "Ben Bartch",
+"pos": "T",
+"injury": "Foot",
 "status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
 },
@@ -2880,6 +2887,13 @@
 "tier": "backup"
 },
 {
+"player": "Avonte Maddox",
+"pos": "S",
+"injury": "Foot",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
+},
+{
 "player": "Kendrick Law",
 "pos": "WR",
 "injury": "Knee - ACL",
@@ -2892,13 +2906,6 @@
 "injury": "Back",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
-},
-{
-"player": "Avonte Maddox",
-"pos": "S",
-"injury": "Foot",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
 },
 {
 "player": "Damone Clark",
@@ -3053,18 +3060,18 @@
 "tier": "starter"
 },
 {
-"player": "Thomas Yassmin",
-"pos": "TE",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Jayden Reed",
 "pos": "WR",
 "injury": "Neck",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
+},
+{
+"player": "Thomas Yassmin",
+"pos": "TE",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Johnathan Baldwin",
@@ -3135,18 +3142,18 @@
 "tier": "backup"
 },
 {
-"player": "Blake Cashman",
-"pos": "LB",
-"injury": "Back",
-"status": "QUESTIONABLE",
-"tier": "starter"
-},
-{
 "player": "Nick Samac",
 "pos": "C",
 "injury": "Knee",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "backup"
+},
+{
+"player": "Blake Cashman",
+"pos": "LB",
+"injury": "Back",
+"status": "Wk 12: Inactive",
+"tier": "starter"
 },
 {
 "player": "Bo Richter",
@@ -3276,8 +3283,15 @@
 "player": "JD Bertrand",
 "pos": "LB",
 "injury": "Undisclosed",
-"status": "IR \u00b7 eligible to return",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "reserve"
+},
+{
+"player": "Michael Jerrell",
+"pos": "T",
+"injury": "Biceps",
+"status": "IR \u00b7 earliest return Wk 13",
+"tier": "backup"
 },
 {
 "player": "Brian Robinson Jr.",
@@ -3301,23 +3315,16 @@
 "tier": "reserve"
 },
 {
-"player": "Michael Jerrell",
-"pos": "T",
-"injury": "Biceps",
-"status": "IR \u00b7 eligible to return",
-"tier": "backup"
-},
-{
-"player": "DeAngelo Malone",
-"pos": "LB",
-"injury": "Undisclosed",
-"status": "PUP \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Trey Sermon",
 "pos": "RB",
 "injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Jalon Walker",
+"pos": "LB",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3329,10 +3336,10 @@
 "tier": "starter"
 },
 {
-"player": "Jalon Walker",
+"player": "DeAngelo Malone",
 "pos": "LB",
-"injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
+"injury": "Undisclosed",
+"status": "PUP \u00b7 no return date",
 "tier": "reserve"
 },
 {
@@ -3559,7 +3566,7 @@
 "player": "Mason Tipton",
 "pos": "WR",
 "injury": "Leg",
-"status": "PUP \u00b7 eligible to return",
+"status": "PUP \u00b7 earliest return Wk 13",
 "tier": "reserve"
 },
 {
@@ -3573,20 +3580,6 @@
 "player": "Dillon Radunz",
 "pos": "T",
 "injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Ty Chandler",
-"pos": "RB",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Moliki Matavao",
-"pos": "TE",
-"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3605,10 +3598,24 @@
 "tier": "reserve"
 },
 {
+"player": "Moliki Matavao",
+"pos": "TE",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Nick Saldiveri",
 "pos": "G",
 "injury": "Knee",
 "status": "PUP \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Ty Chandler",
+"pos": "RB",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
 ]
@@ -3655,7 +3662,7 @@
 "player": "Benjamin Morrison",
 "pos": "CB",
 "injury": "Hamstring, Back",
-"status": "IR \u00b7 earliest return Wk 16 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 16",
 "tier": "starter"
 },
 {
@@ -3804,6 +3811,13 @@
 "tier": "backup"
 },
 {
+"player": "Andrew Wingard",
+"pos": "S",
+"injury": "Wrist",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "starter"
+},
+{
 "player": "Jordan Burch",
 "pos": "LB",
 "injury": "Knee - MCL",
@@ -3811,10 +3825,10 @@
 "tier": "backup"
 },
 {
-"player": "Andrew Wingard",
-"pos": "S",
-"injury": "Wrist",
-"status": "IR \u00b7 earliest return Wk 16",
+"player": "Michael Wilson",
+"pos": "WR",
+"injury": "Neck",
+"status": "IR \u00b7 no return date",
 "tier": "starter"
 },
 {
@@ -3825,10 +3839,10 @@
 "tier": "reserve"
 },
 {
-"player": "Michael Wilson",
-"pos": "WR",
-"injury": "Neck",
-"status": "IR \u00b7 no return date",
+"player": "Jeremiyah Love",
+"pos": "RB",
+"injury": "Ankle",
+"status": "IR \u00b7 earliest return Wk 13",
 "tier": "starter"
 },
 {
@@ -3836,13 +3850,6 @@
 "pos": "WR",
 "injury": "Lower Leg",
 "status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
-"player": "Jeremiyah Love",
-"pos": "RB",
-"injury": "Ankle",
-"status": "IR \u00b7 earliest return Wk 13",
 "tier": "starter"
 },
 {
@@ -3867,16 +3874,16 @@
 "tier": "starter"
 },
 {
-"player": "Chase Bisontis",
-"pos": "T",
-"injury": "Knee - MCL",
+"player": "Kaleb Proctor",
+"pos": "DT",
+"injury": "Knee - Meniscus",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Kaleb Proctor",
-"pos": "DT",
-"injury": "Knee - Meniscus",
+"player": "Chase Bisontis",
+"pos": "T",
+"injury": "Knee - MCL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3903,7 +3910,7 @@
 "player": "Davis Allen",
 "pos": "TE",
 "injury": "Ankle",
-"status": "IR \u00b7 earliest return Wk 17 \u00b7 placed this week",
+"status": "IR \u00b7 earliest return Wk 17",
 "tier": "backup"
 },
 {
@@ -3938,7 +3945,7 @@
 "player": "Bill Murray",
 "pos": "G",
 "injury": "Achilles",
-"status": "IR \u00b7 no return date \u00b7 placed this week",
+"status": "IR \u00b7 no return date",
 "tier": "backup"
 },
 {
@@ -4005,15 +4012,15 @@
 "tier": "reserve"
 },
 {
-"player": "Eddie Walls III",
-"pos": "LB",
+"player": "Matthew Caldwell",
+"pos": "QB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Matthew Caldwell",
-"pos": "QB",
+"player": "Eddie Walls III",
+"pos": "LB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -4129,13 +4136,6 @@
 "tier": "backup"
 },
 {
-"player": "Colton McKivitz",
-"pos": "T",
-"injury": "Ankle",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "De'Zhaun Stribling",
 "pos": "WR",
 "injury": "Ankle",
@@ -4143,17 +4143,24 @@
 "tier": "starter"
 },
 {
-"player": "Nick Martin",
-"pos": "LB",
-"injury": "Hamstring",
-"status": "IR \u00b7 eligible to return",
-"tier": "reserve"
+"player": "Colton McKivitz",
+"pos": "T",
+"injury": "Ankle",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Isaac Guerendo",
 "pos": "RB",
 "injury": "Pectoral",
 "status": "PUP \u00b7 eligible to return",
+"tier": "reserve"
+},
+{
+"player": "Nick Martin",
+"pos": "LB",
+"injury": "Hamstring",
+"status": "IR \u00b7 eligible to return",
 "tier": "reserve"
 },
 {
@@ -4171,13 +4178,6 @@
 "tier": "backup"
 },
 {
-"player": "Darrick Forrest",
-"pos": "S",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Andrew Farmer",
 "pos": "DE",
 "injury": "Back",
@@ -4185,9 +4185,16 @@
 "tier": "reserve"
 },
 {
-"player": "Nick Zakelj",
-"pos": "T",
-"injury": "Undisclosed",
+"player": "Alfred Collins",
+"pos": "DT",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
+},
+{
+"player": "Mikail Kamara",
+"pos": "DE",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -4199,25 +4206,25 @@
 "tier": "reserve"
 },
 {
+"player": "Darrick Forrest",
+"pos": "S",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Nick Zakelj",
+"pos": "T",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Jake Tonges",
 "pos": "TE",
 "injury": "Knee - MCL",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
-},
-{
-"player": "Mikail Kamara",
-"pos": "DE",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Alfred Collins",
-"pos": "DT",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
 },
 {
 "player": "Ricky Pearsall",
