@@ -508,12 +508,20 @@ for(const w in WEEKS)WEEKS[w].games.sort((a,b)=>dateKey(a.date)-dateKey(b.date)|
 
 /* ---------- tabs ---------- */
 const VIEWS=["schedule","injuries","matchup","player"];
-function show(v){
+/* Each tab switch is a step in the browser history, so Back / Forward move between tabs;
+   every tab remembers its scroll position for when you come back to it. */
+const viewScroll={};let curView="schedule";
+try{history.scrollRestoration="manual"}catch(e){}
+function show(v,fromHistory){
   if(!VIEWS.includes(v))v="schedule";
+  if(fromHistory)viewScroll[curView]=window.scrollY;
   for(const x of VIEWS){$("#v-"+x).hidden=x!==v;$("#tab-"+x).setAttribute("aria-selected",x===v)}
-  try{history.replaceState(null,"","#"+v)}catch(e){}
-  store.set("nflhub.view",v);
+  if(!fromHistory&&location.hash!=="#"+v){try{history.pushState({v},"","#"+v)}catch(e){}}
+  curView=v;store.set("nflhub.view",v);
+  if(fromHistory){const y=viewScroll[v]||0;requestAnimationFrame(()=>window.scrollTo({top:y}))}
 }
+window.addEventListener("popstate",()=>show((location.hash||"").slice(1)||"schedule",true));
+document.addEventListener("click",()=>{viewScroll[curView]=window.scrollY},true);
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);window.scrollTo({top:0})}));
 
 /* ---------- header ---------- */
@@ -862,5 +870,6 @@ $("#pl-sel").onchange=e=>{if(e.target.value){pl.id=e.target.value;renderPlayer()
 /* ---------- boot ---------- */
 renderSchedule();renderInjuries();renderMatchup();renderPlayer();
 const h=(location.hash||"").slice(1);
-show(VIEWS.includes(h)?h:(store.get("nflhub.view")||"schedule"));
+show(VIEWS.includes(h)?h:(store.get("nflhub.view")||"schedule"),true);
+try{history.replaceState({v:curView},"","#"+curView)}catch(e){}
 </script>
