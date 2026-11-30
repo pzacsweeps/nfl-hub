@@ -117,6 +117,55 @@ def main():
                 print(f"first kickoff {k.astimezone(LON):%H:%M} UK has passed")
         emit(due=bool(slot), slot=slot or "none", label=label.replace(" ", "_")); return
 
+    if cmd == "tick":
+        # Called every 15 min by an outside scheduler (cron-job.org). Decides everything (UK time):
+        #   stats    Tue/Wed from 07:00, once the next week's games are all final
+        #   thu      Thursday 21:45-23:30
+        #   sunam    Sunday morning from 08:30, before the first pre-game window
+        #   pregame  5-40 min before EVERY distinct kickoff time (TNF, Sunday slates, SNF, MNF, Saturdays)
+        done = st.get("done", {})
+        today = lt.date().isoformat()
+        wd, hm = lt.weekday(), lt.hour * 60 + lt.minute
+        why = []
+        stats, week = False, 0
+        if wd in (1, 2) and hm >= 7 * 60 and done.get("stats") not in (today, (lt.date() - timedelta(days=1)).isoformat()):
+            try:
+                nxt = saved_week() + 1
+                if nxt <= 18:
+                    evs = get(f"{SB}?seasontype=2&week={nxt}&dates={SEASON}").get("events", [])
+                    fin = sum(1 for e in evs if e["status"]["type"].get("completed"))
+                    stats, week = bool(evs) and fin == len(evs), nxt
+                    why.append(f"week {nxt}: {fin}/{len(evs)} final")
+            except Exception as e:
+                print("stats check failed:", e)
+        try:
+            kicks = sorted({datetime.strptime(e["date"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+                            for e in get(SB).get("events", [])})
+        except Exception as e:
+            print("could not read kickoff times:", e); kicks = []
+        kicks = [k for k in kicks if k > t - timedelta(hours=1)]
+        last = st.get("lastRun", {}).get("pregame")
+        last = datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if last else None
+        slot, label = None, ""
+        for k in kicks:
+            if k - timedelta(minutes=40) <= t < k - timedelta(minutes=5):
+                if not last or last < k - timedelta(minutes=45):
+                    slot, label = "pregame", f"pre-game, {k.astimezone(LON):%a %H:%M} kickoff"
+                else:
+                    why.append(f"{k.astimezone(LON):%H:%M} kickoff already covered")
+                break
+        if not slot and wd == 3 and 21 * 60 + 45 <= hm < 23 * 60 + 30 and done.get("thu") != today:
+            slot, label = "thu", "Thursday evening report"
+        if not slot and wd == 6 and hm >= 8 * 60 + 30 and done.get("sunam") != today:
+            first = next((k for k in kicks if k.astimezone(LON).date() == lt.date()), None)
+            if not first or t < first - timedelta(minutes=40):
+                slot, label = "sunam", "Sunday morning"
+        if slot:
+            why.append(label)
+        nxt = next((k for k in kicks if k > t), None)
+        print(" | ".join(why) or "nothing due", f"(next kickoff {nxt.astimezone(LON):%a %H:%M} UK)" if nxt else "")
+        emit(stats=stats, week=week, injuries=bool(slot), slot=slot or "none", label=label.replace(" ", "_")); return
+
     sys.exit(f"unknown command {cmd}")
 
 

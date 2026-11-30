@@ -1,0 +1,35 @@
+name: Tick
+
+# Started every 15 minutes by an outside scheduler (cron-job.org), which is far more
+# reliable than GitHub's own schedule. pipeline/auto.py tick decides what is due (UK time):
+# Tuesday stats, Thursday 22:00 and Sunday morning injuries, and an injury pull before every kickoff.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hub-data
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: What is due?
+        id: check
+        run: python3 pipeline/auto.py tick
+      - name: Weekly stats
+        if: steps.check.outputs.stats == 'true'
+        run: pipeline/publish.sh "Week ${{ steps.check.outputs.week }} stats (ESPN box scores)" bash -c "python3 pipeline/fetch_week.py ${{ steps.check.outputs.week }} && python3 pipeline/build_site.py && python3 pipeline/auto.py mark stats"
+      - name: Injury update
+        if: steps.check.outputs.injuries == 'true'
+        env:
+          INJ_LABEL: ${{ steps.check.outputs.label }}
+        run: |
+          git pull -q --rebase origin main || true
+          pipeline/publish.sh "Injury update (${{ steps.check.outputs.slot }})" bash -c "python3 pipeline/build_data.py pipeline/data.json && python3 pipeline/fetch_injuries.py && python3 pipeline/build_site.py && python3 pipeline/auto.py mark ${{ steps.check.outputs.slot }}"
