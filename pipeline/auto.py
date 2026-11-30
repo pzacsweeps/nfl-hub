@@ -89,26 +89,32 @@ def main():
         if wd == 3 and 21 * 60 + 45 <= hm < 23 * 60 + 30 and done.get("thu") != today:
             slot, label = "thu", "Thursday evening report"
         elif wd == 6:
-            if 8 * 60 + 45 <= hm < 11 * 60 and done.get("sunam") != today:
-                slot, label = "sunam", "Sunday morning"
+            # GitHub runs scheduled checks late and sometimes skips them, so the windows are wide:
+            # Sunday morning = any check from 08:30 UK until the pre-game window opens;
+            # pre-game = any check in the 100 min before the first kickoff, again if the last pull is 30+ min old.
+            sd = st.get("sunday", {})
+            if sd.get("date") != today:
                 try:
-                    k = first_sunday_kickoff(t)
-                    st["sunday"] = {"date": today, "firstKick": k.strftime("%Y-%m-%dT%H:%M:%SZ") if k else None}
-                    save(st)
-                except Exception as e:
-                    print("could not read kickoff times:", e)
-            elif done.get("pregame") != today:
-                sd = st.get("sunday", {})
-                if sd.get("date") != today:
                     k = first_sunday_kickoff(t)
                     sd = {"date": today, "firstKick": k.strftime("%Y-%m-%dT%H:%M:%SZ") if k else None}
                     st["sunday"] = sd; save(st)
-                if sd.get("firstKick"):
-                    k = datetime.strptime(sd["firstKick"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-                    if k - timedelta(minutes=75) <= t < k - timedelta(minutes=5):
-                        slot, label = "pregame", f"pre-game, first kickoff {k.astimezone(LON):%H:%M}"
-                    else:
-                        print(f"pre-game not due (first kickoff {k.astimezone(LON):%H:%M} UK)")
+                except Exception as e:
+                    print("could not read kickoff times:", e)
+            k = datetime.strptime(sd["firstKick"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if sd.get("firstKick") else None
+            pre_open = k - timedelta(minutes=100) if k else None
+            last = st.get("lastRun", {}).get("pregame")
+            last = datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if last else None
+            if k and pre_open <= t < k:
+                if last and last.astimezone(LON).date().isoformat() == today and t - last < timedelta(minutes=30):
+                    print(f"pre-game pulled at {last.astimezone(LON):%H:%M} UK, recent enough")
+                else:
+                    slot, label = "pregame", f"pre-game, first kickoff {k.astimezone(LON):%H:%M}"
+            elif hm >= 8 * 60 + 30 and (not k or t < pre_open) and done.get("sunam") != today:
+                slot, label = "sunam", "Sunday morning"
+            elif k and t < pre_open:
+                print(f"pre-game not due yet (first kickoff {k.astimezone(LON):%H:%M} UK)")
+            elif k:
+                print(f"first kickoff {k.astimezone(LON):%H:%M} UK has passed")
         emit(due=bool(slot), slot=slot or "none", label=label.replace(" ", "_")); return
 
     sys.exit(f"unknown command {cmd}")
