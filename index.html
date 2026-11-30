@@ -8,7 +8,8 @@
 <meta property="og:description" content="Schedule, injuries, matchups, prop checks and player cards vs defence-vs-position ranks. By @PZACSweeps.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>NFL Hub</title>
-<link rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -345,6 +346,19 @@ footer .unoff{color:var(--dim,#5d667a)}
 }
 .game .tm{cursor:inherit}.game .tm .nm,.game .tm .abbr{cursor:pointer}
 .game:not(.fut) .tm{cursor:default}
+@font-face{font-family:"HubMark";font-style:italic;font-weight:900;font-display:swap;src:url(assets/wordmark.woff2) format("woff2")}
+/* ===== header v3: bare league logo, italic wordmark, tagline ===== */
+.logo{width:auto!important;height:64px!important;flex:none!important;background:none!important;padding:0!important;border-radius:0!important;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
+.brand-bar{width:1px;height:50px;background:linear-gradient(rgba(58,69,96,0),#3a4560,rgba(58,69,96,0));flex:none}
+.brand h1,h1{font:900 italic 50px/.92 "HubMark","Barlow Condensed",sans-serif!important;letter-spacing:.01em!important;text-transform:uppercase;margin:0}
+.brand-tag{font:600 11px Inter,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8d97ab;margin-top:6px}
+.brand .sub,.brand .status{margin-top:3px!important}
+.brand .sub,.brand .status .chip{font-size:12px!important;color:#5d667a!important}
+@media (max-width:600px){
+  .logo{height:50px!important}.brand-bar{height:40px}
+  .brand h1,h1{font-size:40px!important}
+  .brand-tag{font-size:9px;letter-spacing:.14em}
+}
 </style>
 </head>
 <body>
@@ -352,8 +366,9 @@ footer .unoff{color:var(--dim,#5d667a)}
 
 <header class="top"><div class="wrap top-in">
   <div class="brand">
-    <img class="logo" src="https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png" alt="" width="38" height="38">
-    <div><h1>NFL <span>Hub</span></h1><div class="status" id="status"></div></div>
+    <img class="logo" src="assets/mark.png" alt="NFL" width="47" height="64">
+    <span class="brand-bar" aria-hidden="true"></span>
+    <div><h1>NFL <span>Hub</span></h1><div class="brand-tag">Schedule · Matchups · Props · Injuries</div><div class="status" id="status"></div></div>
   </div>
   
 </div></header>
