@@ -3,10 +3,8 @@ name: Weekly stats update
 # Tuesday mornings (UK): if every game of the next week is final, pull the ESPN box scores,
 # add the week and rebuild the site. Runs twice (06:23 and 07:23 UTC) so it lands around
 # 07:23 UK all year; the second run does nothing if the first one worked. Wednesday is a retry.
+# Timed runs now come from tick.yml (started by cron-job.org); this stays for manual runs.
 on:
-  schedule:
-    - cron: "23 6,7 * * 2"
-    - cron: "23 7 * * 3"
   workflow_dispatch:
     inputs:
       week:

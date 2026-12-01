@@ -4,11 +4,8 @@ name: Injury update
 # Each slot has two cron times (for GMT and BST); pipeline/auto.py works in UK time and runs
 # each slot once. On Sundays a check runs every 15 minutes (09:00-19:59 UTC); it does the morning pull
 # if that was missed, and the pre-game pull in the 100 min before the first kickoff.
+# Timed runs now come from tick.yml (started by cron-job.org); this stays for manual runs.
 on:
-  schedule:
-    - cron: "50 20,21 * * 4"
-    - cron: "50 7,8 * * 0"
-    - cron: "5,20,35,50 9-19 * * 0"
   workflow_dispatch: {}
 
 permissions:
