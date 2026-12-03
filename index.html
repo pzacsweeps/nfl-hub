@@ -405,6 +405,21 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
 .st-IR{background:rgba(160,170,185,.15);color:#c3cad4}
 .st-Ready{background:rgba(52,199,120,.14);color:#4cd98a}
 .st-Other{background:var(--surface-2);color:var(--muted)}
+
+/* ===== matchup sub-pages ===== */
+#mu-head{margin-bottom:12px}
+.subtabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 auto 14px;max-width:560px}
+.subtabs button{flex:1;border:0;background:transparent;color:var(--muted);font:700 14px var(--font);padding:9px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected="true"]{background:var(--gold);color:#fff}
+.subtabs button:hover:not([aria-selected="true"]){color:var(--fg);background:var(--surface-2)}
+.sub-note{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:80ch}
+.mu-sub>.panel,.mu-sub>.mu-grid{margin-bottom:14px}
+.panel-h h3 img.tl{width:22px;height:22px}
+.mu-grid td .st-pill{margin-left:6px}
+#mu-players{grid-template-columns:1fr}
+.subtabs{max-width:640px}
+.subtabs button{font-size:15px;padding:11px 12px}
+@media (max-width:600px){.subtabs button{font-size:12.5px;padding:10px 4px}#mu-head .vs-head .big{font-size:20px;line-height:1.1}.vs-head img.tl.lg{width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -462,7 +477,7 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
   <!-- MATCHUP -->
   <section class="view" id="v-matchup" hidden>
     <div class="view-head">
-      <div><h2>Matchup Analyser</h2><p>Ranks: 1 = best in the league. Edge = defence rank minus offence rank, so a positive edge favours the offence. Blend averages what the offence produces and what the defence allows.</p></div>
+      <div><h2>Matchup</h2><p>Pick a game, then switch between the three pages below.</p></div>
       <div class="controls">
         <div class="field"><label for="mu-wk">Quick pick</label><select id="mu-wk"></select></div>
         <div class="field"><label for="mu-a">Team A</label><select id="mu-a"></select></div>
@@ -470,23 +485,41 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
         <div class="field"><label for="mu-b">Team B</label><select id="mu-b"></select></div>
       </div>
     </div>
-    <div class="panel" id="mu-summary"></div>
-    <div class="panel" id="mu-props">
-      <div class="panel-h"><h3>Game prop check</h3><span class="sub">enter the bookie's lines · how often each side covered and went over this season</span></div>
-      <div class="prop-in">
-        <div class="field"><label for="gp-spread">Handicap <span id="gp-lab"></span></label><input id="gp-spread" type="number" step="0.5" inputmode="decimal"></div>
-        <div class="field"><label for="gp-total">Game total</label><input id="gp-total" type="number" step="1" min="0.5" inputmode="decimal"></div>
-        <div class="field"><label for="gp-tt-a">Team total <span id="gp-tta-lab"></span></label><input id="gp-tt-a" type="number" step="1" min="0.5" inputmode="decimal"></div>
-        <div class="field"><label for="gp-tt-b">Team total <span id="gp-ttb-lab"></span></label><input id="gp-tt-b" type="number" step="1" min="0.5" inputmode="decimal"></div>
-        <div class="field"><label for="gp-last">Games</label><select id="gp-last"><option value="0">Whole season</option><option value="5">Last 5</option><option value="3">Last 3</option></select></div>
-        <button class="btn" id="gp-proj" title="Reset the lines to the hub's projection">Use projection</button>
-        <p class="hint" id="gp-proj-txt"></p>
-      </div>
-      <div class="gp-two" id="gp-out"></div>
+    <div class="panel" id="mu-head"></div>
+    <div class="subtabs" role="tablist" id="mu-subtabs">
+      <button role="tab" data-s="tape">Tale of the Tape</button>
+      <button role="tab" data-s="props">Prop Check</button>
+      <button role="tab" data-s="lineups">Lineups</button>
     </div>
-    <div class="mu-grid" id="mu-units"></div>
-    <div class="legend"><span>Team rank</span><span>1</span><span class="ramp rev"></span><span>32</span><span>·</span><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
-    <div class="mu-grid" id="mu-players"></div>
+
+    <div class="mu-sub" id="mu-s-tape">
+      <p class="sub-note">Season averages side by side (the better number is highlighted), then each offence against the other defence. Ranks: 1 = best in the league. Edge = defence rank minus offence rank, so a positive edge favours the offence. Blend averages what the offence produces and what the defence allows.</p>
+      <div class="panel" id="mu-cmp"></div>
+      <div class="mu-grid" id="mu-units"></div>
+      <div class="legend"><span>Team rank</span><span>1</span><span class="ramp rev"></span><span>32</span></div>
+    </div>
+
+    <div class="mu-sub" id="mu-s-props" hidden>
+    <div class="panel" id="mu-props">
+        <div class="panel-h"><h3>Game prop check</h3><span class="sub">enter the bookie's lines · how often each side covered and went over this season</span></div>
+        <div class="prop-in">
+          <div class="field"><label for="gp-spread">Handicap <span id="gp-lab"></span></label><input id="gp-spread" type="number" step="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="gp-total">Game total</label><input id="gp-total" type="number" step="1" min="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="gp-tt-a">Team total <span id="gp-tta-lab"></span></label><input id="gp-tt-a" type="number" step="1" min="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="gp-tt-b">Team total <span id="gp-ttb-lab"></span></label><input id="gp-tt-b" type="number" step="1" min="0.5" inputmode="decimal"></div>
+          <div class="field"><label for="gp-last">Games</label><select id="gp-last"><option value="0">Whole season</option><option value="5">Last 5</option><option value="3">Last 3</option></select></div>
+          <button class="btn" id="gp-proj" title="Reset the lines to the hub's projection">Use projection</button>
+          <p class="hint" id="gp-proj-txt"></p>
+        </div>
+        <div class="gp-two" id="gp-out"></div>
+      </div>
+    </div>
+
+    <div class="mu-sub" id="mu-s-lineups" hidden>
+      <p class="sub-note">Each team's key skill players (QB, top 2 RBs, top 3 WRs, top 2 TEs by yards) with their per-game numbers and what this opponent allows to the position. Injury tags come from the latest report. Tap a name for the full player card and prop check.</p>
+      <div class="legend"><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
+      <div class="mu-grid" id="mu-players"></div>
+    </div>
   </section>
 
   <!-- PLAYER -->
@@ -611,7 +644,7 @@ function renderSchedule(){
     $("#sch-title").textContent=`Week ${sch.week}`;
     const done=W.games.filter(g=>g.done).length;
     $("#sch-sub").textContent=`${W.games.length} games · ${done?done+" final":"upcoming"}. Tap a team for its full schedule, or an upcoming game to open its matchup.`;
-    const side=(t,s,o,done)=>{const cls=!done?"":s>o?"win":s<o?"lose":"";return `<div class="tm ${cls}" data-team="${esc(t)}">${abT(t)}<span class="nm">${esc(t)}</span></div><div class="sc num ${cls==="lose"?"lose":""}">${done?s:""}</div>`};
+    const side=(t,s,o,done)=>{const cls=!done?"":s>o?"win":s<o?"lose":"";return `<div class="tm ${cls}" data-team="${esc(t)}">${logo(t)}<span class="nm">${esc(t)}</span></div><div class="sc num ${cls==="lose"?"lose":""}">${done?s:""}</div>`};
     body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" ${g.done?"":'title="Open this game in Matchup"'}>
         <div class="meta"><span>${esc(g.date||"TBD")}${g.neutral?" · neutral":""}</span><span class="note">${esc(g.notes||"")}</span></div>
         ${side(g.away,g.as,g.hs,g.done)}
@@ -619,7 +652,7 @@ function renderSchedule(){
         ${g.done?"":`<div class="go">Open matchup ›</div>`}
       </div>`).join("")}</div>
       ${W.byes.length?`<p class="byes">Bye: ${W.byes.map(t=>esc(ab(t))).join(", ")}</p>`:""}`;
-    body.querySelectorAll(".tm .nm, .tm .abbr, .tm img.tl").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
+    body.querySelectorAll(".tm .nm, .tm img.tl").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
     body.querySelectorAll(".game.fut").forEach(el=>el.addEventListener("click",()=>openMatchup(el.dataset.a,el.dataset.h)));
   }else{
     $("#sch-team").value=sch.team;
@@ -633,12 +666,12 @@ function renderSchedule(){
       const isNext=!m&&!nextMarked&&g.wk>D.lastWeek; if(isNext)nextMarked=true;
       const pre=g.ha==="Away"?"@":g.ha==="Neutral"?"vs":"vs";
       return `<tr class="${isNext?"next":""}"><td class="num">${g.wk}</td><td>${esc(g.date||"TBD")}</td>
-        <td><span class="muted">${pre}</span> ${abT(g.opp)} ${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
+        <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
         <td class="num">${m?`<span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}`:'<span class="muted">–</span>'}</td>
         <td class="muted">${esc(g.notes||(g.ha==="Neutral"?"Neutral site":""))}</td>
         <td class="c">${!m&&g.proj?`<span class="res-${g.proj.toLowerCase()==="w"?"w":g.proj.toLowerCase()==="l"?"l":"t"}">${esc(g.proj)}</span>`:""}</td></tr>`}).join("");
     body.innerHTML=`<div class="panel">
-      <div class="team-card"><h3>${abT(t.name,"lg")}${esc(t.name)}</h3>
+      <div class="team-card"><h3>${logo(t.name,"tl lg")}${esc(t.name)}</h3>
         <div class="kv"><span>Record</span><span class="num">${s.record}</span></div>
         <div class="kv"><span>Home / Away</span><span class="num">${s.home} / ${s.away}</span></div>
         <div class="kv"><span>Pts / G</span><span class="num">${fmt(s.ppg)} – ${fmt(s.papg)}</span></div>
@@ -734,13 +767,13 @@ function renderMatchup(){
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   // next meeting
   let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>(g.home===A&&g.away===B)||(g.home===B&&g.away===A));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
-  $("#mu-summary").innerHTML=`<div class="vs-head"><div class="side">${abT(A,"lg")}<span class="big">${esc(A)}</span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${abT(B,"lg")}<span class="big">${esc(B)}</span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
-    ${meet?`<div class="meet">${meet}</div>`:""}
-    <div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
+  $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big">${esc(A)}</span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big">${esc(B)}</span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
+    ${meet?`<div class="meet">${meet}</div>`:""}`;
+  $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
     <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
     <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
   const unit=(O,Df)=>{const so=D.teamStats[O],sd=D.teamStats[Df];
-    return `<div class="panel"><div class="panel-h"><h3>${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
+    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
     <div class="scroll"><table><thead><tr><th>Stat</th><th class="c">Edge</th><th class="r">Off/G</th><th class="c">Rk</th><th class="r">Allows/G</th><th class="c">Rk</th><th class="r">Blend</th></tr></thead><tbody>
     ${D.stats.map(s=>{const ov=so.off[s.key],dv=sd.def[s.key],orr=so.offRank[s.key],dr=sd.defRank[s.key];
       const blend=ov!=null&&dv!=null?(ov+dv)/2:null;const e=orr!=null&&dr!=null?dr-orr:null;
@@ -750,12 +783,14 @@ function renderMatchup(){
   if(mu._pair!==A+"|"+B){mu._pair=A+"|"+B;gpProjection()}renderGameProps();
   $("#mu-units").innerHTML=unit(A,B)+unit(B,A);
   const kp=(T,Opp)=>{const dv=D.dvp[Opp];
-    return `<div class="panel"><div class="panel-h"><h3>${ab(T)} key players <span class="muted">vs</span> ${ab(Opp)} defence</h3><span class="sub">tap a name for the full card</span></div>
+    const injOf=n=>{const x=TM[T].injuries.find(i=>i.player===n);if(!x)return "";const i=injInfo(x.status);
+      return ["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}" title="${esc(x.status)}${x.injury?" · "+esc(x.injury):""}">${esc(i.pill)}</span>`:""};
+    return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} lineup <span class="muted">vs</span> ${ab(Opp)} defence</h3><span class="sub">tap a name for the full card</span></div>
     <div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th class="r">GP</th><th class="r">Main / G</th><th class="r">Rec / G</th><th class="r">TD / G</th><th class="c" colspan="2">Opp allows to pos (rk)</th></tr></thead><tbody>
     ${keyPlayers(T).map(({p,a})=>{const [k1,k2]=POSKEY[p.pos];
       const main=p.pos==="QB"?`${fmt(a.pyds)} pass`:p.pos==="RB"?`${fmt(a.ryds)} rush`:`${fmt(a.recyds)} rec`;
       const td=p.pos==="QB"?a.ptd:a.td;
-      return `<tr><td><span class="abbr">${p.pos}</span></td><td><a class="plink" data-p="${esc(p.name)}|${esc(p.team)}">${esc(p.name)}</a></td><td class="r num">${a.gp}</td><td class="r num">${main}</td><td class="r num">${p.pos==="QB"?"–":fmt(a.rec)}</td><td class="r num">${fmt(td,"2")}</td>
+      return `<tr><td><span class="abbr">${p.pos}</span></td><td><a class="plink" data-p="${esc(p.name)}|${esc(p.team)}">${esc(p.name)}</a>${injOf(p.name)}</td><td class="r num">${a.gp}</td><td class="r num">${main}</td><td class="r num">${p.pos==="QB"?"–":fmt(a.rec)}</td><td class="r num">${fmt(td,"2")}</td>
       <td class="r num"><span class="muted" style="font-size:11px">${DV[k1].label}</span> ${fmt(dv.val[k1])} ${rk(dv.rank[k1],false)}</td><td class="r num"><span class="muted" style="font-size:11px">${DV[k2].label}</span> ${fmt(dv.val[k2],k2==="qbptd"?"2":"1")} ${rk(dv.rank[k2],false)}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No player data yet.</td></tr>`}
     </tbody></table></div></div>`};
   $("#mu-players").innerHTML=kp(A,B)+kp(B,A);
@@ -809,6 +844,12 @@ $("#gp-proj").onclick=()=>{gpProjection();renderGameProps()};
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
+const muSub={v:store.get("nflhub.musub")||"tape"};
+function showSub(v){if(!["tape","props","lineups"].includes(v))v="tape";muSub.v=v;store.set("nflhub.musub",v);
+  document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
+  for(const k of ["tape","props","lineups"])$("#mu-s-"+k).hidden=k!==v}
+$("#mu-subtabs").onclick=e=>{const b=e.target.closest("button");if(b)showSub(b.dataset.s)};
+showSub(muSub.v);
 $("#mu-wk").onchange=e=>{if(e.target.value==="")return;const g=WEEKS[NEXTWK].games[+e.target.value];mu.a=g.away;mu.b=g.home;renderMatchup()};
 
 /* ================= PLAYER ================= */
