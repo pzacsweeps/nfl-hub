@@ -1,5 +1,5 @@
 name: Fetch assets
-# One-off, run by hand: stores the league logo in the repo so the site doesn't hotlink it.
+# Run by hand: stores the league logo and the 32 team logos in the repo so the site doesn't hotlink them.
 on:
   workflow_dispatch: {}
 permissions:
@@ -10,9 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p assets
-          curl -fsSL https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png -o assets/logo.png
-          curl -fsSL "https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=64&h=64" -o assets/favicon.png || cp assets/logo.png assets/favicon.png
-          file assets/*.png
+          mkdir -p assets/teams
+          [ -f assets/logo.png ] || curl -fsSL https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png -o assets/logo.png
+          for t in ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LV LAC LAR MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS; do
+            e=$(echo $t | tr A-Z a-z); [ $t = WAS ] && e=wsh
+            curl -fsSL --retry 3 "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500/$e.png&w=96&h=96" -o assets/teams/$t.png \
+              || curl -fsSL --retry 3 "https://a.espncdn.com/i/teamlogos/nfl/500/$e.png" -o assets/teams/$t.png
+          done
+          file assets/teams/*.png; ls -la assets/teams
           git config user.name "hub-bot"; git config user.email "actions@users.noreply.github.com"
-          git add assets && git commit -m "Store league logo" && git push || echo "no change"
+          git add assets && git commit -m "Store NFL team logos" && git push || echo "no change"
