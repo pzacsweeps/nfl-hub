@@ -477,7 +477,7 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
   <!-- MATCHUP -->
   <section class="view" id="v-matchup" hidden>
     <div class="view-head">
-      <div><h2>Matchup</h2><p>Pick a game, then switch between the three pages below.</p></div>
+      <div><h2>Matchup</h2></div>
       <div class="controls">
         <div class="field"><label for="mu-wk">Quick pick</label><select id="mu-wk"></select></div>
         <div class="field"><label for="mu-a">Team A</label><select id="mu-a"></select></div>
@@ -487,13 +487,13 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
     </div>
     <div class="panel" id="mu-head"></div>
     <div class="subtabs" role="tablist" id="mu-subtabs">
-      <button role="tab" data-s="tape">Tale of the Tape</button>
+      <button role="tab" data-s="tape">Head to Head</button>
       <button role="tab" data-s="props">Prop Check</button>
       <button role="tab" data-s="lineups">Lineups</button>
     </div>
 
     <div class="mu-sub" id="mu-s-tape">
-      <p class="sub-note">Season averages side by side (the better number is highlighted), then each offence against the other defence. Ranks: 1 = best in the league. Edge = defence rank minus offence rank, so a positive edge favours the offence. Blend averages what the offence produces and what the defence allows.</p>
+      <p class="sub-note">Ranks: 1 = best in the league. Edge = defence rank minus offence rank.</p>
       <div class="panel" id="mu-cmp"></div>
       <div class="mu-grid" id="mu-units"></div>
       <div class="legend"><span>Team rank</span><span>1</span><span class="ramp rev"></span><span>32</span></div>
@@ -501,7 +501,7 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
 
     <div class="mu-sub" id="mu-s-props" hidden>
     <div class="panel" id="mu-props">
-        <div class="panel-h"><h3>Game prop check</h3><span class="sub">enter the bookie's lines · how often each side covered and went over this season</span></div>
+        <div class="panel-h"><h3>Game prop check</h3></div>
         <div class="prop-in">
           <div class="field"><label for="gp-spread">Handicap <span id="gp-lab"></span></label><input id="gp-spread" type="number" step="0.5" inputmode="decimal"></div>
           <div class="field"><label for="gp-total">Game total</label><input id="gp-total" type="number" step="1" min="0.5" inputmode="decimal"></div>
@@ -516,7 +516,6 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
     </div>
 
     <div class="mu-sub" id="mu-s-lineups" hidden>
-      <p class="sub-note">Each team's key skill players (QB, top 2 RBs, top 3 WRs, top 2 TEs by yards) with their per-game numbers and what this opponent allows to the position. Injury tags come from the latest report. Tap a name for the full player card and prop check.</p>
       <div class="legend"><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
       <div class="mu-grid" id="mu-players"></div>
     </div>
@@ -785,7 +784,7 @@ function renderMatchup(){
   const kp=(T,Opp)=>{const dv=D.dvp[Opp];
     const injOf=n=>{const x=TM[T].injuries.find(i=>i.player===n);if(!x)return "";const i=injInfo(x.status);
       return ["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}" title="${esc(x.status)}${x.injury?" · "+esc(x.injury):""}">${esc(i.pill)}</span>`:""};
-    return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} lineup <span class="muted">vs</span> ${ab(Opp)} defence</h3><span class="sub">tap a name for the full card</span></div>
+    return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} lineup <span class="muted">vs</span> ${ab(Opp)} defence</h3></div>
     <div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th class="r">GP</th><th class="r">Main / G</th><th class="r">Rec / G</th><th class="r">TD / G</th><th class="c" colspan="2">Opp allows to pos (rk)</th></tr></thead><tbody>
     ${keyPlayers(T).map(({p,a})=>{const [k1,k2]=POSKEY[p.pos];
       const main=p.pos==="QB"?`${fmt(a.pyds)} pass`:p.pos==="RB"?`${fmt(a.ryds)} rush`:`${fmt(a.recyds)} rec`;
