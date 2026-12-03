@@ -350,6 +350,52 @@ footer .unoff{color:var(--dim,#5d667a)}
   .brand h1,h1{font-size:40px!important}
   .brand-tag{font-size:9px;letter-spacing:.14em}
 }
+
+/* ===== team logos ===== */
+img.tl{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:6px;filter:drop-shadow(0 0 1px rgba(255,255,255,.35))}
+img.tl.lg{width:40px;height:40px;margin-right:10px}
+.tm img.tl{cursor:pointer}
+/* ===== injuries: same layout as the NBA / EuroLeague hubs ===== */
+.inj-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.inj-top h2{margin:0}
+.credit{color:var(--muted);font-size:12px;text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px}
+.credit b{color:var(--fg)}
+.credit:hover{border-color:var(--gold);color:var(--fg)}
+.inj-ctl{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.stat-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.stat-chips .chip::before{display:none!important}
+.vs-head img.tl.lg{width:60px;height:60px;margin:0 0 8px}
+.vs-head .side.b img.tl.lg{align-self:flex-end}
+.game .tm img.tl{width:22px;height:22px}
+@media (max-width:600px){.injt-h .city{display:none}}
+.stat-chips .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 11px;font:600 12px var(--font);cursor:pointer}
+.stat-chips .chip.on{border-color:var(--gold);color:var(--fg)}
+.stat-chips .chip .n{color:var(--fg);font-weight:700}
+.inj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+@media (max-width:600px){.inj-grid{grid-template-columns:1fr}}
+.injt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.injt-h{display:flex;align-items:center;font:700 18px var(--display);letter-spacing:.03em;text-transform:uppercase}
+.injt-h img.tl.lg{width:30px;height:30px;margin-right:9px}
+.injt-h .nx{margin-left:auto;font:500 11px var(--font);letter-spacing:0;text-transform:none;color:var(--muted);text-align:right;line-height:1.35}
+.injt-h .nx b{color:var(--fg);font-weight:600}
+.injt-sub{margin:2px 0 6px;font-size:11px;color:var(--muted)}
+.injr{display:grid;grid-template-columns:30px 1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.injr .pos{font:700 11px var(--mono);color:var(--muted);text-align:center;background:var(--surface-2);border-radius:5px;padding:3px 0}
+.injr .who{min-width:0;white-space:normal}
+.injr .who .pn,.injr .who .nm0{font-weight:600}
+.injr .meta{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.injr .meta em{font-style:normal;color:var(--fg);opacity:.75}
+.injr .rt{text-align:right;font-size:12px;color:var(--fg);white-space:nowrap}
+.injr .rt b{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.injt .hint{font-size:12px;color:var(--muted);margin:8px 0 2px}
+.st-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:4px;padding:2px 6px;vertical-align:1px;white-space:nowrap;margin-left:4px}
+.stat-chips .st-pill{margin:0}
+.st-Out{background:rgba(226,58,78,.16);color:#ff6b7c}
+.st-Doubtful{background:rgba(255,140,60,.15);color:#ff9a52}
+.st-Questionable{background:rgba(255,207,92,.13);color:#ffcf5c}
+.st-IR{background:rgba(160,170,185,.15);color:#c3cad4}
+.st-Ready{background:rgba(52,199,120,.14);color:#4cd98a}
+.st-Other{background:var(--surface-2);color:var(--muted)}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -389,15 +435,16 @@ footer .unoff{color:var(--dim,#5d667a)}
 
   <!-- INJURIES -->
   <section class="view" id="v-injuries" hidden>
-    <div class="view-head">
+    <div class="inj-top">
       <div><h2>Injury Report</h2><p class="upd" id="inj-upd"></p></div>
-      <div class="controls">
-        <div class="field"><label for="inj-team">Team</label><select id="inj-team"></select></div>
-        <div class="field"><label for="inj-q">Find player</label><input type="search" id="inj-q" placeholder="Name"></div>
-      </div>
+      <a class="credit" id="inj-credit" href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">Source: <b>NFL.com</b> + <b>CBS Sports</b></a>
     </div>
-    <div class="pills" id="inj-filter" role="group" aria-label="Status filter"></div>
-    <div class="panel"><div class="scroll"><table id="inj-table"></table></div></div>
+    <div class="inj-ctl">
+      <div class="field"><label for="inj-team">Team</label><select id="inj-team"></select></div>
+      <div class="field"><label for="inj-q">Find player</label><input type="search" id="inj-q" placeholder="Name"></div>
+    </div>
+    <div class="stat-chips" id="inj-filter" role="group" aria-label="Status filter"></div>
+    <div class="inj-grid" id="inj-list"></div>
   </section>
 
   <!-- MATCHUP -->
@@ -456,7 +503,8 @@ const ABBR={"Arizona Cardinals":"ARI","Atlanta Falcons":"ATL","Baltimore Ravens"
 const ab=t=>ABBR[t]||(t||"").slice(0,3).toUpperCase();
 // team colours: [primary, secondary, text]
 const TC={ARI:["#97233F","#FFB612","#fff"],ATL:["#A71930","#000000","#fff"],BAL:["#241773","#9E7C0C","#fff"],BUF:["#00338D","#C60C30","#fff"],CAR:["#0085CA","#101820","#fff"],CHI:["#0B162A","#C83803","#fff"],CIN:["#FB4F14","#000000","#000"],CLE:["#311D00","#FF3C00","#fff"],DAL:["#003594","#869397","#fff"],DEN:["#FB4F14","#002244","#002244"],DET:["#0076B6","#B0B7BC","#fff"],GB:["#203731","#FFB612","#FFB612"],HOU:["#03202F","#A71930","#fff"],IND:["#002C5F","#A2AAAD","#fff"],JAX:["#006778","#D7A22A","#fff"],KC:["#E31837","#FFB81C","#fff"],LV:["#000000","#A5ACAF","#A5ACAF"],LAC:["#0080C6","#FFC20E","#fff"],LAR:["#003594","#FFA300","#FFD100"],MIA:["#008E97","#FC4C02","#fff"],MIN:["#4F2683","#FFC62F","#FFC62F"],NE:["#002244","#C60C30","#fff"],NO:["#101820","#D3BC8D","#D3BC8D"],NYG:["#0B2265","#A71930","#fff"],NYJ:["#125740","#FFFFFF","#fff"],PHI:["#004C54","#A5ACAF","#fff"],PIT:["#101820","#FFB612","#FFB612"],SF:["#AA0000","#B3995D","#fff"],SEA:["#002244","#69BE28","#fff"],TB:["#D50A0A","#34302B","#fff"],TEN:["#0C2340","#4B92DB","#fff"],WAS:["#5A1414","#FFB612","#FFB612"]};
-const abT=(t,size="")=>{const a=ab(t),c=TC[a]||["#013369","#d50a0a","#fff"];return `<span class="abbr team ${size}" style="--c1:${c[0]};--c2:${c[1]};--tx:${c[2]}" title="${esc(t||"")}">${a}</span>`};
+const logo=(t,cls="tl")=>ABBR[t]?`<img class="${cls}" src="assets/teams/${ABBR[t]}.png" alt="" loading="lazy" onerror="this.remove()">`:"";
+const abT=(t,size="")=>{const a=ab(t),c=TC[a]||["#013369","#d50a0a","#fff"];return logo(t,"tl "+size)+`<span class="abbr team ${size}" style="--c1:${c[0]};--c2:${c[1]};--tx:${c[2]}" title="${esc(t||"")}">${a}</span>`};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TEAMS=D.teams.map(t=>t.name);
@@ -559,7 +607,7 @@ function renderSchedule(){
         ${g.done?"":`<div class="go">Open matchup ›</div>`}
       </div>`).join("")}</div>
       ${W.byes.length?`<p class="byes">Bye: ${W.byes.map(t=>esc(ab(t))).join(", ")}</p>`:""}`;
-    body.querySelectorAll(".tm .nm, .tm .abbr").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
+    body.querySelectorAll(".tm .nm, .tm .abbr, .tm img.tl").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
     body.querySelectorAll(".game.fut").forEach(el=>el.addEventListener("click",()=>openMatchup(el.dataset.a,el.dataset.h)));
   }else{
     $("#sch-team").value=sch.team;
@@ -596,33 +644,57 @@ $("#sch-next").onclick=()=>{sch.week=Math.min(18,sch.week+1);renderSchedule()};
 $("#sch-team").onchange=e=>{sch.team=e.target.value;renderSchedule()};
 
 /* ================= INJURIES ================= */
+/* Same layout as the NBA and EuroLeague hubs: a card per team (logo, next game), one row per player
+   with a short status pill, the injury and role underneath, and the return / report week on the right. */
 function stClass(s){s=(s||"").toUpperCase();
   if(s==="OUT"||s.startsWith("OUT ·")||s.startsWith("INACTIVE"))return["out",0];if(s.startsWith("DOUBTFUL"))return["dbt",1];
   if(s.startsWith("HURT"))return["hurt",1];if(s.startsWith("QUESTIONABLE"))return["q",2];if(s.startsWith("ACTIVE"))return["act",2];
   if(s.startsWith("IR")||s.startsWith("PUP")||s.startsWith("NFI")||s.startsWith("SUSP")||s.startsWith("SEASON"))return["ir",3];return["pr",4]}
 const TIERS={star:["Star",3],starter:["Starter",2],backup:["2nd string",1],reserve:["Reserve",0]};
-const tierChip=k=>{const t=TIERS[k]||TIERS.reserve;return `<span class="tier t-${k||"reserve"}">${t[0]}</span>`};
-const INJF=[["game","Game status (Out · Doubtful · Questionable · Hurt)",c=>c<=2],["all","All",()=>true],["out","Out",c=>c===0],["q","Questionable / Doubtful",c=>c===1||c===2],["ir","IR / PUP / other lists",c=>c===3],["pr","Practice & earlier reports",c=>c===4]];
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+// status text -> {g: filter group, pill, k: pill colour, rtL/rt: right-hand label/value, note}
+function injInfo(raw){
+  const s=(raw||"").trim(); let m;
+  const G={Out:"out",Doubtful:"dbt",Questionable:"q"};
+  if((m=/^Hurt · listed (\w+) for (Wk \d+)/i.exec(s))){const w=cap(m[1]);return{g:G[w]||"q",pill:w,k:w,rtL:"For",rt:m[2]}}
+  if((m=/^(Wk \d+): (.+)$/.exec(s))){const w=cap(m[2]);return{g:G[w]||"oth",pill:w,k:G[w]?w:"Other",rtL:"Report",rt:m[1]}}
+  if(/^(OUT|DOUBTFUL|QUESTIONABLE)$/i.test(s)){const w=cap(s);return{g:G[w],pill:w,k:w}}
+  if((m=/^(IR|PUP|NFI)\b(.*)$/i.exec(s))){const kind=m[1].toUpperCase(),rest=m[2];const r=/earliest return (Wk \d+)/.exec(rest);
+    return{g:"ir",pill:kind,k:"IR",rtL:r?"Earliest return":"",rt:r?r[1]:/no return/.test(rest)?"No date":"",note:/placed this week/.test(rest)?"placed this week":""}}
+  if(/^susp/i.test(s))return{g:"ir",pill:"Susp.",k:"IR"};
+  if(/^active/i.test(s))return{g:"oth",pill:"Active",k:"Ready"};
+  return{g:"oth",pill:/designation/i.test(s)?"No status":"Practice",k:"Other",rtL:"",rt:s.replace(/^No designation\s*/i,"").replace(/[()]/g,"")};
+}
+const INJF=[["game","Game status"],["out","Out"],["dbt","Doubtful"],["q","Questionable"],["ir","IR / PUP"],["oth","Other"],["all","All"]];
+const injTest=(f,g)=>f==="all"||(f==="game"?["out","dbt","q"].includes(g):f===g);
+const ALLINJ=D.teams.flatMap(t=>t.injuries.map(x=>({...x,team:t.name,i:injInfo(x.status)})));
 const inj={team:"",f:"game",q:""};
-{const n=D.teams.reduce((a,t)=>a+t.injuries.filter(x=>{const c=stClass(x.status);return c[1]<=2&&c[0]!=="hurt"}).length,0); if(n<60) inj.f="all";}
 teamOptions($("#inj-team"),"All teams");
-$("#inj-filter").innerHTML=INJF.map(([k,l])=>`<button data-f="${k}" aria-pressed="false">${l}</button>`).join("");
+function injChips(){
+  const n=f=>ALLINJ.filter(x=>(!inj.team||x.team===inj.team)&&injTest(f,x.i.g)).length;
+  $("#inj-filter").innerHTML=INJF.map(([k,l])=>`<button class="chip${k===inj.f?" on":""}" data-f="${k}">${["out","dbt","q","ir"].includes(k)?`<span class="st-pill st-${{out:"Out",dbt:"Doubtful",q:"Questionable",ir:"IR"}[k]}">${l}</span>`:l} <span class="n">${n(k)}</span></button>`).join("");
+}
+function nextOf(t){const g=t.schedule.find(x=>x.wk>D.lastWeek);return g}
 function renderInjuries(){
-  document.querySelectorAll("#inj-filter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===inj.f));
-  const test=INJF.find(x=>x[0]===inj.f)[2]; const q=inj.q.trim().toLowerCase();
-  const teams=inj.team?[TM[inj.team]]:D.teams;
-  let html=`<thead><tr><th>Player</th><th>Pos</th><th>Injury</th><th>Status</th><th>Role</th></tr></thead><tbody>`; let n=0;
-  for(const t of teams){
-    const rows=t.injuries.map(x=>({...x,c:stClass(x.status)})).filter(x=>test(x.c[1])&&(!q||x.player.toLowerCase().includes(q)))
-      .sort((a,b)=>a.c[1]-b.c[1]||(TIERS[b.tier]||[0,0])[1]-(TIERS[a.tier]||[0,0])[1]);
-    if(!rows.length&&!inj.team)continue;
-    html+=`<tr class="inj-team"><td colspan="5">${esc(t.name)} <span class="muted">· ${esc(t.injTitle)}</span></td></tr>`;
-    if(!rows.length)html+=`<tr><td colspan="5" class="muted">No players match this filter.</td></tr>`;
-    for(const x of rows){n++;
-      html+=`<tr><td><b>${esc(x.player)}</b></td><td>${esc(x.pos||"–")}</td><td>${esc(x.injury||"–")}</td><td><span class="st ${x.c[0]}">${esc(x.status||"–")}</span></td><td>${tierChip(x.tier)}</td></tr>`}
-  }
-  if(!n&&!inj.team)html+=`<tr><td colspan="5" class="empty">No players match. Try another status filter or clear the search.</td></tr>`;
-  $("#inj-table").innerHTML=html+"</tbody>";
+  injChips();
+  const q=inj.q.trim().toLowerCase();
+  const teams=(inj.team?[TM[inj.team]]:D.teams).map(t=>({t,g:nextOf(t)}))
+    .sort((a,b)=>(a.g?a.g.wk:99)-(b.g?b.g.wk:99)||dateKey(a.g&&a.g.date)-dateKey(b.g&&b.g.date)||a.t.name.localeCompare(b.t.name));
+  const html=teams.map(({t,g})=>{
+    const rows=t.injuries.map(x=>({...x,i:injInfo(x.status)})).filter(x=>injTest(inj.f,x.i.g)&&(!q||x.player.toLowerCase().includes(q)))
+      .sort((a,b)=>["out","dbt","q","ir","oth"].indexOf(a.i.g)-["out","dbt","q","ir","oth"].indexOf(b.i.g)||(TIERS[b.tier]||[0,0])[1]-(TIERS[a.tier]||[0,0])[1]);
+    if(!rows.length&&(!inj.team||q))return "";
+    const nx=g?(g.opp==="BYE"||!g.opp?`<span class="nx">Wk ${g.wk}<br><b>Bye</b></span>`:`<span class="nx">${g.ha==="Away"?"@":"vs"} <b>${ab(g.opp)}</b><br>Wk ${g.wk} · ${esc(g.date||"")}</span>`):"";
+    const body=rows.map(x=>{const pid=x.player+"|"+t.name, tier=TIERS[x.tier];
+      return `<div class="injr"><span class="pos">${esc(x.pos||"–")}</span>
+        <span class="who">${PMAP[pid]?`<a class="pn plink" data-p="${esc(pid)}">${esc(x.player)}</a>`:`<span class="nm0">${esc(x.player)}</span>`}
+          <span class="st-pill st-${x.i.k}">${esc(x.i.pill)}</span>
+          <span class="meta">${x.injury?`<em>${esc(x.injury)}</em>`:"No injury listed"}${tier&&x.tier!=="reserve"?` · ${tier[0]}`:""}${x.i.note?` · ${esc(x.i.note)}`:""}</span></span>
+        <span class="rt">${x.i.rt?`${x.i.rtL?`<b>${x.i.rtL}</b>`:""}${esc(x.i.rt)}`:""}</span></div>`}).join("");
+    return `<div class="injt"><div class="injt-h">${logo(t.name,"tl lg")}<span><span class="city">${esc(t.name.split(" ").slice(0,-1).join(" "))} </span>${esc(t.name.split(" ").slice(-1)[0])}</span>${nx}</div><p class="injt-sub">${esc(t.injTitle||"")}</p>${body||'<p class="hint">No players listed.</p>'}</div>`;
+  }).join("");
+  $("#inj-list").innerHTML=html||'<div class="empty">No players match. Try another status filter or clear the search.</div>';
+  $("#inj-list").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>openPlayer(el.dataset.p)));
 }
 $("#inj-team").onchange=e=>{inj.team=e.target.value;renderInjuries()};
 $("#inj-q").oninput=e=>{inj.q=e.target.value;renderInjuries()};
