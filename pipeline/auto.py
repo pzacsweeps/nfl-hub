@@ -66,8 +66,9 @@ def main():
     cmd = sys.argv[1]
     t = now(); lt = t.astimezone(LON); st = state()
     if cmd == "mark":
-        st.setdefault("done", {})[sys.argv[2]] = lt.date().isoformat()
-        st.setdefault("lastRun", {})[sys.argv[2]] = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for sl in sys.argv[2].split(","):     # one pull can cover two slots, e.g. "pregame,eve"
+            st.setdefault("done", {})[sl] = lt.date().isoformat()
+            st.setdefault("lastRun", {})[sl] = t.strftime("%Y-%m-%dT%H:%M:%SZ")
         save(st); print("marked", sys.argv[2]); return
 
     if cmd == "stats":
@@ -123,6 +124,7 @@ def main():
         #   thu      Thursday 21:45-23:30
         #   sunam    Sunday morning from 08:30, before the first pre-game window
         #   pregame  5-40 min before EVERY distinct kickoff time (TNF, Sunday slates, SNF, MNF, Saturdays)
+        #   eve      20:00-21:30 on game days
         done = st.get("done", {})
         today = lt.date().isoformat()
         wd, hm = lt.weekday(), lt.hour * 60 + lt.minute
@@ -160,6 +162,12 @@ def main():
             first = next((k for k in kicks if k.astimezone(LON).date() == lt.date()), None)
             if not first or t < first - timedelta(minutes=40):
                 slot, label = "sunam", "Sunday morning"
+        # evening pull on game days (a kickoff today, or overnight before 06:00): 20:00-21:30 UK, once
+        eve_end = datetime.combine(lt.date() + timedelta(days=1), datetime.min.time(), LON) + timedelta(hours=6)
+        gameday = any(k.astimezone(LON).date() == lt.date() or t <= k < eve_end for k in kicks)
+        if gameday and 20 * 60 <= hm < 21 * 60 + 30 and done.get("eve") != today:
+            slot = "eve" if not slot else slot + ",eve"
+            label = (label + " + " if label else "") + "evening report (20:00)"
         if slot:
             why.append(label)
         nxt = next((k for k in kicks if k > t), None)
