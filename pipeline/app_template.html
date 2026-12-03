@@ -411,6 +411,12 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
 .subtabs{max-width:640px}
 .subtabs button{font-size:15px;padding:11px 12px}
 @media (max-width:600px){.subtabs button{font-size:12.5px;padding:10px 4px}#mu-head .vs-head .big{font-size:20px;line-height:1.1}.vs-head img.tl.lg{width:46px;height:46px}}
+
+.h2h-ctl .field{display:flex;align-items:center;gap:8px;flex-direction:row}
+.h2h-ctl .field span{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+#mu-h2h .kpis{padding:12px 16px}
+#mu-h2h td.c.y{color:var(--win)}#mu-h2h td.c.n{color:var(--red)}
+#mu-h2h .panel-h h3 img.tl{margin-left:2px}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -475,16 +481,21 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
     </div>
     <div class="panel" id="mu-head"></div>
     <div class="subtabs" role="tablist" id="mu-subtabs">
-      <button role="tab" data-s="tape">Head to Head</button>
+      <button role="tab" data-s="cmp">Team Comparison</button>
+      <button role="tab" data-s="h2h">Head to Head</button>
       <button role="tab" data-s="props">Prop Check</button>
       <button role="tab" data-s="lineups">Lineups</button>
     </div>
 
-    <div class="mu-sub" id="mu-s-tape">
+    <div class="mu-sub" id="mu-s-cmp">
       <p class="sub-note">Ranks: 1 = best in the league. Edge = defence rank minus offence rank.</p>
       <div class="panel" id="mu-cmp"></div>
       <div class="mu-grid" id="mu-units"></div>
       <div class="legend"><span>Team rank</span><span>1</span><span class="ramp rev"></span><span>32</span></div>
+    </div>
+
+    <div class="mu-sub" id="mu-s-h2h" hidden>
+      <div class="panel" id="mu-h2h"></div>
     </div>
 
     <div class="mu-sub" id="mu-s-props" hidden>
@@ -781,6 +792,7 @@ function renderMatchup(){
       <td class="r num"><span class="muted" style="font-size:11px">${DV[k1].label}</span> ${fmt(dv.val[k1])} ${rk(dv.rank[k1],false)}</td><td class="r num"><span class="muted" style="font-size:11px">${DV[k2].label}</span> ${fmt(dv.val[k2],k2==="qbptd"?"2":"1")} ${rk(dv.rank[k2],false)}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No player data yet.</td></tr>`}
     </tbody></table></div></div>`};
   $("#mu-players").innerHTML=kp(A,B)+kp(B,A);
+  if(typeof renderH2H==="function"&&muSub.v==="h2h")renderH2H();
   $("#mu-players").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{openPlayer(el.dataset.p)}));
 }
 
@@ -831,10 +843,58 @@ $("#gp-proj").onclick=()=>{gpProjection();renderGameProps()};
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
-const muSub={v:store.get("nflhub.musub")||"tape"};
-function showSub(v){if(!["tape","props","lineups"].includes(v))v="tape";muSub.v=v;store.set("nflhub.musub",v);
+const SUBS=["cmp","h2h","props","lineups"];
+const muSub={v:store.get("nflhub.musub")||"cmp"};
+function showSub(v){if(!SUBS.includes(v))v="cmp";muSub.v=v;store.set("nflhub.musub",v);
   document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
-  for(const k of ["tape","props","lineups"])$("#mu-s-"+k).hidden=k!==v}
+  for(const k of SUBS)$("#mu-s-"+k).hidden=k!==v;
+  if(v==="h2h")renderH2H()}
+
+/* ---------- head to head (every meeting since 1999; nflverse history + this season's results) ---------- */
+let H2H=null,h2hBusy=false;const h2hOpt={last:0};
+const RND={WC:"Wild Card",DIV:"Divisional",CON:"Conf. Champ.",SB:"Super Bowl"};
+function loadH2H(){if(H2H||h2hBusy)return;h2hBusy=true;
+  fetch("data/h2h.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{H2H=j;renderH2H()})
+    .catch(()=>{h2hBusy=false;$("#mu-h2h").innerHTML='<div class="empty">Could not load the history. Refresh to try again.</div>'})}
+function renderH2H(){
+  if(muSub.v!=="h2h")return;const el=$("#mu-h2h");
+  if(!H2H){el.innerHTML='<div class="empty">Loading every meeting since 1999…</div>';loadH2H();return}
+  const A=ab(mu.a),B=ab(mu.b),cur=H2H.through+1;
+  let gs=H2H.games.filter(g=>(g[4]===A&&g[5]===B)||(g[4]===B&&g[5]===A))
+    .map(g=>({season:g[0],type:g[1],wk:g[2],date:g[3],home:g[4],away:g[5],hs:g[6],as:g[7],neutral:g[8],sp:g[9],tl:g[10]}));
+  for(let w=1;w<=D.lastWeek;w++)for(const g of WEEKS[w].games)
+    if(g.done&&((g.home===mu.a&&g.away===mu.b)||(g.home===mu.b&&g.away===mu.a)))
+      gs.push({season:cur,type:"REG",wk:w,date:g.date,home:ab(g.home),away:ab(g.away),hs:g.hs,as:g.as,neutral:g.neutral?1:0,sp:null,tl:null});
+  const ord=t=>({REG:0,WC:1,DIV:2,CON:3,SB:4}[t]||0);
+  gs.sort((x,y)=>y.season-x.season||ord(y.type)-ord(x.type)||y.wk-x.wk);
+  if(h2hOpt.last)gs=gs.slice(0,h2hOpt.last);
+  const ctl=`<div class="h2h-ctl"><label class="field"><span>Meetings</span><select id="h2h-last">${[[0,"All since "+H2H.from],[10,"Last 10"],[5,"Last 5"]].map(([v,l])=>`<option value="${v}"${v===h2hOpt.last?" selected":""}>${l}</option>`).join("")}</select></label></div>`;
+  const head=`<div class="panel-h"><h3>${logo(mu.a)}${A} <span class="muted">vs</span> ${logo(mu.b)}${B} · head to head</h3>${ctl}</div>`;
+  if(!gs.length){el.innerHTML=head+`<p class="empty">No meetings between these teams since ${H2H.from}.</p>`;bindH2H();return}
+  const r=gs.map(g=>{const aH=g.home===A,af=aH?g.hs:g.as,bf=aH?g.as:g.hs,m=af-bf;
+    let ats=null,lineA=null,ou=null;
+    if(g.sp!=null){lineA=aH?-g.sp:g.sp;const c=m+lineA;ats=c>0?"y":c<0?"n":"p"}
+    if(g.tl!=null){const t=g.hs+g.as;ou=t>g.tl?"o":t<g.tl?"u":"p"}
+    return{...g,aH,af,bf,m,ats,lineA,ou,tot:g.hs+g.as}});
+  const rec=a=>{const w=a.filter(x=>x.m>0).length,l=a.filter(x=>x.m<0).length,t=a.length-w-l;return `${w}-${l}${t?"-"+t:""}`};
+  const cnt=(a,k,y)=>{const d=a.filter(x=>x[k]&&x[k]!=="p");return d.length?`${d.filter(x=>x[k]===y).length}-${d.length-d.filter(x=>x[k]===y).length}`:"–"};
+  const avg=k=>(r.reduce((s,x)=>s+x[k],0)/r.length);
+  const kpi=(lab,v,sub)=>`<div class="kpi"><span>${lab}</span><b>${v}</b><i>${sub}</i></div>`;
+  const ha=r.filter(x=>!x.neutral&&x.aH),aw=r.filter(x=>!x.neutral&&!x.aH);
+  const last=r[0];
+  const kpis=`<div class="kpis">${kpi(`${A} record`,rec(r),`${r.length} meeting${r.length>1?"s":""}`)}${kpi(`At ${A}`,ha.length?rec(ha):"–",`${A} home games`)}${kpi(`At ${B}`,aw.length?rec(aw):"–",`${A} away games`)}
+    ${kpi("Avg total",avg("tot").toFixed(1),`${A} ${avg("af").toFixed(1)} · ${B} ${avg("bf").toFixed(1)}`)}${kpi(`${A} ATS`,cnt(r,"ats","y"),"vs closing line")}${kpi("Over / under",cnt(r,"ou","o"),"overs vs closing total")}
+    ${kpi("Last meeting",`${last.m>0?A:last.m<0?B:"Tie"} ${Math.max(last.af,last.bf)}-${Math.min(last.af,last.bf)}`,`${last.season} · ${last.type==="REG"?"Wk "+last.wk:RND[last.type]}`)}</div>`;
+  const dt=g=>/^\d{4}-/.test(g.date)?new Date(g.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):esc(g.date||"");
+  const rows=r.map(x=>`<tr class="${x.season===cur?"venue":""}"><td class="num">${x.season}</td><td>${x.type==="REG"?"Wk "+x.wk:`<b>${RND[x.type]}</b>`}</td><td class="num">${dt(x)}</td>
+    <td>${x.neutral?"Neutral":(x.aH?"vs":"@")+" "+(x.aH?B:B)}</td>
+    <td class="num"><span class="${x.m>0?"res-w":x.m<0?"res-l":"res-t"}">${x.m>0?"W":x.m<0?"L":"T"}</span> ${x.af}-${x.bf}</td><td class="r num">${x.tot}</td>
+    <td class="r num">${x.lineA==null?"–":sgn(x.lineA)}</td><td class="c ${x.ats||""}">${x.ats?{y:"✓",n:"✗",p:"P"}[x.ats]:"–"}</td>
+    <td class="r num">${x.tl==null?"–":x.tl}</td><td class="c">${x.ou?{o:"Over",u:"Under",p:"Push"}[x.ou]:"–"}</td></tr>`).join("");
+  el.innerHTML=head+kpis+`<div class="scroll"><table><thead><tr><th>Season</th><th>Game</th><th>Date</th><th>Venue</th><th>${A} result</th><th class="r">Total</th><th class="r">${A} line</th><th class="c">Cover</th><th class="r">O/U line</th><th class="c">O/U</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  bindH2H();
+}
+function bindH2H(){const s=$("#h2h-last");if(s)s.onchange=e=>{h2hOpt.last=+e.target.value;renderH2H()}}
 $("#mu-subtabs").onclick=e=>{const b=e.target.closest("button");if(b)showSub(b.dataset.s)};
 showSub(muSub.v);
 $("#mu-wk").onchange=e=>{if(e.target.value==="")return;const g=WEEKS[NEXTWK].games[+e.target.value];mu.a=g.away;mu.b=g.home;renderMatchup()};

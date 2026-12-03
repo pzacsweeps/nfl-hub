@@ -1,0 +1,20 @@
+name: Head-to-head history
+# Run by hand once a season (after the Super Bowl), with the NEW season's year, e.g. 2027.
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "Current season (games before it are stored)"
+        required: true
+        default: "2026"
+permissions:
+  contents: write
+jobs:
+  h2h:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 pipeline/build_h2h.py ${{ github.event.inputs.season }}
+          git config user.name "nfl-hub-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/h2h.json && git commit -m "Head-to-head history" && git push || echo "no change"
