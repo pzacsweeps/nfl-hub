@@ -11,6 +11,32 @@ for t in dj["teams"]:
     if t["name"] in inj:
         t["injTitle"] = inj[t["name"]]["title"]
         t["injuries"] = inj[t["name"]]["injuries"]
+# kickoff times for every game, and results the morning after (until the Tuesday box scores land)
+rp = os.path.join(HERE, "results.json")
+if os.path.exists(rp):
+    R = json.load(open(rp))["weeks"]
+    for t in dj["teams"]:
+        for g in t["schedule"]:
+            r = next((x for x in R.get(str(g["wk"]), []) if {x["h"], x["a"]} == {t["name"], g.get("opp")}), None)
+            if not r:
+                continue
+            g["kick"] = r["kick"]
+            if not g.get("res") and r["final"]:
+                own, opp = (r["hs"], r["as"]) if r["h"] == t["name"] else (r["as"], r["hs"])
+                g["res"] = f'{"W" if own > opp else "L" if own < opp else "T"} {own}-{opp}'
+                g["early"] = 1          # result in, box-score stats not yet
+    # records straight from the results, so they move the morning after too
+    for t in dj["teams"]:
+        c = {"": [0, 0, 0], "Home": [0, 0, 0], "Away": [0, 0, 0]}
+        for g in t["schedule"]:
+            m = (g.get("res") or " ")[0]
+            if m in "WLT":
+                i = "WLT".index(m); c[""][i] += 1
+                if g.get("ha") in c: c[g["ha"]][i] += 1
+        f = lambda x: f"{x[0]}-{x[1]}" + (f"-{x[2]}" if x[2] else "")
+        sm = dj["summary"].get(t["name"])
+        if sm is not None:
+            sm["record"], sm["home"], sm["away"] = f(c[""]), f(c["Home"]), f(c["Away"])
 body = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", json.dumps(dj, separators=(",", ":")))
 open(os.path.join(HERE, "nfl-hub.html"), "w", encoding="utf-8").write(body)
 head = """<!doctype html>

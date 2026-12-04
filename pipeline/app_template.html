@@ -537,7 +537,6 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
 <footer><div class="wrap">
   <span>Built by <b>PZAC Sweeps</b> · X <b>@PZACSweeps</b> · TikTok <b>@pzac6</b></span>
   <span class="unoff">Unofficial fan site, not affiliated with the NFL or ESPN.</span>
-  <span id="foot-src"></span>
 </div></footer>
 
 <script>
@@ -591,11 +590,15 @@ for(const t of D.teams){
     if(own){ if(home===t.name){hs=own.a;as=own.b}else{as=own.a;hs=own.b} res=true }
     else{ const og=(TM[g.opp]?.schedule||[]).find(x=>x.wk===g.wk); const o=parse(og&&og.res);
       if(o){ if(home===g.opp){hs=o.a;as=o.b}else{as=o.a;hs=o.b} res=true } }
-    WEEKS[g.wk].games.push({wk:g.wk,home,away,neutral,date:g.date,notes:g.notes,hs,as,done:!!res});
+    WEEKS[g.wk].games.push({wk:g.wk,home,away,neutral,date:g.date,kick:g.kick,notes:g.notes,hs,as,done:!!res});
   }
 }
 const dateKey=d=>{if(!d)return 9999;const m=/(Sept|Sep|Oct|Nov|Dec|Jan|Feb|Aug)\.?\s+(\d+)/.exec(d);if(!m)return 9999;const mo={Sept:9,Sep:9,Oct:10,Nov:11,Dec:12,Jan:13,Feb:14,Aug:8}[m[1]]||20;return mo*100+(+m[2])};
-for(const w in WEEKS)WEEKS[w].games.sort((a,b)=>dateKey(a.date)-dateKey(b.date)||a.home.localeCompare(b.home));
+for(const w in WEEKS)WEEKS[w].games.sort((a,b)=>(a.kick&&b.kick?a.kick.localeCompare(b.kick):dateKey(a.date)-dateKey(b.date))||a.home.localeCompare(b.home));
+// kickoff in the viewer's own time zone, e.g. "Sun 7 Dec · 18:00"
+const kickFmt=(k,withDay=true)=>{if(!k)return "";const d=new Date(k);if(isNaN(d))return "";
+  const t=d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
+  return withDay?`${d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${t}`:t};
 
 /* ---------- tabs ---------- */
 const VIEWS=["schedule","injuries","matchup","player"];
@@ -619,7 +622,6 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{sho
 const totalInj=D.teams.reduce((n,t)=>n+t.injuries.length,0);
 $("#inj-upd").textContent=D.injUpdated;
 $("#status").innerHTML=`<span class="chip">2026 season · through Week ${D.lastWeek}</span><span class="chip">injuries ${esc(D.injUpdatedShort)}</span>`;
-$("#foot-src").textContent=`Data: ${D.source} · season-to-date per-game averages`;
 
 /* ================= SCHEDULE ================= */
 function openMatchup(a,h){
@@ -644,7 +646,7 @@ function renderSchedule(){
     $("#sch-sub").textContent=`${W.games.length} games · ${done?done+" final":"upcoming"}. Tap a team for its full schedule, or an upcoming game to open its matchup.`;
     const side=(t,s,o,done)=>{const cls=!done?"":s>o?"win":s<o?"lose":"";return `<div class="tm ${cls}" data-team="${esc(t)}">${logo(t)}<span class="nm">${esc(t)}</span></div><div class="sc num ${cls==="lose"?"lose":""}">${done?s:""}</div>`};
     body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" ${g.done?"":'title="Open this game in Matchup"'}>
-        <div class="meta"><span>${esc(g.date||"TBD")}${g.neutral?" · neutral":""}</span><span class="note">${esc(g.notes||"")}</span></div>
+        <div class="meta"><span>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}${g.neutral?" · neutral":""}</span><span class="note">${esc(g.notes||"")}</span></div>
         ${side(g.away,g.as,g.hs,g.done)}
         ${side(g.home,g.hs,g.as,g.done)}
         ${g.done?"":`<div class="go">Open matchup ›</div>`}
@@ -663,7 +665,7 @@ function renderSchedule(){
       const m=/^([WLT])\s+(.*)$/.exec(g.res||"");
       const isNext=!m&&!nextMarked&&g.wk>D.lastWeek; if(isNext)nextMarked=true;
       const pre=g.ha==="Away"?"@":g.ha==="Neutral"?"vs":"vs";
-      return `<tr class="${isNext?"next":""}"><td class="num">${g.wk}</td><td>${esc(g.date||"TBD")}</td>
+      return `<tr class="${isNext?"next":""}"><td class="num">${g.wk}</td><td>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}</td>
         <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
         <td class="num">${m?`<span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}`:'<span class="muted">–</span>'}</td>
         <td class="muted">${esc(g.notes||(g.ha==="Neutral"?"Neutral site":""))}</td>
@@ -764,7 +766,7 @@ function renderMatchup(){
   const rows=[["Pts / G","ppg","1",1],["Pts allowed / G","papg","1",-1],["Point diff / G","diff","1",1],["TO margin / G","tom","2",1],["FG %","fgp","%",1],["XP %","xpp","%",1],["Penalties / G","pen","1",-1],["Pen yds / G","penyds","1",-1],["Time of poss. / G","top","1",1]];
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   // next meeting
-  let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>(g.home===A&&g.away===B)||(g.home===B&&g.away===A));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
+  let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>!g.done&&((g.home===A&&g.away===B)||(g.home===B&&g.away===A)));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${g.kick?kickFmt(g.kick):esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
   $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big">${esc(A)}</span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big">${esc(B)}</span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
     ${meet?`<div class="meet">${meet}</div>`:""}`;
   $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}

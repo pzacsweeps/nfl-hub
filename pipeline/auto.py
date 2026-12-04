@@ -170,6 +170,23 @@ def main():
             label = (label + " + " if label else "") + "evening report (20:00)"
         if slot:
             why.append(label)
+        # results: from 07:00 UK, when a game that kicked off 4+ hours ago has no final score yet
+        # (retry at most every 3 h), and at least every 3 days to pick up kickoff-time changes
+        results = False
+        if hm >= 7 * 60:
+            try:
+                R = json.load(open(os.path.join(HERE, "results.json")))["weeks"]
+                pending = [r for v in R.values() for r in v if not r["final"]
+                           and datetime.strptime(r["kick"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) < t - timedelta(hours=4)]
+            except Exception:
+                pending = [None]
+            lr = st.get("lastRun", {}).get("results")
+            lr = datetime.strptime(lr, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) if lr else None
+            if pending and (not lr or t - lr > timedelta(hours=3)):
+                results = True; why.append(f"results: {len(pending)} game(s) waiting for a final score")
+            elif not lr or t - lr > timedelta(days=3):
+                results = True; why.append("results: refresh kickoff times")
+        emit(results=results)
         nxt = next((k for k in kicks if k > t), None)
         print(" | ".join(why) or "nothing due", f"(next kickoff {nxt.astimezone(LON):%a %H:%M} UK)" if nxt else "")
         emit(stats=stats, week=week, injuries=bool(slot), slot=slot or "none", label=label.replace(" ", "_")); return
