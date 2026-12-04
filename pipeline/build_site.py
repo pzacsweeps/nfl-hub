@@ -37,6 +37,8 @@ if os.path.exists(rp):
         sm = dj["summary"].get(t["name"])
         if sm is not None:
             sm["record"], sm["home"], sm["away"] = f(c[""]), f(c["Home"]), f(c["Away"])
+sp = os.path.join(HERE, "snaps.json")
+dj["snaps"] = json.load(open(sp)) if os.path.exists(sp) else {}
 body = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", json.dumps(dj, separators=(",", ":")))
 open(os.path.join(HERE, "nfl-hub.html"), "w", encoding="utf-8").write(body)
 head = """<!doctype html>

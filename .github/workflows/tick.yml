@@ -25,7 +25,7 @@ jobs:
         run: python3 pipeline/auto.py tick
       - name: Results and kickoff times
         if: steps.check.outputs.results == 'true'
-        run: pipeline/publish.sh "Results update (ESPN scoreboard)" bash -c "python3 pipeline/fetch_results.py && python3 pipeline/build_site.py && python3 pipeline/auto.py mark results"
+        run: pipeline/publish.sh "Results update (ESPN scoreboard)" bash -c "python3 pipeline/fetch_results.py && (python3 pipeline/fetch_snaps.py || echo snap counts not updated) && python3 pipeline/build_site.py && python3 pipeline/auto.py mark results"
       - name: Weekly stats
         if: steps.check.outputs.stats == 'true'
         run: pipeline/publish.sh "Week ${{ steps.check.outputs.week }} stats (ESPN box scores)" bash -c "python3 pipeline/fetch_week.py ${{ steps.check.outputs.week }} && python3 pipeline/build_site.py && python3 pipeline/auto.py mark stats"

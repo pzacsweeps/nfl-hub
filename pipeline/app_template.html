@@ -440,6 +440,20 @@ table.st td.st-tm img.tl{margin-right:8px}
 .st-legend .z{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .st-legend .z.lead{background:var(--gold)}.st-legend .z.wc{background:#2fbf71}
 @media (max-width:640px){table.st .hs{display:none}table.st .full{display:none}table.st .nick{display:inline}}
+
+/* ===== offence depth chart ===== */
+#mu-depth{grid-template-columns:1fr}
+table.dc{width:100%}
+table.dc th,table.dc td{text-align:left;white-space:nowrap;vertical-align:top}
+table.dc tbody th{font:700 13px var(--mono);color:var(--fg);width:44px}
+table.dc td{min-width:150px}
+table.dc td a.plink,table.dc td>span:first-child{font-weight:600}
+table.dc tbody td:nth-child(2){background:rgba(255,255,255,.025)}
+table.dc .dc-sn{display:flex;align-items:flex-end;gap:8px;margin-top:3px;font-size:12px;color:var(--muted)}
+table.dc .dc-sn b{color:var(--fg);font-weight:600}
+.dc-bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
+.dc-bars i{display:block;width:5px;background:var(--gold);border-radius:1px;opacity:.85}
+table.dc td.dc-e{color:var(--muted)}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -551,6 +565,7 @@ table.st td.st-tm img.tl{margin-right:8px}
 
     <div class="mu-sub" id="mu-s-lineups" hidden>
       <div class="legend"><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
+      <div class="mu-grid" id="mu-depth"></div>
       <div class="mu-grid" id="mu-players"></div>
     </div>
   </section>
@@ -893,6 +908,8 @@ function renderMatchup(){
       <td class="r num"><span class="muted" style="font-size:11px">${DV[k1].label}</span> ${fmt(dv.val[k1])} ${rk(dv.rank[k1],false)}</td><td class="r num"><span class="muted" style="font-size:11px">${DV[k2].label}</span> ${fmt(dv.val[k2],k2==="qbptd"?"2":"1")} ${rk(dv.rank[k2],false)}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No player data yet.</td></tr>`}
     </tbody></table></div></div>`};
   $("#mu-players").innerHTML=kp(A,B)+kp(B,A);
+  $("#mu-depth").innerHTML=depthChart(A)+depthChart(B);
+  $("#mu-depth").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>openPlayer(el.dataset.p)));
   if(typeof renderH2H==="function"&&muSub.v==="h2h")renderH2H();
   $("#mu-players").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{openPlayer(el.dataset.p)}));
 }
@@ -950,6 +967,41 @@ function showSub(v){if(!SUBS.includes(v))v="cmp";muSub.v=v;store.set("nflhub.mus
   document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
   for(const k of SUBS)$("#mu-s-"+k).hidden=k!==v;
   if(v==="h2h")renderH2H()}
+
+/* ---------- offence depth chart from snap counts (nflverse / PFR) ----------
+   Last 4 team games: QB = the starter (most snaps last game, skipping anyone listed Out / IR now);
+   RB/WR/TE = players on the field consistently (in 2+ of the 4 games and at least 20% / 40% / 25% of snaps on average),
+   topped up to 3 WR / 1 RB / 1 TE healthy players; anyone listed Out or on IR is moved to the end of the row. */
+const DC_RULE={RB:[.20,3,1],WR:[.40,5,3],TE:[.25,3,1]};
+function depthChart(T){
+  const sn=(D.snaps||{})[ab(T)];if(!sn)return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} depth chart</h3></div><p class="hint" style="padding:12px 16px">Snap counts not available yet.</p></div>`;
+  const wks=sn.weeks.slice(-4),lastW=String(wks[wks.length-1]);
+  const injOf=n=>{const x=TM[T].injuries.find(i=>i.player===n);return x?injInfo(x.status):null};
+  const down=n=>{const i=injOf(n);return i&&(i.g==="out"||i.g==="ir")};
+  const ps=Object.entries(sn.players).map(([n,p])=>{const v=wks.map(w=>p.w[String(w)]||0);
+    return{n,pos:p.pos,v,g:v.filter(x=>x>0).length,a:v.reduce((s,x)=>s+x,0)/wks.length,last:p.w[lastW]||0}});
+  const rows=[];
+  const qbs=ps.filter(p=>p.pos==="QB"&&p.g).sort((x,y)=>y.last-x.last||y.a-x.a);
+  const qb=qbs.find(p=>!down(p.n))||qbs[0];
+  rows.push(["QB",qb?[qb]:[]]);
+  for(const pos of ["RB","WR","TE"]){const[min,max,need]=DC_RULE[pos];
+    const pool=ps.filter(p=>p.pos===pos&&p.g>=Math.min(2,wks.length)).sort((x,y)=>y.a-x.a);
+    let list=pool.filter(p=>p.a>=min);
+    // always show a full set (3 WR, 1 RB, 1 TE): top up with the next healthy players by snap share
+    for(const p of pool)if(list.filter(x=>!down(x.n)).length<need&&!list.includes(p)&&!down(p.n))list.push(p);
+    list=[...list.filter(p=>!down(p.n)),...list.filter(p=>down(p.n))].slice(0,max);   // anyone Out / on IR goes to the end
+    rows.push([pos,list])}
+  const cols=Math.max(3,...rows.map(r=>r[1].length));
+  const bars=v=>`<span class="dc-bars" title="Snap % in the last ${v.length} games: ${v.map(x=>Math.round(x*100)+"%").join(", ")}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(x*16))}px"></i>`).join("")}</span>`;
+  const cell=p=>{if(!p)return `<td class="dc-e">–</td>`;const i=injOf(p.n),pid=p.n+"|"+T;
+    const nm=PMAP[pid]?`<a class="plink" data-p="${esc(pid)}">${esc(p.n)}</a>`:`<span>${esc(p.n)}</span>`;
+    const pill=i&&["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}">${esc(i.pill)}</span>`:"";
+    return `<td>${nm}${pill}<span class="dc-sn"><b>${Math.round(p.a*100)}%</b>${bars(p.v)}</span></td>`};
+  const hdr=["Starter","2nd","3rd","4th","5th"].slice(0,cols);
+  return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} offence depth chart</h3><span class="sub">snap share, last ${wks.length} games</span></div>
+    <div class="scroll"><table class="dc"><thead><tr><th>Pos</th>${hdr.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([pos,list])=>`<tr><th>${pos}</th>${hdr.map((_,k)=>pos==="QB"&&k>0?`<td class="dc-e"></td>`:cell(list[k])).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+}
 
 /* ---------- head to head (every meeting since 1999; nflverse history + this season's results) ---------- */
 let H2H=null,h2hBusy=false;const h2hOpt={last:0};
