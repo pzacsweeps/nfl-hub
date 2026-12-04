@@ -1,0 +1,2489 @@
+{
+"updated": "2026-12-04T11:21:46Z",
+"weeks": {
+"1": [
+{
+"h": "Seattle Seahawks",
+"a": "New England Patriots",
+"kick": "2026-09-10T00:20Z",
+"hs": 13,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "San Francisco 49ers",
+"kick": "2026-09-11T00:35Z",
+"hs": 7,
+"as": 27,
+"final": true,
+"neutral": true
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-09-13T17:00Z",
+"hs": 33,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "New Orleans Saints",
+"kick": "2026-09-13T17:00Z",
+"hs": 31,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "New York Jets",
+"kick": "2026-09-13T17:00Z",
+"hs": 10,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Baltimore Ravens",
+"kick": "2026-09-13T17:00Z",
+"hs": 23,
+"as": 41,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Atlanta Falcons",
+"kick": "2026-09-13T17:00Z",
+"hs": 20,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Chicago Bears",
+"kick": "2026-09-13T17:00Z",
+"hs": 37,
+"as": 59,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Cleveland Browns",
+"kick": "2026-09-13T17:00Z",
+"hs": 34,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Buffalo Bills",
+"kick": "2026-09-13T17:00Z",
+"hs": 31,
+"as": 36,
+"final": true,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Miami Dolphins",
+"kick": "2026-09-13T20:25Z",
+"hs": 27,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Green Bay Packers",
+"kick": "2026-09-13T20:25Z",
+"hs": 39,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Washington Commanders",
+"kick": "2026-09-13T20:25Z",
+"hs": 24,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "Arizona Cardinals",
+"kick": "2026-09-13T20:25Z",
+"hs": 14,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Dallas Cowboys",
+"kick": "2026-09-14T00:20Z",
+"hs": 28,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "Denver Broncos",
+"kick": "2026-09-15T00:15Z",
+"hs": 31,
+"as": 10,
+"final": true,
+"neutral": false
+}
+],
+"2": [
+{
+"h": "Buffalo Bills",
+"a": "Detroit Lions",
+"kick": "2026-09-18T00:15Z",
+"hs": 41,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Carolina Panthers",
+"kick": "2026-09-20T17:00Z",
+"hs": 3,
+"as": 34,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Minnesota Vikings",
+"kick": "2026-09-20T17:00Z",
+"hs": 3,
+"as": 9,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Philadelphia Eagles",
+"kick": "2026-09-20T17:00Z",
+"hs": 20,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Pittsburgh Steelers",
+"kick": "2026-09-20T17:00Z",
+"hs": 20,
+"as": 3,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Green Bay Packers",
+"kick": "2026-09-20T17:00Z",
+"hs": 17,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Cleveland Browns",
+"kick": "2026-09-20T17:00Z",
+"hs": 19,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "New Orleans Saints",
+"kick": "2026-09-20T17:00Z",
+"hs": 17,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Cincinnati Bengals",
+"kick": "2026-09-20T17:00Z",
+"hs": 6,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Jacksonville Jaguars",
+"kick": "2026-09-20T20:05Z",
+"hs": 20,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "Las Vegas Raiders",
+"kick": "2026-09-20T20:05Z",
+"hs": 14,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Washington Commanders",
+"kick": "2026-09-20T20:25Z",
+"hs": 37,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Seattle Seahawks",
+"kick": "2026-09-20T20:25Z",
+"hs": 7,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Miami Dolphins",
+"kick": "2026-09-20T20:25Z",
+"hs": 35,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "Indianapolis Colts",
+"kick": "2026-09-21T00:20Z",
+"hs": 33,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "New York Giants",
+"kick": "2026-09-22T00:15Z",
+"hs": 28,
+"as": 6,
+"final": true,
+"neutral": false
+}
+],
+"3": [
+{
+"h": "Green Bay Packers",
+"a": "Atlanta Falcons",
+"kick": "2026-09-25T00:15Z",
+"hs": 14,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Buffalo Bills",
+"a": "Los Angeles Chargers",
+"kick": "2026-09-27T17:00Z",
+"hs": 24,
+"as": 16,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Carolina Panthers",
+"kick": "2026-09-27T17:00Z",
+"hs": 21,
+"as": 18,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "New York Jets",
+"kick": "2026-09-27T17:00Z",
+"hs": 31,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Houston Texans",
+"kick": "2026-09-27T17:00Z",
+"hs": 19,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Kansas City Chiefs",
+"kick": "2026-09-27T17:00Z",
+"hs": 10,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Tennessee Titans",
+"kick": "2026-09-27T17:00Z",
+"hs": 12,
+"as": 7,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Cincinnati Bengals",
+"kick": "2026-09-27T17:00Z",
+"hs": 30,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Seattle Seahawks",
+"kick": "2026-09-27T17:00Z",
+"hs": 33,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "New England Patriots",
+"kick": "2026-09-27T17:00Z",
+"hs": 35,
+"as": 6,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Arizona Cardinals",
+"kick": "2026-09-27T20:05Z",
+"hs": 36,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Minnesota Vikings",
+"kick": "2026-09-27T20:05Z",
+"hs": 16,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Baltimore Ravens",
+"kick": "2026-09-27T20:25Z",
+"hs": 31,
+"as": 34,
+"final": true,
+"neutral": true
+},
+{
+"h": "New Orleans Saints",
+"a": "Las Vegas Raiders",
+"kick": "2026-09-27T20:25Z",
+"hs": 27,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Los Angeles Rams",
+"kick": "2026-09-28T00:20Z",
+"hs": 30,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Philadelphia Eagles",
+"kick": "2026-09-29T00:15Z",
+"hs": 27,
+"as": 7,
+"final": true,
+"neutral": false
+}
+],
+"4": [
+{
+"h": "Cleveland Browns",
+"a": "Pittsburgh Steelers",
+"kick": "2026-10-02T00:15Z",
+"hs": 27,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Indianapolis Colts",
+"kick": "2026-10-04T13:30Z",
+"hs": 13,
+"as": 30,
+"final": true,
+"neutral": true
+},
+{
+"h": "Buffalo Bills",
+"a": "New England Patriots",
+"kick": "2026-10-04T17:00Z",
+"hs": 26,
+"as": 29,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "New York Jets",
+"kick": "2026-10-04T17:00Z",
+"hs": 23,
+"as": 12,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Jacksonville Jaguars",
+"kick": "2026-10-04T17:00Z",
+"hs": 17,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Arizona Cardinals",
+"kick": "2026-10-04T17:00Z",
+"hs": 36,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Los Angeles Rams",
+"kick": "2026-10-04T17:00Z",
+"hs": 20,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Green Bay Packers",
+"kick": "2026-10-04T17:00Z",
+"hs": 14,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Tennessee Titans",
+"kick": "2026-10-04T17:00Z",
+"hs": 24,
+"as": 18,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Dallas Cowboys",
+"kick": "2026-10-04T17:00Z",
+"hs": 30,
+"as": 34,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Miami Dolphins",
+"kick": "2026-10-04T20:05Z",
+"hs": 15,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Kansas City Chiefs",
+"kick": "2026-10-04T20:25Z",
+"hs": 27,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Denver Broncos",
+"kick": "2026-10-04T20:25Z",
+"hs": 24,
+"as": 14,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Los Angeles Chargers",
+"kick": "2026-10-04T20:25Z",
+"hs": 30,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Detroit Lions",
+"kick": "2026-10-05T00:20Z",
+"hs": 32,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Atlanta Falcons",
+"kick": "2026-10-06T00:15Z",
+"hs": 24,
+"as": 45,
+"final": true,
+"neutral": false
+}
+],
+"5": [
+{
+"h": "Dallas Cowboys",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-10-09T00:15Z",
+"hs": 16,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Philadelphia Eagles",
+"kick": "2026-10-11T13:30Z",
+"hs": 19,
+"as": 17,
+"final": true,
+"neutral": true
+},
+{
+"h": "Green Bay Packers",
+"a": "Chicago Bears",
+"kick": "2026-10-11T17:00Z",
+"hs": 31,
+"as": 7,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Houston Texans",
+"kick": "2026-10-11T17:00Z",
+"hs": 3,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Cincinnati Bengals",
+"kick": "2026-10-11T17:00Z",
+"hs": 24,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Las Vegas Raiders",
+"kick": "2026-10-11T17:00Z",
+"hs": 45,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Minnesota Vikings",
+"kick": "2026-10-11T17:00Z",
+"hs": 13,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Cleveland Browns",
+"kick": "2026-10-11T17:00Z",
+"hs": 17,
+"as": 12,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Indianapolis Colts",
+"kick": "2026-10-11T17:00Z",
+"hs": 34,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "New York Giants",
+"kick": "2026-10-11T17:00Z",
+"hs": 27,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "Denver Broncos",
+"kick": "2026-10-11T20:05Z",
+"hs": 17,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Detroit Lions",
+"kick": "2026-10-11T20:25Z",
+"hs": 21,
+"as": 45,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "San Francisco 49ers",
+"kick": "2026-10-11T20:25Z",
+"hs": 29,
+"as": 32,
+"final": true,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Baltimore Ravens",
+"kick": "2026-10-12T00:20Z",
+"hs": 23,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "Buffalo Bills",
+"kick": "2026-10-13T00:15Z",
+"hs": 34,
+"as": 37,
+"final": true,
+"neutral": false
+}
+],
+"6": [
+{
+"h": "Denver Broncos",
+"a": "Seattle Seahawks",
+"kick": "2026-10-16T00:15Z",
+"hs": 17,
+"as": 14,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Houston Texans",
+"kick": "2026-10-18T13:30Z",
+"hs": 31,
+"as": 34,
+"final": true,
+"neutral": true
+},
+{
+"h": "Atlanta Falcons",
+"a": "Chicago Bears",
+"kick": "2026-10-18T17:00Z",
+"hs": 23,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Baltimore Ravens",
+"kick": "2026-10-18T17:00Z",
+"hs": 13,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Tennessee Titans",
+"kick": "2026-10-18T17:00Z",
+"hs": 20,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "New York Jets",
+"kick": "2026-10-18T17:00Z",
+"hs": 26,
+"as": 19,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "New Orleans Saints",
+"kick": "2026-10-18T17:00Z",
+"hs": 27,
+"as": 34,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Carolina Panthers",
+"kick": "2026-10-18T17:00Z",
+"hs": 14,
+"as": 25,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Pittsburgh Steelers",
+"kick": "2026-10-18T17:00Z",
+"hs": 19,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "Arizona Cardinals",
+"kick": "2026-10-18T20:05Z",
+"hs": 16,
+"as": 18,
+"final": true,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "Los Angeles Chargers",
+"kick": "2026-10-18T20:25Z",
+"hs": 22,
+"as": 6,
+"final": true,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Buffalo Bills",
+"kick": "2026-10-18T20:25Z",
+"hs": 30,
+"as": 33,
+"final": true,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Dallas Cowboys",
+"kick": "2026-10-19T00:20Z",
+"hs": 23,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Washington Commanders",
+"kick": "2026-10-20T00:15Z",
+"hs": 23,
+"as": 17,
+"final": true,
+"neutral": false
+}
+],
+"7": [
+{
+"h": "Chicago Bears",
+"a": "New England Patriots",
+"kick": "2026-10-23T00:15Z",
+"hs": 30,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Pittsburgh Steelers",
+"kick": "2026-10-25T13:30Z",
+"hs": 10,
+"as": 16,
+"final": true,
+"neutral": true
+},
+{
+"h": "Atlanta Falcons",
+"a": "San Francisco 49ers",
+"kick": "2026-10-25T17:00Z",
+"hs": 29,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Cleveland Browns",
+"kick": "2026-10-25T17:00Z",
+"hs": 24,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Indianapolis Colts",
+"kick": "2026-10-25T17:00Z",
+"hs": 16,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Miami Dolphins",
+"kick": "2026-10-25T17:00Z",
+"hs": 25,
+"as": 28,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-10-25T17:00Z",
+"hs": 13,
+"as": 43,
+"final": true,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Cincinnati Bengals",
+"kick": "2026-10-25T17:00Z",
+"hs": 13,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "New York Giants",
+"kick": "2026-10-25T17:00Z",
+"hs": 21,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Denver Broncos",
+"kick": "2026-10-25T20:05Z",
+"hs": 16,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "Green Bay Packers",
+"kick": "2026-10-25T20:25Z",
+"hs": 20,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Los Angeles Rams",
+"kick": "2026-10-25T20:25Z",
+"hs": 21,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Kansas City Chiefs",
+"kick": "2026-10-26T00:20Z",
+"hs": 20,
+"as": 3,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Dallas Cowboys",
+"kick": "2026-10-27T00:15Z",
+"hs": 21,
+"as": 38,
+"final": true,
+"neutral": false
+}
+],
+"8": [
+{
+"h": "Green Bay Packers",
+"a": "Carolina Panthers",
+"kick": "2026-10-30T00:15Z",
+"hs": 27,
+"as": 19,
+"final": true,
+"neutral": false
+},
+{
+"h": "Buffalo Bills",
+"a": "Baltimore Ravens",
+"kick": "2026-11-01T18:00Z",
+"hs": 36,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Tennessee Titans",
+"kick": "2026-11-01T18:00Z",
+"hs": 43,
+"as": 36,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Arizona Cardinals",
+"kick": "2026-11-01T18:00Z",
+"hs": 30,
+"as": 33,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "Minnesota Vikings",
+"kick": "2026-11-01T18:00Z",
+"hs": 19,
+"as": 15,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Las Vegas Raiders",
+"kick": "2026-11-01T18:00Z",
+"hs": 33,
+"as": 38,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Cleveland Browns",
+"kick": "2026-11-01T18:00Z",
+"hs": 27,
+"as": 6,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Atlanta Falcons",
+"kick": "2026-11-01T18:00Z",
+"hs": 16,
+"as": 0,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Indianapolis Colts",
+"kick": "2026-11-01T18:00Z",
+"hs": 42,
+"as": 7,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "Los Angeles Chargers",
+"kick": "2026-11-01T21:05Z",
+"hs": 24,
+"as": 9,
+"final": true,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Kansas City Chiefs",
+"kick": "2026-11-01T21:25Z",
+"hs": 28,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "New England Patriots",
+"kick": "2026-11-01T21:25Z",
+"hs": 19,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Philadelphia Eagles",
+"kick": "2026-11-02T01:20Z",
+"hs": 27,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Chicago Bears",
+"kick": "2026-11-03T01:15Z",
+"hs": 17,
+"as": 34,
+"final": true,
+"neutral": false
+}
+],
+"9": [
+{
+"h": "Baltimore Ravens",
+"a": "Jacksonville Jaguars",
+"kick": "2026-11-06T01:15Z",
+"hs": 10,
+"as": 33,
+"final": true,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Cincinnati Bengals",
+"kick": "2026-11-08T14:30Z",
+"hs": 17,
+"as": 34,
+"final": true,
+"neutral": true
+},
+{
+"h": "Indianapolis Colts",
+"a": "Dallas Cowboys",
+"kick": "2026-11-08T18:00Z",
+"hs": 23,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "New York Jets",
+"kick": "2026-11-08T18:00Z",
+"hs": 35,
+"as": 12,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Detroit Lions",
+"kick": "2026-11-08T18:00Z",
+"hs": 9,
+"as": 19,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Cleveland Browns",
+"kick": "2026-11-08T18:00Z",
+"hs": 23,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "New York Giants",
+"kick": "2026-11-08T18:00Z",
+"hs": 11,
+"as": 19,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Los Angeles Rams",
+"kick": "2026-11-08T18:00Z",
+"hs": 13,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Denver Broncos",
+"kick": "2026-11-08T18:00Z",
+"hs": 21,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "Houston Texans",
+"kick": "2026-11-08T21:05Z",
+"hs": 22,
+"as": 44,
+"final": true,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Green Bay Packers",
+"kick": "2026-11-08T21:25Z",
+"hs": 27,
+"as": 45,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Las Vegas Raiders",
+"kick": "2026-11-08T21:25Z",
+"hs": 38,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Arizona Cardinals",
+"kick": "2026-11-08T21:25Z",
+"hs": 17,
+"as": 3,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-11-09T01:20Z",
+"hs": 27,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Buffalo Bills",
+"kick": "2026-11-10T01:15Z",
+"hs": 6,
+"as": 23,
+"final": true,
+"neutral": false
+}
+],
+"10": [
+{
+"h": "New York Giants",
+"a": "Washington Commanders",
+"kick": "2026-11-13T01:15Z",
+"hs": 21,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "New England Patriots",
+"kick": "2026-11-15T14:30Z",
+"hs": 35,
+"as": 10,
+"final": true,
+"neutral": true
+},
+{
+"h": "Atlanta Falcons",
+"a": "Kansas City Chiefs",
+"kick": "2026-11-15T18:00Z",
+"hs": 13,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Houston Texans",
+"kick": "2026-11-15T18:00Z",
+"hs": 27,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Minnesota Vikings",
+"kick": "2026-11-15T18:00Z",
+"hs": 10,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Jacksonville Jaguars",
+"kick": "2026-11-15T18:00Z",
+"hs": 23,
+"as": 40,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Miami Dolphins",
+"kick": "2026-11-15T18:00Z",
+"hs": 24,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Carolina Panthers",
+"kick": "2026-11-15T18:00Z",
+"hs": 17,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Buffalo Bills",
+"kick": "2026-11-15T18:00Z",
+"hs": 12,
+"as": 31,
+"final": true,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Seattle Seahawks",
+"kick": "2026-11-15T21:05Z",
+"hs": 13,
+"as": 21,
+"final": true,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Los Angeles Rams",
+"kick": "2026-11-15T21:05Z",
+"hs": 6,
+"as": 34,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "San Francisco 49ers",
+"kick": "2026-11-15T21:25Z",
+"hs": 40,
+"as": 46,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Pittsburgh Steelers",
+"kick": "2026-11-16T01:20Z",
+"hs": 38,
+"as": 18,
+"final": true,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Los Angeles Chargers",
+"kick": "2026-11-17T01:15Z",
+"hs": 20,
+"as": 23,
+"final": true,
+"neutral": false
+}
+],
+"11": [
+{
+"h": "Houston Texans",
+"a": "Indianapolis Colts",
+"kick": "2026-11-20T01:15Z",
+"hs": 26,
+"as": 3,
+"final": true,
+"neutral": false
+},
+{
+"h": "Buffalo Bills",
+"a": "Miami Dolphins",
+"kick": "2026-11-22T18:00Z",
+"hs": 26,
+"as": 9,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "New Orleans Saints",
+"kick": "2026-11-22T18:00Z",
+"hs": 21,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Tennessee Titans",
+"kick": "2026-11-22T18:00Z",
+"hs": 51,
+"as": 30,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-11-22T18:00Z",
+"hs": 31,
+"as": 21,
+"final": true,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "Arizona Cardinals",
+"kick": "2026-11-22T18:00Z",
+"hs": 34,
+"as": 7,
+"final": true,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Pittsburgh Steelers",
+"kick": "2026-11-22T18:00Z",
+"hs": 19,
+"as": 16,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Baltimore Ravens",
+"kick": "2026-11-22T18:00Z",
+"hs": 35,
+"as": 33,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "New York Jets",
+"kick": "2026-11-22T21:05Z",
+"hs": 24,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Las Vegas Raiders",
+"kick": "2026-11-22T21:25Z",
+"hs": 38,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Jacksonville Jaguars",
+"kick": "2026-11-22T21:25Z",
+"hs": 23,
+"as": 18,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Minnesota Vikings",
+"kick": "2026-11-23T01:20Z",
+"hs": 35,
+"as": 10,
+"final": true,
+"neutral": true
+},
+{
+"h": "Washington Commanders",
+"a": "Cincinnati Bengals",
+"kick": "2026-11-24T01:15Z",
+"hs": 22,
+"as": 20,
+"final": true,
+"neutral": false
+}
+],
+"12": [
+{
+"h": "Los Angeles Rams",
+"a": "Green Bay Packers",
+"kick": "2026-11-26T01:00Z",
+"hs": 26,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "Chicago Bears",
+"kick": "2026-11-26T18:00Z",
+"hs": 35,
+"as": 39,
+"final": true,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Philadelphia Eagles",
+"kick": "2026-11-26T21:30Z",
+"hs": 38,
+"as": 39,
+"final": true,
+"neutral": false
+},
+{
+"h": "Buffalo Bills",
+"a": "Kansas City Chiefs",
+"kick": "2026-11-27T01:20Z",
+"hs": 13,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Denver Broncos",
+"kick": "2026-11-27T20:00Z",
+"hs": 27,
+"as": 5,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "New Orleans Saints",
+"kick": "2026-11-29T18:00Z",
+"hs": 19,
+"as": 9,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "New York Giants",
+"kick": "2026-11-29T18:00Z",
+"hs": 30,
+"as": 34,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "New York Jets",
+"kick": "2026-11-29T18:00Z",
+"hs": 12,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Atlanta Falcons",
+"kick": "2026-11-29T18:00Z",
+"hs": 28,
+"as": 14,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Tennessee Titans",
+"kick": "2026-11-29T18:00Z",
+"hs": 37,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Baltimore Ravens",
+"kick": "2026-11-29T18:00Z",
+"hs": 26,
+"as": 23,
+"final": true,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "New England Patriots",
+"kick": "2026-11-29T21:05Z",
+"hs": 10,
+"as": 35,
+"final": true,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Washington Commanders",
+"kick": "2026-11-29T21:25Z",
+"hs": 17,
+"as": 27,
+"final": true,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Seattle Seahawks",
+"kick": "2026-11-29T21:25Z",
+"hs": 20,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Las Vegas Raiders",
+"kick": "2026-11-30T01:20Z",
+"hs": 13,
+"as": 16,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Carolina Panthers",
+"kick": "2026-12-01T01:15Z",
+"hs": 20,
+"as": 38,
+"final": true,
+"neutral": false
+}
+],
+"13": [
+{
+"h": "Los Angeles Rams",
+"a": "Kansas City Chiefs",
+"kick": "2026-12-04T01:15Z",
+"hs": 10,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Detroit Lions",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Jacksonville Jaguars",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Cincinnati Bengals",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Washington Commanders",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Green Bay Packers",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "San Francisco 49ers",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Los Angeles Chargers",
+"kick": "2026-12-06T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Miami Dolphins",
+"kick": "2026-12-06T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Philadelphia Eagles",
+"kick": "2026-12-06T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Carolina Panthers",
+"kick": "2026-12-06T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Buffalo Bills",
+"kick": "2026-12-06T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Houston Texans",
+"kick": "2026-12-07T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Dallas Cowboys",
+"kick": "2026-12-08T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+],
+"14": [
+{
+"h": "New England Patriots",
+"a": "Minnesota Vikings",
+"kick": "2026-12-11T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Kansas City Chiefs",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Atlanta Falcons",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "Tennessee Titans",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Chicago Bears",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Denver Broncos",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Indianapolis Colts",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Houston Texans",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "New Orleans Saints",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-12-13T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Los Angeles Chargers",
+"kick": "2026-12-13T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Los Angeles Rams",
+"kick": "2026-12-13T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "New York Giants",
+"kick": "2026-12-13T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Buffalo Bills",
+"kick": "2026-12-14T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Pittsburgh Steelers",
+"kick": "2026-12-15T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+],
+"15": [
+{
+"h": "Los Angeles Chargers",
+"a": "San Francisco 49ers",
+"kick": "2026-12-18T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Seattle Seahawks",
+"kick": "2026-12-19T22:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Buffalo Bills",
+"a": "Chicago Bears",
+"kick": "2026-12-20T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Miami Dolphins",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Indianapolis Colts",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Cleveland Browns",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Baltimore Ravens",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "New Orleans Saints",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Atlanta Falcons",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Cincinnati Bengals",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Jacksonville Jaguars",
+"kick": "2026-12-20T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "New York Jets",
+"kick": "2026-12-20T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Denver Broncos",
+"kick": "2026-12-20T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "Dallas Cowboys",
+"kick": "2026-12-20T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Detroit Lions",
+"kick": "2026-12-21T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "New England Patriots",
+"kick": "2026-12-22T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+],
+"16": [
+{
+"h": "Philadelphia Eagles",
+"a": "Houston Texans",
+"kick": "2026-12-25T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Green Bay Packers",
+"kick": "2026-12-25T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Buffalo Bills",
+"kick": "2026-12-25T21:30Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Los Angeles Rams",
+"kick": "2026-12-26T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-12-27T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Cincinnati Bengals",
+"kick": "2026-12-27T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Washington Commanders",
+"kick": "2026-12-27T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Carolina Panthers",
+"kick": "2026-12-27T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Los Angeles Chargers",
+"kick": "2026-12-27T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Arizona Cardinals",
+"kick": "2026-12-27T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "New England Patriots",
+"kick": "2026-12-27T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Cleveland Browns",
+"kick": "2026-12-27T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Las Vegas Raiders",
+"a": "Tennessee Titans",
+"kick": "2026-12-27T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "San Francisco 49ers",
+"kick": "2026-12-27T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "Jacksonville Jaguars",
+"kick": "2026-12-28T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Detroit Lions",
+"a": "New York Giants",
+"kick": "2026-12-29T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+],
+"17": [
+{
+"h": "Cincinnati Bengals",
+"a": "Baltimore Ravens",
+"kick": "2027-01-01T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Denver Broncos",
+"kick": "2027-01-03T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Los Angeles Chargers",
+"a": "Kansas City Chiefs",
+"kick": "2027-01-03T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "Los Angeles Rams",
+"kick": "2027-01-03T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Washington Commanders",
+"kick": "2027-01-03T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "New Orleans Saints",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Cleveland Browns",
+"a": "Indianapolis Colts",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Dallas Cowboys",
+"a": "New York Giants",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Pittsburgh Steelers",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Buffalo Bills",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "Minnesota Vikings",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Seattle Seahawks",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "Las Vegas Raiders",
+"kick": "2027-01-03T21:05Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Detroit Lions",
+"kick": "2027-01-03T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "San Francisco 49ers",
+"a": "Philadelphia Eagles",
+"kick": "2027-01-04T01:20Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Houston Texans",
+"kick": "2027-01-05T01:15Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+],
+"18": [
+{
+"h": "Buffalo Bills",
+"a": "New York Jets",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Cincinnati Bengals",
+"a": "Cleveland Browns",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Los Angeles Chargers",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Detroit Lions",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Jacksonville Jaguars",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Kansas City Chiefs",
+"a": "Las Vegas Raiders",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Los Angeles Rams",
+"a": "Seattle Seahawks",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Chicago Bears",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Miami Dolphins",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Tampa Bay Buccaneers",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Philadelphia Eagles",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Arizona Cardinals",
+"a": "San Francisco 49ers",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Dallas Cowboys",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Atlanta Falcons",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Pittsburgh Steelers",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Tennessee Titans",
+"kick": "2027-01-10T05:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+}
+]
+}
+}
