@@ -744,7 +744,7 @@ function renderSchedule(){
         <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
         <td class="num">${m?`<span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}`:'<span class="muted">–</span>'}</td>
         <td class="muted">${esc(g.notes||(g.ha==="Neutral"?"Neutral site":""))}</td>
-        <td class="c">${!m&&g.proj?`<span class="res-${g.proj.toLowerCase()==="w"?"w":g.proj.toLowerCase()==="l"?"l":"t"}">${esc(g.proj)}</span>`:""}</td></tr>`}).join("");
+</tr>`}).join("");
     body.innerHTML=`<div class="panel">
       <div class="team-card"><h3>${logo(t.name,"tl lg")}${esc(t.name)}</h3>
         <div class="kv"><span>Record</span><span class="num">${s.record}</span></div>
@@ -752,7 +752,7 @@ function renderSchedule(){
         <div class="kv"><span>Pts / G</span><span class="num">${fmt(s.ppg)} – ${fmt(s.papg)}</span></div>
         <div class="kv"><span>Head coach</span><span>${esc(t.coach||"–")}</span></div>
       </div>
-      <div class="scroll"><table><thead><tr><th>Wk</th><th>Date</th><th>Opponent</th><th>Result</th><th>Notes</th><th class="c" title="PZAC projected result">Proj.</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="scroll"><table><thead><tr><th>Wk</th><th>Date</th><th>Opponent</th><th>Result</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     body.querySelectorAll(".mu-go").forEach(el=>el.addEventListener("click",()=>openMatchup(el.dataset.a,el.dataset.h)));
   }
 }
