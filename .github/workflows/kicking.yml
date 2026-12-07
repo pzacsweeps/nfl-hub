@@ -1,0 +1,15 @@
+name: Kicking stats
+# Field goals and extra points from ESPN box scores. Also run by the tick with each morning-after results update.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: hub-data
+  cancel-in-progress: false
+jobs:
+  kicking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipeline/publish.sh "Kicking stats (ESPN box scores)" bash -c "python3 pipeline/fetch_kicking.py && python3 pipeline/build_site.py"
