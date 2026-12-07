@@ -420,7 +420,18 @@ img.tl.lg{width:40px;height:40px;margin-right:10px}
 
 /* ===== standings ===== */
 .tabbar .tabs{max-width:820px}
-.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:12px}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(680px,1fr));gap:12px}
+@media (max-width:760px){.st-grid{grid-template-columns:1fr}}
+/* standings: numbers the same size as the names, and room so names never run into the record */
+table.st td{font:500 14.5px var(--font);font-variant-numeric:tabular-nums}
+table.st td.num b{font-weight:700}
+table.st th{font-size:11px}
+table.st td.st-tm{font-size:14.5px;padding-right:18px;min-width:150px}
+table.st{width:100%;table-layout:fixed;display:table!important}
+table.st th.l{width:24%}
+table.st th.c{width:56px}
+@media (max-width:640px){table.st{table-layout:auto}table.st th.l{width:auto}}
+table.st td.seed{font-size:14px}
 @media (max-width:640px){.st-grid{grid-template-columns:1fr}}
 table.st th,table.st td{text-align:right;white-space:nowrap}
 table.st th.l,table.st td.st-tm{text-align:left}
