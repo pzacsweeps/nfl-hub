@@ -476,6 +476,39 @@ table.dc .dc-sn em{font-style:normal;font-size:11px}
 .dc-bars{display:inline-flex;align-items:flex-end;gap:2px;height:16px}
 .dc-bars i{display:block;width:5px;background:var(--gold);border-radius:1px;opacity:.85}
 table.dc td.dc-e{color:var(--muted)}
+
+/* ===== box score ===== */
+.game.done{cursor:pointer}.game.done:hover{border-color:var(--gold)}
+a.bxl{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px;cursor:pointer}
+a.bxl:hover{color:var(--gold)}
+.bx-back{position:fixed;inset:0;background:rgba(4,8,16,.72);backdrop-filter:blur(3px);z-index:100;display:none;overflow-y:auto;padding:28px 14px}
+.bx-back.on{display:block}
+body.bx-open{overflow:hidden}
+.bx{position:relative;max-width:1100px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bx-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:15px;cursor:pointer}
+.bx-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:4px 30px 6px}
+.bx-side{display:flex;align-items:center;gap:12px;font:800 22px var(--display);text-transform:uppercase;letter-spacing:.03em}
+.bx-side.r{justify-content:flex-end}
+.bx-side img.tl.lg{width:52px;height:52px;margin:0}
+.bx-score{display:flex;align-items:center;gap:16px;font:800 44px "HubMark",var(--display);color:var(--muted)}
+.bx-score .win{color:var(--fg)}
+.bx-score em{font:700 11px var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-style:normal}
+.bx-meta{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
+.bx-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){.bx-grid{grid-template-columns:1fr}}
+.bx-team h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:700 16px var(--font);margin:0 0 6px}
+.bx-team h3 img.tl{width:24px;height:24px;margin:0}
+.bx-tot{flex-basis:100%;font-size:12px;font-weight:500;color:var(--muted)}
+.bx-res{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px}
+.bx-res.w{background:rgba(31,196,107,.18);color:#4cd98a}.bx-res.l{background:rgba(255,77,94,.16);color:#ff6b7c}.bx-res.t{background:var(--surface-2);color:var(--muted)}
+.bx-sec{margin-top:10px}
+.bx-sec h4{margin:0 0 4px;font:700 11px var(--font);text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+table.bx-tbl{width:100%;font-size:13.5px}
+table.bx-tbl th{text-align:right;font-size:11px}table.bx-tbl th.l,table.bx-tbl td.l{text-align:left}
+table.bx-tbl td{text-align:right;padding:6px 8px;font:500 13.5px var(--font);font-variant-numeric:tabular-nums}
+table.bx-tbl td.l{font-weight:600}
+.bx-note{margin:14px 0 0;text-align:center}
+@media (max-width:640px){.bx{padding:16px 10px}.bx-head{margin:4px 0;gap:8px}.bx-side{font-size:15px;gap:6px}.bx-side img.tl.lg{width:34px;height:34px}.bx-score{font-size:30px;gap:8px}.bx-back{padding:10px 6px}}
 </style>
 </head>
 <body>
@@ -720,7 +753,7 @@ function renderSchedule(){
     const done=W.games.filter(g=>g.done).length;
     $("#sch-sub").textContent=`${W.games.length} games · ${done?done+" final":"upcoming"}. Tap a team for its full schedule, or an upcoming game to open its matchup.`;
     const side=(t,s,o,done)=>{const cls=!done?"":s>o?"win":s<o?"lose":"";return `<div class="tm ${cls}" data-team="${esc(t)}">${logo(t)}<span class="nm">${esc(t)}</span></div><div class="sc num ${cls==="lose"?"lose":""}">${done?s:""}</div>`};
-    body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" ${g.done?"":'title="Open this game in Matchup"'}>
+    body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"done":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" data-w="${g.wk}" title="${g.done?"Box score":"Open this game in Matchup"}">
         <div class="meta"><span>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}${g.neutral?" · neutral":""}</span><span class="note">${esc(g.notes||"")}</span></div>
         ${side(g.away,g.as,g.hs,g.done)}
         ${side(g.home,g.hs,g.as,g.done)}
@@ -729,6 +762,7 @@ function renderSchedule(){
       ${W.byes.length?`<p class="byes">Bye: ${W.byes.map(t=>esc(ab(t))).join(", ")}</p>`:""}`;
     body.querySelectorAll(".tm .nm, .tm img.tl").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
     body.querySelectorAll(".game.fut").forEach(el=>el.addEventListener("click",()=>openMatchup(el.dataset.a,el.dataset.h)));
+    body.querySelectorAll(".game.done").forEach(el=>el.addEventListener("click",e=>{if(e.target.closest(".tm .nm, .tm img.tl"))return;openBox(+el.dataset.w,el.dataset.a,el.dataset.h)}));
   }else{
     $("#sch-team").value=sch.team;
     const t=TM[sch.team],s=D.summary[sch.team];
@@ -742,7 +776,7 @@ function renderSchedule(){
       const pre=g.ha==="Away"?"@":g.ha==="Neutral"?"vs":"vs";
       return `<tr class="${isNext?"next":""}"><td class="num">${g.wk}</td><td>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}</td>
         <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
-        <td class="num">${m?`<span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}`:'<span class="muted">–</span>'}</td>
+        <td class="num">${m?`<a class="bxl" data-w="${g.wk}" data-a="${esc(t.name)}" data-h="${esc(g.opp)}" title="Box score"><span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}</a>`:'<span class="muted">–</span>'}</td>
         <td class="muted">${esc(g.notes||(g.ha==="Neutral"?"Neutral site":""))}</td>
 </tr>`}).join("");
     body.innerHTML=`<div class="panel">
@@ -762,6 +796,42 @@ $("#sch-week").onchange=e=>{sch.week=+e.target.value;renderSchedule()};
 $("#sch-prev").onclick=()=>{sch.week=Math.max(1,sch.week-1);renderSchedule()};
 $("#sch-next").onclick=()=>{sch.week=Math.min(18,sch.week+1);renderSchedule()};
 $("#sch-team").onchange=e=>{sch.team=e.target.value;renderSchedule()};
+
+/* ================= BOX SCORE (from the players' game logs + the result) ================= */
+function openBox(wk,A,B){
+  const W=WEEKS[wk];if(!W)return;
+  const g=W.games.find(x=>(x.home===A&&x.away===B)||(x.home===B&&x.away===A));if(!g||!g.done)return;
+  const lines=[];
+  for(const p of D.players)for(const x of p.games){const tm=x.tm||p.team;
+    if(x.wk===wk&&((tm===g.home&&x.opp===g.away)||(tm===g.away&&x.opp===g.home)))lines.push({...x,name:p.name,pos:p.pos,team:tm,pid:p.name+"|"+p.team})}
+  const nm=x=>PMAP[x.pid]?`<a class="plink" data-p="${esc(x.pid)}">${esc(x.name)}</a>`:esc(x.name);
+  const sect=(team,title,cols,filter,sort)=>{const ps=lines.filter(x=>x.team===team&&filter(x)).sort(sort);if(!ps.length)return "";
+    return `<div class="bx-sec"><h4>${title}</h4><table class="bx-tbl"><thead><tr><th class="l">Player</th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
+      <tbody>${ps.map(x=>`<tr><td class="l">${nm(x)} <span class="muted">${x.pos}</span></td>${cols.map(c=>`<td class="num">${c[1](x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+  const side=team=>{const won=team===g.home?g.hs>g.as:g.as>g.hs,tie=g.hs===g.as;
+    const tot=k=>lines.filter(x=>x.team===team).reduce((s,x)=>s+(x[k]||0),0);
+    const body=sect(team,"Passing",[["C/ATT",x=>`${x.cmp}/${x.patt}`],["YDS",x=>x.pyds],["AVG",x=>x.patt?(x.pyds/x.patt).toFixed(1):"–"],["TD",x=>x.ptd],["INT",x=>x.int]],x=>x.patt>0,(a,b)=>b.patt-a.patt)
+      +sect(team,"Rushing",[["CAR",x=>x.ratt],["YDS",x=>x.ryds],["AVG",x=>x.ratt?(x.ryds/x.ratt).toFixed(1):"–"],["TD",x=>x.rtd]],x=>x.ratt>0,(a,b)=>b.ryds-a.ryds)
+      +sect(team,"Receiving",[["REC",x=>x.rec],["TGT",x=>x.tgt],["YDS",x=>x.recyds],["AVG",x=>x.rec?(x.recyds/x.rec).toFixed(1):"–"],["TD",x=>x.rectd]],x=>x.tgt>0||x.rec>0,(a,b)=>b.recyds-a.recyds);
+    return `<div class="bx-team"><h3>${logo(team)}${esc(team)} <span class="bx-res ${tie?"t":won?"w":"l"}">${tie?"T":won?"W":"L"}</span>
+      ${body?`<span class="bx-tot">${tot("pyds")} pass yds · ${tot("ryds")} rush yds · ${tot("ptd")+tot("rtd")} offensive TD</span>`:""}</h3>${body||'<p class="hint">Player stats for this game arrive with the Tuesday update.</p>'}</div>`};
+  let box=$("#boxModal");
+  if(!box){box=document.createElement("div");box.id="boxModal";box.className="bx-back";document.body.append(box);
+    box.addEventListener("click",e=>{if(e.target===box||e.target.closest(".bx-x"))closeBox()});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()})}
+  const sa=g.as,sh=g.hs;
+  box.innerHTML=`<div class="bx" role="dialog" aria-label="Box score"><button class="bx-x" aria-label="Close">✕</button>
+    <div class="bx-head"><div class="bx-side">${logo(g.away,"tl lg")}<b>${esc(g.away.split(" ").slice(-1)[0])}</b></div>
+      <div class="bx-score"><span class="${sa>sh?"win":""}">${sa}</span><em>Final</em><span class="${sh>sa?"win":""}">${sh}</span></div>
+      <div class="bx-side r"><b>${esc(g.home.split(" ").slice(-1)[0])}</b>${logo(g.home,"tl lg")}</div></div>
+    <p class="bx-meta">Week ${wk}${g.kick?" · "+kickFmt(g.kick):g.date?" · "+esc(g.date):""}${g.neutral?" · neutral site":""}</p>
+    <div class="bx-grid">${side(g.away)}${side(g.home)}</div>
+    ${lines.length?'<p class="hint bx-note">Passing, rushing and receiving for the players the hub tracks (QB, RB, WR, TE).</p>':""}</div>`;
+  box.querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{closeBox();openPlayer(el.dataset.p)}));
+  box.classList.add("on");document.body.classList.add("bx-open");
+}
+function closeBox(){const b=$("#boxModal");if(b)b.classList.remove("on");document.body.classList.remove("bx-open")}
+document.addEventListener("click",e=>{const a=e.target.closest("a.bxl");if(!a)return;e.preventDefault();e.stopPropagation();openBox(+a.dataset.w,a.dataset.a,a.dataset.h)},true);
 
 /* ================= STANDINGS (worked out from the results) ================= */
 /* Tie-breaks follow the NFL's order in simplified form: win %, head-to-head, division record (same division),
@@ -1200,7 +1270,7 @@ function renderPlayer(){
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${D.dvpCols.length}">Opponent defence · allowed per game &amp; rank</th></tr>`;
   const head2=`<tr><th class="stick">Wk</th><th>Opp</th>${cols.map(c=>`<th class="r">${c[0]}</th>`).join("")}<th class="c" title="${esc(plab)} vs your line">Prop ${pp.line}</th>${D.dvpCols.map((c,i)=>`<th class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${esc(c.label)}</th>`).join("")}</tr>`;
   const games=p.games.map(g=>{const dv=D.dvp[g.opp];
-    return `<tr><td class="stick num">${g.wk}</td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}${abT(g.opp)}</td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
+    return `<tr><td class="stick num"><a class="bxl" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score">${g.wk}</a></td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}${abT(g.opp)}</td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
     ${D.dvpCols.map((c,i)=>`<td class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}"><div class="cell2">${rk(dv?.rank[c.key],false)}<small>${dv?fmt(dv.val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1"):"–"}</small></div></td>`).join("")}</tr>`}).join("");
   const n=p.games.length;
   const foot=`<tr><td class="stick">Avg</td><td></td>${cols.map(c=>`<td class="r num">${fmt(p.games.reduce((s,g)=>s+g[c[1]],0)/n)}</td>`).join("")}<td class="c num">${p.games.filter(g=>pval(g,pp.stat)>pp.line).length}/${n}</td>${D.dvpCols.map((c,i)=>{const rs=p.games.map(g=>D.dvp[g.opp]?.rank[c.key]).filter(x=>x!=null);const m=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;return `<td class="c num ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${m==null?"–":rk(Math.round(m),false,"Average opponent rank "+m.toFixed(1))}</td>`}).join("")}</tr>`;
