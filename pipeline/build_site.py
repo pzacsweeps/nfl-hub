@@ -37,6 +37,26 @@ if os.path.exists(rp):
         sm = dj["summary"].get(t["name"])
         if sm is not None:
             sm["record"], sm["home"], sm["away"] = f(c[""]), f(c["Home"]), f(c["Away"])
+# kickers: per-game kicking lines (box scores, team field goals) and K players for the player card
+kp = os.path.join(HERE, "kicking.json")
+dj["kick"] = {}
+if os.path.exists(kp):
+    KG = sorted(json.load(open(kp))["games"].values(), key=lambda g: g["wk"])
+    kplayers = {}
+    for g in KG:
+        for k in g["kickers"]:
+            opp = g["away"] if k["team"] == g["home"] else g["home"]
+            dj["kick"].setdefault(str(g["wk"]), []).append({"t": k["team"], "o": opp, "n": k["name"], "fgm": k["fgm"], "fga": k["fga"],
+                                                           "long": k["long"], "xpm": k["xpm"], "xpa": k["xpa"], "pts": k["pts"]})
+            P = kplayers.setdefault(k["id"], {"name": k["name"], "pos": "K", "games": []})
+            P["team"] = k["team"]
+            P["games"].append({"wk": g["wk"], "opp": opp, "tm": k["team"], "fgm": k["fgm"], "fga": k["fga"], "long": k["long"],
+                               "xpm": k["xpm"], "xpa": k["xpa"], "kpts": k["pts"]})
+    for P in kplayers.values():
+        for g in P["games"]:
+            if g["tm"] == P["team"]:
+                del g["tm"]
+        dj["players"].append(P)
 sp = os.path.join(HERE, "snaps.json")
 dj["snaps"] = json.load(open(sp)) if os.path.exists(sp) else {}
 body = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", json.dumps(dj, separators=(",", ":")))
