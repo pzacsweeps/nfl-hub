@@ -1,4 +1,4 @@
-"""Kicking box scores (field goals and extra points) for every finished regular-season game, from ESPN.
+"""Kicking box scores (field goals and extra points) and points per quarter for every finished regular-season game, from ESPN.
 Games already stored are not fetched again, so after the first run only new games are read.
 Writes pipeline/kicking.json: {"games": {eventId: {"wk", "home", "away", "kickers": [...]}}}
 each kicker: {"name", "id", "team", "fgm", "fga", "long", "xpm", "xpa", "pts"}.
@@ -35,6 +35,7 @@ def parse(ev_id, wk):
     s = get(SUM.format(e=ev_id))
     comp = s["header"]["competitions"][0]
     side = {c["homeAway"]: c["team"]["displayName"] for c in comp["competitors"]}
+    q = {c["homeAway"]: [num(x.get("displayValue", x.get("value"))) for x in c.get("linescores", [])] for c in comp["competitors"]}
     kickers = []
     for blk in s["boxscore"].get("players", []):
         tm = blk["team"]["displayName"]
@@ -48,7 +49,7 @@ def parse(ev_id, wk):
                 kickers.append({"name": a["athlete"]["displayName"], "id": a["athlete"]["id"], "team": tm,
                                 "fgm": num(fg[0]), "fga": num(fg[1]), "long": num(v.get("LONG")),
                                 "xpm": num(xp[0]), "xpa": num(xp[1]), "pts": num(v.get("PTS"))})
-    return ev_id, {"wk": wk, "home": side.get("home"), "away": side.get("away"), "kickers": kickers}
+    return ev_id, {"wk": wk, "home": side.get("home"), "away": side.get("away"), "q": q, "kickers": kickers}
 
 
 data = json.load(open(OUT)) if os.path.exists(OUT) else {"games": {}}
@@ -56,7 +57,7 @@ todo = []
 for w in range(1, 19):
     evs = get(SB.format(w=w, s=SEASON)).get("events", [])
     done = [e for e in evs if e["competitions"][0]["status"]["type"].get("completed")]
-    todo += [(e["id"], w) for e in done if e["id"] not in data["games"]]
+    todo += [(e["id"], w) for e in done if e["id"] not in data["games"] or "q" not in data["games"][e["id"]]]
     if evs and not done:
         break
 with ThreadPoolExecutor(6) as ex:
