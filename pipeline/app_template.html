@@ -503,6 +503,26 @@ table.bx-tbl td.l{font-weight:600}
 .bx-note{margin:14px 0 0;text-align:center}
 @media (max-width:640px){.bx{padding:16px 10px}.bx-head{margin:4px 0;gap:8px}.bx-side{font-size:15px;gap:6px}.bx-side img.tl.lg{width:34px;height:34px}.bx-score{font-size:30px;gap:8px}.bx-back{padding:10px 6px}}
 #mu-props .field[hidden],#mu-props .btn[hidden],#mu-props .hint[hidden]{display:none!important}
+
+/* box score header: score + line score + record and place */
+.bx-head2{grid-template-columns:1fr auto auto auto 1fr!important;gap:22px!important;margin:6px 40px 10px!important}
+.bx-head2 .bx-side small{display:block;font:500 12.5px var(--font);color:var(--muted);margin-top:4px;line-height:1.35;text-transform:none;letter-spacing:0}
+.bx-head2 .bx-side.r{text-align:right}
+.bx-big{position:relative;font:800 52px "HubMark",var(--display);color:var(--muted);line-height:1}
+.bx-big.win{color:var(--fg)}
+.bx-big .tri{position:absolute;top:50%;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translateY(-50%)}
+.bx-big .tri.l{right:-16px;border-right:8px solid var(--fg)}
+.bx-big .tri.r{left:-16px;border-left:8px solid var(--fg)}
+.bx-mid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bx-final{font:700 12px var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--fg)}
+.bx-ls{border-collapse:collapse;font:500 14px var(--font);font-variant-numeric:tabular-nums}
+.bx-ls th{font-weight:500;color:var(--muted);padding:2px 9px;text-align:center;border-bottom:1px solid var(--line-2);background:none;text-transform:none;letter-spacing:0;font-size:13px}
+.bx-ls td{padding:4px 9px;text-align:center;color:var(--fg);border:0;font:500 14px var(--font)}
+.bx-ls td.t{text-align:left;font-weight:600;padding-left:0}
+.bx-ls td.b{font-weight:800}
+@media (max-width:760px){.bx-head2{grid-template-columns:1fr auto auto 1fr!important;gap:8px!important;margin:4px 0 8px!important}
+  .bx-head2 .bx-mid{grid-column:1/-1;grid-row:2}.bx-big{font-size:34px}.bx-head2 .bx-side small{font-size:11px}.bx-big .tri{display:none}}
+@media (max-width:640px){.bx{padding-top:48px}}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -820,10 +840,20 @@ function openBox(wk,A,B){
     box.addEventListener("click",e=>{if(e.target===box||e.target.closest(".bx-x"))closeBox()});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()})}
   const sa=g.as,sh=g.hs;
+  // record (overall and at this venue) and division place after this game
+  const S=stTable(wk),ord=n=>n+(["th","st","nd","rd"][(n%100-20)%10]||["th","st","nd","rd"][n%100]||"th");
+  const recOf=t=>{const r=S[t];if(!r)return "";const rec=a=>`${a[0]}-${a[1]}${a[2]?"-"+a[2]:""}`,home=t===g.home&&!g.neutral;
+    const pl=stOrder(Object.values(S).filter(x=>x.div===r.div)).findIndex(x=>x.t===t)+1;
+    return `${rec([r.w,r.l,r.tie])}${g.neutral?"":", "+(home?rec(r.h)+" Home":rec(r.a)+" Away")}<br>${ord(pl)} in ${esc(r.div)}`};
+  const qq=(D.quarters||{})[`${wk}|${g.home}|${g.away}`],lab=i=>i<4?String(i+1):i===4?"OT":"OT"+(i-3);
+  const lineScore=qq&&qq.home&&qq.away?`<table class="bx-ls"><thead><tr><th></th>${qq.away.map((_,i)=>`<th>${lab(i)}</th>`).join("")}<th>T</th></tr></thead><tbody>
+    ${[[g.away,qq.away,sa],[g.home,qq.home,sh]].map(([t,q,tot])=>`<tr><td class="t">${ab(t)}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="b">${tot}</td></tr>`).join("")}</tbody></table>`:"";
   box.innerHTML=`<div class="bx" role="dialog" aria-label="Box score"><button class="bx-x" aria-label="Close">✕</button>
-    <div class="bx-head"><div class="bx-side">${logo(g.away,"tl lg")}<b>${esc(g.away.split(" ").slice(-1)[0])}</b></div>
-      <div class="bx-score"><span class="${sa>sh?"win":""}">${sa}</span><em>Final</em><span class="${sh>sa?"win":""}">${sh}</span></div>
-      <div class="bx-side r"><b>${esc(g.home.split(" ").slice(-1)[0])}</b>${logo(g.home,"tl lg")}</div></div>
+    <div class="bx-head bx-head2"><div class="bx-side">${logo(g.away,"tl lg")}<div><b>${esc(g.away.split(" ").slice(-1)[0])}</b><small>${recOf(g.away)}</small></div></div>
+      <div class="bx-big ${sa>sh?"win":""}">${sa>sh?'<i class="tri l"></i>':""}${sa}</div>
+      <div class="bx-mid"><span class="bx-final">Final</span>${lineScore}</div>
+      <div class="bx-big ${sh>sa?"win":""}">${sh}${sh>sa?'<i class="tri r"></i>':""}</div>
+      <div class="bx-side r"><div><b>${esc(g.home.split(" ").slice(-1)[0])}</b><small>${recOf(g.home)}</small></div>${logo(g.home,"tl lg")}</div></div>
     <p class="bx-meta">Week ${wk}${g.kick?" · "+kickFmt(g.kick):g.date?" · "+esc(g.date):""}${g.neutral?" · neutral site":""}</p>
     <div class="bx-grid">${side(g.away)}${side(g.home)}</div>
     ${lines.length||((D.kick||{})[String(wk)]||[]).length?'<p class="hint bx-note">Passing, rushing, kicking and receiving for the players the hub tracks (QB, RB, WR, TE, K).</p>':""}</div>`;
@@ -837,11 +867,11 @@ document.addEventListener("click",e=>{const a=e.target.closest("a.bxl");if(!a)re
 /* Tie-breaks follow the NFL's order in simplified form: win %, head-to-head, division record (same division),
    conference record, then point difference. Seeds: 4 division winners (1-4), then 3 wild cards (5-7). */
 const stv={m:"div"};
-function stTable(){
+function stTable(upto){
   const S={};
   for(const t of D.teams)S[t.name]={t:t.name,div:t.div,conf:t.div.split(" ")[0],w:0,l:0,tie:0,pf:0,pa:0,h:[0,0,0],a:[0,0,0],dv:[0,0,0],cf:[0,0,0],res:[],vs:{}};
   for(const t of D.teams)for(const g of t.schedule){
-    const m=/^([WLT])\s+(\d+)-(\d+)/.exec(g.res||"");if(!m||!S[g.opp])continue;
+    const m=/^([WLT])\s+(\d+)-(\d+)/.exec(g.res||"");if(!m||!S[g.opp]||(upto&&g.wk>upto))continue;
     const r=S[t.name],i="WLT".indexOf(m[1]),o=S[g.opp];
     if(i===0)r.w++;else if(i===1)r.l++;else r.tie++;
     r.pf+=+m[2];r.pa+=+m[3];r.res.push(m[1]);

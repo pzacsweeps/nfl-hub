@@ -43,6 +43,7 @@ dj["kick"] = {}
 if os.path.exists(kp):
     KG = sorted(json.load(open(kp))["games"].values(), key=lambda g: g["wk"])
     kplayers = {}
+    dj["quarters"] = {f'{g["wk"]}|{g["home"]}|{g["away"]}': g["q"] for g in KG if g.get("q")}
     for g in KG:
         for k in g["kickers"]:
             opp = g["away"] if k["team"] == g["home"] else g["home"]
