@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T07:01:05Z",
+"updated": "2026-12-08T07:01:02Z",
 "weeks": {
 "1": [
 {
@@ -1638,15 +1638,6 @@
 ],
 "13": [
 {
-"h": "Seattle Seahawks",
-"a": "Dallas Cowboys",
-"kick": "2026-12-08T01:15Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "Los Angeles Rams",
 "a": "Kansas City Chiefs",
 "kick": "2026-12-04T01:15Z",
@@ -1759,6 +1750,15 @@
 "a": "Houston Texans",
 "kick": "2026-12-07T01:20Z",
 "hs": 13,
+"as": 10,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Dallas Cowboys",
+"kick": "2026-12-08T01:15Z",
+"hs": 36,
 "as": 10,
 "final": true,
 "neutral": false
