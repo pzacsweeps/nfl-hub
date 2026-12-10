@@ -1242,7 +1242,7 @@ function depthChart(T){
     const big=p.last?`<b>${Math.round(p.last*100)}%</b>`:`<b class="dnp">DNP</b>`;
     return `<td>${nm}${pill}<span class="dc-sn">${big}${bars(p.v)}<em>avg ${Math.round(p.a*100)}%</em></span></td>`};
   const hdr=["Starter","2nd","3rd","4th","5th"].slice(0,cols);
-  return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} offence depth chart</h3><span class="sub">snap share last game · bars: last ${wks.length} games · avg when active</span></div>
+  return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} offence depth chart</h3></div>
     <div class="scroll"><table class="dc"><thead><tr><th>Pos</th>${hdr.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
     <tbody>${rows.map(([pos,list])=>`<tr><th>${pos}</th>${hdr.map((_,k)=>pos==="QB"&&k>0?`<td class="dc-e"></td>`:cell(list[k])).join("")}</tr>`).join("")}</tbody></table></div></div>`;
 }
@@ -1355,7 +1355,7 @@ function propPanel(p){
      const vs=p.games.filter(g=>{const rr=D.dvp[g.opp]?.rank[dk];return rr!=null&&Math.abs(rr-r)<=6}).map(g=>pval(g,pp.stat));
      return{r,dk,h:vs.filter(v=>v>line).length,n:vs.length}})():null;
   const lab=PSTATS[p.pos].find(x=>x[0]===pp.stat)[1];
-  return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3><span class="sub">pick a stat and the bookie's line · ticks in the game log show each game against it · defence comparison under the game log</span></div>
+  return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3></div>
     <div class="prop-in">
       <div class="field"><label for="pp-stat">Stat</label><select id="pp-stat">${PSTATS[p.pos].map(([k,l])=>`<option value="${k}" ${k===pp.stat?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
