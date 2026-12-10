@@ -663,7 +663,6 @@ table.bx-tbl td.l{font-weight:600}
           <div class="field gp-ln"><label for="gp-tt-a">Team total <span id="gp-tta-lab"></span></label><input id="gp-tt-a" type="number" step="1" min="0.5" inputmode="decimal"></div>
           <div class="field gp-ln"><label for="gp-tt-b">Team total <span id="gp-ttb-lab"></span></label><input id="gp-tt-b" type="number" step="1" min="0.5" inputmode="decimal"></div>
           <div class="field"><label for="gp-last">Games</label><select id="gp-last"><option value="0">Whole season</option><option value="5">Last 5</option><option value="3">Last 3</option></select></div>
-          <button class="btn gp-ln" id="gp-proj" title="Reset the lines to the hub's projection">Use projection</button>
           <p class="hint gp-ln" id="gp-proj-txt"></p>
         </div>
         <div class="gp-two" id="gp-out"></div>
@@ -1209,7 +1208,7 @@ function renderGameProps(){
 $("#gp-mkt").onchange=renderGameProps;
 ["#gp-total","#gp-tt-a","#gp-tt-b"].forEach(id=>$(id).onchange=e=>{const v=parseFloat(e.target.value);if(!isNaN(v))e.target.value=toHalf(v);renderGameProps()});
 $("#gp-last").onchange=renderGameProps;
-$("#gp-proj").onclick=()=>{gpProjection();renderGameProps()};
+
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
