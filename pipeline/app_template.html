@@ -530,6 +530,21 @@ table.bx-tbl td.l{font-weight:600}
 .bx-ls th{padding:1px 6px!important;font-size:11.5px!important}
 .bx-ls td{padding:2px 6px!important;font-size:12.5px!important}
 .bx-final{font-size:11px!important}
+:root{--stp-line:var(--line-2);--stp-bg:var(--surface);--stp-fg:var(--fg);--stp-hov:var(--surface-2);--stp-acc:var(--gold);--stp-mut:var(--muted)}
+/* ===== line steppers ===== */
+.stp-box{display:flex;flex-direction:column;min-width:200px}
+.stp{display:flex;align-items:stretch;gap:0;max-width:220px}
+.stp input{flex:1;min-width:0;text-align:center;font-weight:700;font-size:16px;border-radius:0!important;-moz-appearance:textfield}
+.stp-b{flex:none;width:46px;min-height:42px;border:1px solid var(--stp-line);background:var(--stp-bg);color:var(--stp-fg);font:700 22px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stp-b:first-child{border-radius:10px 0 0 10px;border-right:0}
+.stp-b:last-child{border-radius:0 10px 10px 0;border-left:0}
+.stp-b:hover{background:var(--stp-hov)}
+.stp-b:active{background:var(--stp-acc);color:#fff}
+.stp-j{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.stp-j[hidden]{display:none}
+.stp-j button{flex:1;min-width:40px;min-height:32px;border:1px solid var(--stp-line);background:transparent;color:var(--stp-mut);border-radius:8px;font:600 12.5px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.stp-j button:hover{color:var(--stp-fg);border-color:var(--stp-acc)}
+
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -870,6 +885,45 @@ function openBox(wk,A,B){
 function closeBox(){const b=$("#boxModal");if(b)b.classList.remove("on");document.body.classList.remove("bx-open")}
 document.addEventListener("click",e=>{const a=e.target.closest("a.bxl");if(!a)return;e.preventDefault();e.stopPropagation();openBox(+a.dataset.w,a.dataset.a,a.dataset.h)},true);
 
+/* ---------- line steppers ----------
+   Big − / + buttons either side of every line (1 per tap; hold to keep going, faster the longer you hold),
+   quick jumps underneath (e.g. −10 −5 +5 +10), keyboard arrows and the mouse wheel. Every line ends in .5. */
+const halfLine = v => { v = parseFloat(v); return isNaN(v) ? v : Math.floor(v) + 0.5; };
+function stepper(id, jumps, min) {
+  const inp = document.getElementById(id);
+  if (!inp || inp.dataset.stp) return;
+  inp.dataset.stp = '1'; inp.type = 'text'; inp.setAttribute('inputmode', 'decimal'); inp.autocomplete = 'off';
+  const live = () => document.getElementById(id) || inp;          // the page may redraw the input while a button is held
+  const box = document.createElement('div'); box.className = 'stp-box';
+  const wrap = document.createElement('div'); wrap.className = 'stp';
+  inp.parentNode.insertBefore(box, inp); box.append(wrap);
+  const btn = (t, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stp-b'; b.textContent = t; b.dataset.d = d; b.setAttribute('aria-label', d > 0 ? 'Raise line' : 'Lower line'); return b; };
+  const minus = btn('−', -1), plus = btn('+', 1);
+  wrap.append(minus, inp, plus);
+  const jw = document.createElement('div'); jw.className = 'stp-j'; box.append(jw);
+  const cur = () => { const v = parseFloat(live().value); return isNaN(v) ? (min != null ? min : 0.5) : v; };
+  const set = v => { if (min != null && v < min) v = min; const el = live(); el.value = halfLine(v);
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+  const draw = () => { const js = jumps ? jumps() : []; jw.hidden = !js.length;
+    jw.innerHTML = js.slice().reverse().map(j => `<button type="button" data-d="${-j}">−${j}</button>`).join('') + js.map(j => `<button type="button" data-d="${j}">+${j}</button>`).join(''); };
+  draw(); inp._jumps = draw;
+  jw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(cur() + Number(b.dataset.d)); });
+  let t = null, n = 0;
+  const stop = () => { clearTimeout(t); t = null; };
+  const go = d => { set(cur() + d); n++; t = setTimeout(() => go(d), n < 3 ? 380 : n < 10 ? 140 : 60); };
+  [minus, plus].forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); stop(); n = 0; go(Number(b.dataset.d)); }));
+  ['pointerup', 'pointercancel', 'blur'].forEach(x => window.addEventListener(x, stop));
+  wrap.addEventListener('pointerleave', stop);
+  inp.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); set(cur() + (e.key === 'ArrowUp' ? 1 : -1)); } });
+  inp.addEventListener('wheel', e => { if (document.activeElement !== inp) return; e.preventDefault(); set(cur() + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+  inp.addEventListener('change', () => { const v = parseFloat(inp.value); if (!isNaN(v) && v !== halfLine(v)) { inp.value = halfLine(v); inp.dispatchEvent(new Event('input', { bubbles: true })); } });
+}
+
+const NFLJUMPS={pyds:[10,25],pr:[10,25],ryds:[5,10],recyds:[5,10],rr:[5,10],cmp:[3],patt:[3],ratt:[3],rec:[2],tgt:[2],kpts:[2],long:[5]};
+for(const id of ["gp-spread"])stepper(id,()=>[5,10]);
+for(const id of ["gp-total","gp-tt-a","gp-tt-b"])stepper(id,()=>[5,10],0.5);
+for(const id of ["gp-fg-a","gp-fg-b","gp-fg-t"])stepper(id,null,0.5);
+
 /* ================= STANDINGS (worked out from the results) ================= */
 /* Tie-breaks follow the NFL's order in simplified form: win %, head-to-head, division record (same division),
    conference record, then point difference. Seeds: 4 division winners (1-4), then 3 wild cards (5-7). */
@@ -1077,7 +1131,7 @@ function gpProjection(){
   const home=muVenue(),hfa=0.75;
   const pa=(sa.ppg+sb.papg)/2+(home===A?hfa:home===B?-hfa:0),pb=(sb.ppg+sa.papg)/2+(home===B?hfa:home===A?-hfa:0);
   let sp=half(-(pa-pb));if(sp===0)sp=-0.5;
-  $("#gp-spread").value=sp;$("#gp-total").value=toHalf(pa+pb);$("#gp-tt-a").value=toHalf(pa);$("#gp-tt-b").value=toHalf(pb);
+  $("#gp-spread").value=halfLine(sp);$("#gp-total").value=toHalf(pa+pb);$("#gp-tt-a").value=toHalf(pa);$("#gp-tt-b").value=toHalf(pb);
   $("#gp-proj-txt").textContent=`Hub projection: ${ab(A)} ${pa.toFixed(1)} · ${ab(B)} ${pb.toFixed(1)} (each side's scoring averaged with what the other allows${home?", 1.5 pt home edge to "+ab(home):""}). Overwrite with your bookie's lines.`;
 }
 /* field goals: each team's kicking in every game (FG made / attempted), against a line per team and a game line */
@@ -1344,6 +1398,7 @@ function bindProp(){
   const st=$("#pp-stat");if(!st)return;
   st.onchange=e=>{pp.stat=e.target.value;pp.line=NaN;renderPlayer()};
   $("#pp-line").onchange=e=>{const v=parseFloat(e.target.value);pp.line=isNaN(v)?NaN:toHalf(v);renderPlayer()};
+  stepper("pp-line",()=>NFLJUMPS[pp.stat]||[],0.5);
   $("#pp-last").onchange=e=>{pp.last=+e.target.value;pp.line=NaN;renderPlayer()};
   $("#pp-def").onchange=e=>{pp.def=e.target.value;renderPlayer()};
 }
