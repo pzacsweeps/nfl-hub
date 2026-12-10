@@ -831,7 +831,7 @@ function openBox(wk,A,B){
     return `<div class="bx-sec"><h4>${title}</h4><table class="bx-tbl"><thead><tr><th class="l">Player</th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
       <tbody>${ps.map(x=>`<tr><td class="l">${nm(x)} <span class="muted">${x.pos}</span></td>${cols.map(c=>`<td class="num">${c[1](x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
   const kickSect=team=>{const ks=((D.kick||{})[String(wk)]||[]).filter(k=>k.t===team&&k.o===(team===g.home?g.away:g.home));if(!ks.length)return "";
-    const kn=k=>{const id=k.n+"|"+team;return PMAP[id]?`<a class="plink" data-p="${esc(id)}">${esc(k.n)}</a>`:esc(k.n)};
+    const kn=k=>{const id=pidOf(k.n,team)||"";return PMAP[id]?`<a class="plink" data-p="${esc(id)}">${esc(k.n)}</a>`:esc(k.n)};
     return `<div class="bx-sec"><h4>Kicking</h4><table class="bx-tbl"><thead><tr><th class="l">Player</th><th>FG</th><th>PCT</th><th>LONG</th><th>XP</th><th>PTS</th></tr></thead>
       <tbody>${ks.map(k=>`<tr><td class="l">${kn(k)} <span class="muted">K</span></td><td class="num">${k.fgm}/${k.fga}</td><td class="num">${k.fga?Math.round(k.fgm/k.fga*100)+"%":"–"}</td><td class="num">${k.long||"–"}</td><td class="num">${k.xpm}/${k.xpa}</td><td class="num">${k.pts}</td></tr>`).join("")}</tbody></table></div>`};
   const side=team=>{const won=team===g.home?g.hs>g.as:g.as>g.hs,tie=g.hs===g.as;
@@ -934,6 +934,24 @@ function renderStandings(){
 }
 document.querySelectorAll("#v-standings .seg button").forEach(b=>b.addEventListener("click",()=>{stv.m=b.dataset.m;renderStandings()}));
 
+/* ---------- matching player names across sources ----------
+   Snap counts (nflverse), the injury report (NFL.com/CBS) and the box scores (ESPN) spell some names differently:
+   "Marvin Harrison Jr." vs "Marvin Harrison", "D.J. Moore" vs "DJ Moore", "Josh Palmer" vs "Joshua Palmer".
+   pidOf(name, team) finds the player card: exact match, then the name without punctuation / suffixes, then the same
+   surname and first initial on that team, then the only player with that surname on that team (nicknames). A player who has since been traded is still found if the name is unique. */
+const nname=n=>(n||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[.'’]/g,"").replace(/\b(jr|sr|ii|iii|iv|v)\b/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+const sameName=(a,b)=>a===b||nname(a)===nname(b);
+let NIDX=null,SIDX=null,LIDX=null;
+function pidOf(name,team){
+  const id=name+"|"+team;if(PMAP[id])return id;
+  if(!NIDX){NIDX={};SIDX={};LIDX={};for(const p of D.players){const k=nname(p.name),w=k.split(" "),pid=p.name+"|"+p.team;(LIDX[p.team+"|"+w[w.length-1]]||=[]).push(pid);
+    (NIDX[k.replace(/ /g,"")]||=[]).push(pid);(SIDX[p.team+"|"+w[w.length-1]+"|"+(w[0]||"")[0]]||=[]).push(pid)}}
+  const k=nname(name),w=k.split(" "),c=NIDX[k.replace(/ /g,"")]||[];
+  const hit=c.find(x=>x.endsWith("|"+team))||(c.length===1?c[0]:null);if(hit)return hit;
+  const s2=SIDX[team+"|"+w[w.length-1]+"|"+(w[0]||"")[0]]||[];if(s2.length===1)return s2[0];
+  const s3=LIDX[team+"|"+w[w.length-1]]||[];return s3.length===1?s3[0]:null;   // nicknames: "Bucky" Irving, "Tank" Bigsby, "Woody" Marks
+}
+
 /* ================= INJURIES ================= */
 /* Same layout as the NBA and EuroLeague hubs: a card per team (logo, next game), one row per player
    with a short status pill, the injury and role underneath, and the return / report week on the right. */
@@ -976,7 +994,7 @@ function renderInjuries(){
       .sort((a,b)=>["out","dbt","q","ir","oth"].indexOf(a.i.g)-["out","dbt","q","ir","oth"].indexOf(b.i.g)||(TIERS[b.tier]||[0,0])[1]-(TIERS[a.tier]||[0,0])[1]);
     if(!rows.length&&(!inj.team||q))return "";
     const nx=g?(g.opp==="BYE"||!g.opp?`<span class="nx">Wk ${g.wk}<br><b>Bye</b></span>`:`<span class="nx">${g.ha==="Away"?"@":"vs"} <b>${ab(g.opp)}</b><br>Wk ${g.wk} · ${esc(g.date||"")}</span>`):"";
-    const body=rows.map(x=>{const pid=x.player+"|"+t.name, tier=TIERS[x.tier];
+    const body=rows.map(x=>{const pid=pidOf(x.player,t.name)||x.player+"|"+t.name, tier=TIERS[x.tier];
       return `<div class="injr"><span class="pos">${esc(x.pos||"–")}</span>
         <span class="who">${PMAP[pid]?`<a class="pn plink" data-p="${esc(pid)}">${esc(x.player)}</a>`:`<span class="nm0">${esc(x.player)}</span>`}
           <span class="st-pill st-${x.i.k}">${esc(x.i.pill)}</span>
@@ -1029,7 +1047,7 @@ function renderMatchup(){
   if(mu._pair!==A+"|"+B){mu._pair=A+"|"+B;gpProjection()}renderGameProps();
   $("#mu-units").innerHTML=unit(A,B)+unit(B,A);
   const kp=(T,Opp)=>{const dv=D.dvp[Opp];
-    const injOf=n=>{const x=TM[T].injuries.find(i=>i.player===n);if(!x)return "";const i=injInfo(x.status);
+    const injOf=n=>{const x=TM[T].injuries.find(i=>sameName(i.player,n));if(!x)return "";const i=injInfo(x.status);
       return ["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}" title="${esc(x.status)}${x.injury?" · "+esc(x.injury):""}">${esc(i.pill)}</span>`:""};
     return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} lineup <span class="muted">vs</span> ${ab(Opp)} defence</h3></div>
     <div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th class="r">GP</th><th class="r">Main / G</th><th class="r">Rec / G</th><th class="r">TD / G</th><th class="c" colspan="2">Opp allows to pos (rk)</th></tr></thead><tbody>
@@ -1144,7 +1162,7 @@ const DC_RULE={RB:[.20,3,1],WR:[.40,5,3],TE:[.25,3,1]};
 function depthChart(T){
   const sn=(D.snaps||{})[ab(T)];if(!sn)return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} depth chart</h3></div><p class="hint" style="padding:12px 16px">Snap counts not available yet.</p></div>`;
   const wks=sn.weeks.slice(-4),lastW=String(wks[wks.length-1]);
-  const injOf=n=>{const x=TM[T].injuries.find(i=>i.player===n);return x?injInfo(x.status):null};
+  const injOf=n=>{const x=TM[T].injuries.find(i=>sameName(i.player,n));return x?injInfo(x.status):null};
   const down=n=>{const i=injOf(n);return i&&(i.g==="out"||i.g==="ir")};
   // games a player missed (injury, inactive) don't count against him: averages use only the games he played
   const ps=Object.entries(sn.players).map(([n,p])=>{const v=wks.map(w=>p.w[String(w)]||0),on=v.filter(x=>x>0);
@@ -1165,7 +1183,7 @@ function depthChart(T){
     rows.push([pos,list])}
   const cols=Math.max(3,...rows.map(r=>r[1].length));
   const bars=v=>`<span class="dc-bars" title="Snap % in the last ${v.length} games: ${v.map(x=>Math.round(x*100)+"%").join(", ")}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(x*16))}px"></i>`).join("")}</span>`;
-  const cell=p=>{if(!p)return `<td class="dc-e">–</td>`;const i=injOf(p.n),pid=p.n+"|"+T;
+  const cell=p=>{if(!p)return `<td class="dc-e">–</td>`;const i=injOf(p.n),pid=pidOf(p.n,T)||"";
     const nm=PMAP[pid]?`<a class="plink" data-p="${esc(pid)}">${esc(p.n)}</a>`:`<span>${esc(p.n)}</span>`;
     const pill=i&&["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}">${esc(i.pill)}</span>`:"";
     const big=p.last?`<b>${Math.round(p.last*100)}%</b>`:`<b class="dnp">DNP</b>`;
