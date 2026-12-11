@@ -554,6 +554,8 @@ table.bx-tbl td.l{font-weight:600}
 .stp-j button{flex:1;min-width:40px;min-height:32px;border:1px solid var(--stp-line);background:transparent;color:var(--stp-mut);border-radius:8px;font:600 12.5px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .stp-j button:hover{color:var(--stp-fg);border-color:var(--stp-acc)}
 
+tr.bxr{cursor:pointer}tr.bxr:hover td{background:rgba(255,255,255,.04)}
+a.tml{color:inherit;text-decoration:none;cursor:pointer}a.tml:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -882,11 +884,11 @@ function openBox(wk,A,B){
   const lineScore=qq&&qq.home&&qq.away?`<table class="bx-ls"><thead><tr><th></th>${qq.away.map((_,i)=>`<th>${lab(i)}</th>`).join("")}<th>T</th></tr></thead><tbody>
     ${[[g.away,qq.away,sa],[g.home,qq.home,sh]].map(([t,q,tot])=>`<tr><td class="t">${ab(t)}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="b">${tot}</td></tr>`).join("")}</tbody></table>`:"";
   box.innerHTML=`<div class="bx" role="dialog" aria-label="Box score"><button class="bx-x" aria-label="Close">✕</button>
-    <div class="bx-head bx-head2"><div class="bx-side">${logo(g.away,"tl lg")}<div><b>${esc(g.away.split(" ").slice(-1)[0])}</b><small>${recOf(g.away)}</small></div></div>
+    <div class="bx-head bx-head2"><div class="bx-side">${logo(g.away,"tl lg")}<div><b><a class="tml" data-t="${esc(g.away)}">${esc(g.away.split(" ").slice(-1)[0])}</a></b><small>${recOf(g.away)}</small></div></div>
       <div class="bx-big ${sa>sh?"win":""}">${sa>sh?'<i class="tri l"></i>':""}${sa}</div>
       <div class="bx-mid"><span class="bx-final">Final</span>${lineScore}</div>
       <div class="bx-big ${sh>sa?"win":""}">${sh}${sh>sa?'<i class="tri r"></i>':""}</div>
-      <div class="bx-side r"><div><b>${esc(g.home.split(" ").slice(-1)[0])}</b><small>${recOf(g.home)}</small></div>${logo(g.home,"tl lg")}</div></div>
+      <div class="bx-side r"><div><b><a class="tml" data-t="${esc(g.home)}">${esc(g.home.split(" ").slice(-1)[0])}</a></b><small>${recOf(g.home)}</small></div>${logo(g.home,"tl lg")}</div></div>
     <p class="bx-meta">Week ${wk}${g.kick?" · "+kickFmt(g.kick):g.date?" · "+esc(g.date):""}${g.neutral?" · neutral site":""}</p>
     <div class="bx-grid">${side(g.away)}${side(g.home)}</div>
     ${lines.length||((D.kick||{})[String(wk)]||[]).length?'<p class="hint bx-note">Passing, rushing, kicking and receiving for the players the hub tracks (QB, RB, WR, TE, K).</p>':""}</div>`;
@@ -894,7 +896,10 @@ function openBox(wk,A,B){
   box.classList.add("on");document.body.classList.add("bx-open");
 }
 function closeBox(){const b=$("#boxModal");if(b)b.classList.remove("on");document.body.classList.remove("bx-open")}
-document.addEventListener("click",e=>{const a=e.target.closest("a.bxl");if(!a)return;e.preventDefault();e.stopPropagation();openBox(+a.dataset.w,a.dataset.a,a.dataset.h)},true);
+// box scores (a.bxl links, tr.bxr rows) and team schedules (a.tml) from anywhere on the page
+function openTeamSched(t){closeBox();sch.mode="team";sch.team=t;$("#sch-team").value=t;show("schedule");renderSchedule();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const t=e.target.closest("a.tml");if(t){e.preventDefault();e.stopPropagation();openTeamSched(t.dataset.t);return}
+  const a=e.target.closest("a.bxl, tr.bxr");if(!a||!a.dataset.w)return;e.preventDefault();e.stopPropagation();openBox(+a.dataset.w,a.dataset.a,a.dataset.h)},true);
 
 /* ---------- line steppers ----------
    Big − / + buttons either side of every line (1 per tap; hold to keep going, faster the longer you hold),
@@ -1096,7 +1101,7 @@ function renderMatchup(){
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   // next meeting
   let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>!g.done&&((g.home===A&&g.away===B)||(g.home===B&&g.away===A)));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${g.kick?kickFmt(g.kick):esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
-  $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big">${esc(A)}</span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big">${esc(B)}</span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
+  $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big"><a class="tml" data-t="${esc(A)}" title="Schedule & results">${esc(A)}</a></span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big"><a class="tml" data-t="${esc(B)}" title="Schedule & results">${esc(B)}</a></span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
     ${meet?`<div class="meet">${meet}</div>`:""}`;
   $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
     <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
@@ -1164,7 +1169,7 @@ function renderFG(){
     const vr=gs.filter(ven),vo=vr.filter(r=>r.me.m>line).length;
     const pc=(h,k)=>k?Math.round(h/k*100):null;
     const kpi=(lab,h,k,sub)=>{const p=pc(h,k);return `<div class="kpi ${p==null?"":p>=60?"good":p<=40?"bad":""}"><span>${lab}</span><b>${p??"–"}${p!=null?"%":""}</b><i>${h}/${k}${sub||""}</i></div>`};
-    const rows=gs.slice().reverse().map(r=>`<tr class="${ven(r)?"venue":""}"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.opp)}</td>
+    const rows=gs.slice().reverse().map(r=>`<tr class="${ven(r)?"venue":""} bxr" data-w="${r.wk}" data-a="${esc(t)}" data-h="${esc(r.opp)}" title="Box score"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.opp)}</td>
       <td class="num"><span class="${r.own>r.op?"res-w":r.own<r.op?"res-l":"res-t"}">${r.own>r.op?"W":r.own<r.op?"L":"T"}</span> ${r.own}-${r.op}</td>
       <td class="r num"><b>${r.me.m}</b>/${r.me.a}</td><td class="r num">${r.me.a?Math.round(r.me.m/r.me.a*100)+"%":"–"}</td>
       <td class="c ${r.me.m>line?"hit":"miss"}">${r.me.m>line?"✓":"✗"}</td><td class="r num">${r.them?r.them.m+"/"+r.them.a:"–"}</td>
@@ -1195,7 +1200,7 @@ function renderGameProps(){
     const avg=k=>res.reduce((s,r)=>s+r[k],0)/res.length;
     const vr=res.filter(ven);
     const lt=isNaN(line)?"no line":sgn(line);
-    const rows=res.slice().reverse().map(r=>`<tr class="${ven(r)?"venue":""}"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.oppT)}</td><td class="num"><span class="${r.margin>0?"res-w":r.margin<0?"res-l":"res-t"}">${r.margin>0?"W":r.margin<0?"L":"T"}</span> ${r.own}-${r.opp}</td><td class="r num">${sgn(r.margin)}</td><td class="c ${r.cov||""}">${r.cov?{y:"✓",n:"✗",p:"P"}[r.cov]:"–"}</td><td class="r num">${r.total}</td><td class="c ${r.ov||""}">${r.ov?{y:"O",n:"U"}[r.ov]:"–"}</td><td class="c ${r.tto||""}">${r.tto?{y:"O",n:"U"}[r.tto]:"–"}</td></tr>`).join("");
+    const rows=res.slice().reverse().map(r=>`<tr class="${ven(r)?"venue":""} bxr" data-w="${r.wk}" data-a="${esc(t)}" data-h="${esc(r.oppT)}" title="Box score"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.oppT)}</td><td class="num"><span class="${r.margin>0?"res-w":r.margin<0?"res-l":"res-t"}">${r.margin>0?"W":r.margin<0?"L":"T"}</span> ${r.own}-${r.opp}</td><td class="r num">${sgn(r.margin)}</td><td class="c ${r.cov||""}">${r.cov?{y:"✓",n:"✗",p:"P"}[r.cov]:"–"}</td><td class="r num">${r.total}</td><td class="c ${r.ov||""}">${r.ov?{y:"O",n:"U"}[r.ov]:"–"}</td><td class="c ${r.tto||""}">${r.tto?{y:"O",n:"U"}[r.tto]:"–"}</td></tr>`).join("");
     return `<div><div class="gp-h">${abT(t)} ${esc(t)}<span class="ln">${ab(t)} ${lt}</span></div>
       <div class="kpis">${kpi("Covered "+lt,cnt(res,"cov"),cnt(vr,"cov"))}${kpi("Game over "+(isNaN(tot)?"–":tot),cnt(res,"ov"),cnt(vr,"ov"))}${kpi("Team total over "+(isNaN(tt)?"–":tt),cnt(res,"tto"),cnt(vr,"tto"))}
         <div class="kpi"><span>Avg margin</span><b>${sgn(+avg("margin").toFixed(1))}</b><i>${res.filter(r=>r.margin>0).length}-${res.filter(r=>r.margin<0).length} in these games</i></div>
@@ -1295,7 +1300,7 @@ function renderH2H(){
     ${kpi("Avg total",avg("tot").toFixed(1),`${A} ${avg("af").toFixed(1)} · ${B} ${avg("bf").toFixed(1)}`)}${kpi(`${A} ATS`,cnt(r,"ats","y"),"vs closing line")}${kpi("Over / under",cnt(r,"ou","o"),"overs vs closing total")}
     ${kpi("Last meeting",`${last.m>0?A:last.m<0?B:"Tie"} ${Math.max(last.af,last.bf)}-${Math.min(last.af,last.bf)}`,`${last.season} · ${last.type==="REG"?"Wk "+last.wk:RND[last.type]}`)}</div>`;
   const dt=g=>/^\d{4}-/.test(g.date)?new Date(g.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):esc(g.date||"");
-  const rows=r.map(x=>`<tr class="${x.season===cur?"venue":""}"><td class="num">${x.season}</td><td>${x.type==="REG"?"Wk "+x.wk:`<b>${RND[x.type]}</b>`}</td><td class="num">${dt(x)}</td>
+  const rows=r.map(x=>`<tr class="${x.season===cur?"venue bxr":""}"${x.season===cur?` data-w="${x.wk}" data-a="${esc(mu.a)}" data-h="${esc(mu.b)}" title="Box score"`:""}><td class="num">${x.season}</td><td>${x.type==="REG"?"Wk "+x.wk:`<b>${RND[x.type]}</b>`}</td><td class="num">${dt(x)}</td>
     <td>${x.neutral?"Neutral":(x.aH?"vs":"@")+" "+(x.aH?B:B)}</td>
     <td class="num"><span class="${x.m>0?"res-w":x.m<0?"res-l":"res-t"}">${x.m>0?"W":x.m<0?"L":"T"}</span> ${x.af}-${x.bf}</td><td class="r num">${x.tot}</td>
     <td class="r num">${x.lineA==null?"–":sgn(x.lineA)}</td><td class="c ${x.ats||""}">${x.ats?{y:"✓",n:"✗",p:"P"}[x.ats]:"–"}</td>
@@ -1431,7 +1436,7 @@ function renderPlayer(){
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${D.dvpCols.length}">Opponent defence · allowed per game &amp; rank</th></tr>`;
   const head2=`<tr><th class="stick">Wk</th><th>Opp</th>${cols.map(c=>`<th class="r">${c[0]}</th>`).join("")}<th class="c" title="${esc(plab)} vs your line">Prop ${pp.line}</th>${D.dvpCols.map((c,i)=>`<th class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${esc(c.label)}</th>`).join("")}</tr>`;
   const games=p.games.map(g=>{const dv=D.dvp[g.opp];
-    return `<tr><td class="stick num"><a class="bxl" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score">${g.wk}</a></td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}${abT(g.opp)}</td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
+    return `<tr><td class="stick num"><a class="bxl" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score">${g.wk}</a></td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}<a class="tml" data-t="${esc(g.opp)}" title="Schedule & results">${abT(g.opp)}</a></td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
     ${D.dvpCols.map((c,i)=>`<td class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}"><div class="cell2">${rk(dv?.rank[c.key],false)}<small>${dv?fmt(dv.val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1"):"–"}</small></div></td>`).join("")}</tr>`}).join("");
   const n=p.games.length;
   const foot=`<tr><td class="stick">Avg</td><td></td>${cols.map(c=>`<td class="r num">${fmt(p.games.reduce((s,g)=>s+g[c[1]],0)/n)}</td>`).join("")}<td class="c num">${p.games.filter(g=>pval(g,pp.stat)>pp.line).length}/${n}</td>${D.dvpCols.map((c,i)=>{const rs=p.games.map(g=>D.dvp[g.opp]?.rank[c.key]).filter(x=>x!=null);const m=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;return `<td class="c num ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${m==null?"–":rk(Math.round(m),false,"Average opponent rank "+m.toFixed(1))}</td>`}).join("")}</tr>`;
