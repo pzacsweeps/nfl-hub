@@ -607,6 +607,10 @@ a.tml{color:inherit;text-decoration:none;cursor:pointer}a.tml:hover{color:var(--
 .pchip.more{border-style:dashed;color:var(--gold-ink);background:none}
 .pchip .st-pill{font-size:9px;padding:1px 5px}
 tr.wk-first td{border-top:2px solid var(--line-2)}
+
+.pick-tg{margin-left:auto;font:600 12px var(--font);letter-spacing:0;text-transform:none;color:var(--gold-ink);background:rgba(62,111,224,.12);border:1px solid rgba(62,111,224,.45);border-radius:999px;padding:6px 12px;cursor:pointer}
+.pick-tg:hover{background:var(--gold);color:#fff}
+.pick.shut .pick-row{display:none}
 </style>
 </head>
 <body>
@@ -1394,7 +1398,7 @@ $("#mu-wk").onchange=e=>{if(e.target.value==="")return;const g=WEEKS[NEXTWK].gam
 /* ================= PLAYER ================= */
 const PID=p=>p.name+"|"+p.team;
 const PMAP=Object.fromEntries(D.players.map(p=>[PID(p),p]));
-const pl={q:"",team:"",pos:"",id:(D.players.find(p=>p.name.toLowerCase()==="drake maye")||D.players[0])&&PID(D.players.find(p=>p.name.toLowerCase()==="drake maye")||D.players[0])};
+const pl={q:"",team:"",pos:"",open:true,id:(D.players.find(p=>p.name.toLowerCase()==="drake maye")||D.players[0])&&PID(D.players.find(p=>p.name.toLowerCase()==="drake maye")||D.players[0])};
 teamOptions($("#pl-team"),"All teams");
 // player picker: the team's players by position, most relevant first (snap share over their last 4 games, kickers by games)
 const PICKN={QB:1,RB:2,WR:3,TE:2,K:1};
@@ -1409,17 +1413,19 @@ function renderPick(){
   const box=$("#pl-pick"),q=pl.q.trim().toLowerCase();
   const chip=(p,cls="")=>{const id=PID(p),i=TM[p.team].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);
     return `<button class="pchip ${cls}${id===pl.id?" on":""}" data-p="${esc(id)}">${q?logo(p.team):""}${esc(p.name)}${q?` <small>${p.pos}</small>`:""}${ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""}</button>`};
-  if(q){const list=D.players.filter(p=>p.name.toLowerCase().includes(q)&&(!pl.team||p.team===pl.team)).slice(0,40);
+  box.classList.remove("shut");if(q){const list=D.players.filter(p=>p.name.toLowerCase().includes(q)&&(!pl.team||p.team===pl.team)).slice(0,40);
     box.innerHTML=`<div class="pick-row"><span class="pick-pos">Find</span><div class="pick-list">${list.map(p=>chip(p)).join("")||'<span class="muted">No player matches.</span>'}</div></div>`}
   else{const T=pl.team||(PMAP[pl.id]||{}).team;if(!T){box.innerHTML="";return}
     const rel=relevance(T),ps=D.players.filter(p=>p.team===T);
-    box.innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b></div>`+["QB","RB","WR","TE","K"].map(pos=>{
+    box.classList.toggle("shut",!pl.open);
+    box.innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b><button class="pick-tg" aria-expanded="${pl.open}">${pl.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{
       const list=ps.filter(p=>p.pos===pos).sort((a,b)=>(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);
       if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n);
       const open=rest.some(p=>PID(p)===pl.id);
       return `<div class="pick-row"><span class="pick-pos">${pos}</span><div class="pick-list">${top.map(p=>chip(p,"top")).join("")}${
         rest.length?`<span class="pick-more"${open?"":" hidden"}>${rest.map(p=>chip(p)).join("")}</span>${open?"":`<button class="pchip more">+${rest.length} more</button>`}`:""}</div></div>`}).join("")}
-  box.onclick=e=>{const b=e.target.closest(".pchip");if(!b)return;
+  box.onclick=e=>{if(e.target.closest(".pick-tg")){pl.open=!pl.open;renderPick();return}
+    const b=e.target.closest(".pchip");if(!b)return;
     if(b.classList.contains("more")){b.previousElementSibling.hidden=false;b.remove();return}
     pl.id=b.dataset.p;renderPlayer()};
 }
@@ -1526,7 +1532,7 @@ function renderPlayer(){
     :[["Rec yds/G",fmt(a.recyds)],["Rec/G",fmt(a.rec)],["Targets/G",fmt(a.tgt)],["Catch %",a.tgt?fmt(a.rec/a.tgt,"%"):"–"],["TD/G",fmt(a.td,"2")]];
   // next opponent
   const t=TM[p.team];const ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
-  const strip=(opp)=>`<div class="dvp-strip">${D.dvpCols.map(c=>`<div class="dvp-cell ${hot.has(c.key)?"hot":""}"><div><div class="l${c.label.length>8&&!c.label.includes(" ")?" long":""}">${esc(c.label)}</div><div class="v">${fmt(D.dvp[opp].val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1")}/G</div></div>${rk(D.dvp[opp].rank[c.key],false)}</div>`).join("")}</div>`;
+  const strip=(opp)=>`<div class="dvp-strip">${D.dvpCols.filter(c=>hot.has(c.key)).map(c=>`<div class="dvp-cell"><div><div class="l${c.label.length>8&&!c.label.includes(" ")?" long":""}">${esc(c.label)}</div><div class="v">${fmt(D.dvp[opp].val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1")}/G</div></div>${rk(D.dvp[opp].rank[c.key],false)}</div>`).join("")}</div>`;
   const cols=STATCOLS[p.pos];
   const plab=PSTATS[p.pos].find(x=>x[0]===pp.stat)?.[1]||"";
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${D.dvpCols.length}">Opponent defence · allowed per game &amp; rank</th></tr>`;
@@ -1540,9 +1546,9 @@ function renderPlayer(){
     <div class="panel"><div class="ph"><div><h3><span class="pos">${p.pos}</span>${esc(p.name)}</h3><div class="muted" style="margin-top:4px">${esc(p.team)} · ${n} game${n===1?"":"s"} logged · ${D.summary[p.team].record}</div>${p.stints?`<div class="muted" style="margin-top:2px">Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(" → ")} · all games shown</div>`:""}</div>
       <div class="statline">${line.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join("")}</div></div></div>
     ${pp_html}
-    ${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""} · blue outline = most relevant for a ${p.pos}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     <div class="panel log plog"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
       <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div></div>
+    ${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
     <div class="panel">${defPanel(p,pp.line,plab)}</div>
     <p class="note-small">Opponent figures are each defence's season-to-date averages through Week ${D.lastWeek}, matching the tracker. Avg row on the right shows the average rank of the defences faced.</p>
   </div>`;
