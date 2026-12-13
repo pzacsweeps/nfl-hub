@@ -16,6 +16,7 @@ for r in csv.DictReader(io.StringIO(raw)):
     T = out.setdefault(t, {"weeks": set(), "players": {}})
     T["weeks"].add(wk)
     pos = r["position"]
+    pos = {"HB": "RB"}.get(pos, pos)          # some teams list their backs as HB
     if pos not in ("QB", "RB", "FB", "WR", "TE"):
         continue
     pct = float(r["offense_pct"] or 0)
