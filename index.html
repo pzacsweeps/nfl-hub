@@ -577,6 +577,17 @@ a.tml{color:inherit;text-decoration:none;cursor:pointer}a.tml:hover{color:var(--
 .statline .kv span:last-child{color:#fff}
 .statline .kv span:first-child{color:var(--gold-ink)}
 .vs-head{background:linear-gradient(90deg,rgba(62,111,224,.16),transparent 40%,transparent 60%,rgba(226,58,78,.16))}
+
+/* injuries team picker (logo chips, like the NBA hub) */
+.tchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin-bottom:6px;scrollbar-width:thin}
+.tchip{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;font:600 12px var(--font);color:var(--muted);white-space:nowrap;cursor:pointer}
+.tchip img{width:20px;height:20px;object-fit:contain;margin:0!important}
+.tchip.all{padding-left:12px}
+.tchip:hover{color:var(--fg);border-color:var(--line-2)}
+.tchip.on{background:rgba(62,111,224,.18);border-color:var(--gold);color:#fff}
+.injt-h a.tml{display:inline}
+@media (min-width:761px){.tchips{flex-wrap:wrap;overflow:visible}}
+.st-tm a.tml{display:contents}
 </style>
 </head>
 <body>
@@ -636,9 +647,9 @@ a.tml{color:inherit;text-decoration:none;cursor:pointer}a.tml:hover{color:var(--
       <a class="credit" id="inj-credit" href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">Source: <b>NFL.com</b> + <b>CBS Sports</b></a>
     </div>
     <div class="inj-ctl">
-      <div class="field"><label for="inj-team">Team</label><select id="inj-team"></select></div>
       <div class="field"><label for="inj-q">Find player</label><input type="search" id="inj-q" placeholder="Name"></div>
     </div>
+    <div class="tchips" id="inj-teams" role="group" aria-label="Team"></div>
     <div class="stat-chips" id="inj-filter" role="group" aria-label="Status filter"></div>
     <div class="inj-grid" id="inj-list"></div>
   </section>
@@ -1010,7 +1021,7 @@ function renderStandings(){
   const S=stTable(),all=Object.values(S);
   const anyT=all.some(r=>r.tie);
   const rec=a=>`${a[0]}-${a[1]}${a[2]?"-"+a[2]:""}`,pct=v=>v.toFixed(3).replace(/^0/,"");
-  const tm=r=>`<td class="st-tm">${logo(r.t)}<span class="full">${esc(r.t)}</span><span class="nick">${esc(r.t.split(" ").slice(-1)[0])}</span></td>`;
+  const tm=r=>`<td class="st-tm">${logo(r.t)}<a class="tml" data-t="${esc(r.t)}" title="Schedule & results"><span class="full">${esc(r.t)}</span><span class="nick">${esc(r.t.split(" ").slice(-1)[0])}</span></a></td>`;
   const dcls=v=>v>0?"res-w":v<0?"res-l":"";
   const head=`<th>W</th><th>L</th>${anyT?"<th>T</th>":""}<th class="hs">Pct</th><th class="hs">PF</th><th class="hs">PA</th><th>Diff</th><th class="hs">Home</th><th class="hs">Away</th><th class="hs">Div</th><th class="hs">Conf</th><th>Strk</th>`;
   const cells=r=>`<td class="num"><b>${r.w}</b></td><td class="num">${r.l}</td>${anyT?`<td class="num">${r.tie}</td>`:""}<td class="num hs">${pct(r.pct)}</td><td class="num hs">${r.pf}</td><td class="num hs">${r.pa}</td>
@@ -1081,7 +1092,12 @@ const INJF=[["game","Game status"],["out","Out"],["dbt","Doubtful"],["q","Questi
 const injTest=(f,g)=>f==="all"||(f==="game"?["out","dbt","q"].includes(g):f===g);
 const ALLINJ=D.teams.flatMap(t=>t.injuries.map(x=>({...x,team:t.name,i:injInfo(x.status)})));
 const inj={team:"",f:"game",q:""};
-teamOptions($("#inj-team"),"All teams");
+// team picker: a row of logo chips, like the NBA hub
+(()=>{const box=$("#inj-teams"),nick=n=>n.split(" ").slice(-1)[0];
+  box.innerHTML=`<button class="tchip all on" data-t="">All teams</button>`+[...D.teams].sort((a,b)=>nick(a.name).localeCompare(nick(b.name)))
+    .map(t=>`<button class="tchip" data-t="${esc(t.name)}" title="${esc(t.name)}">${logo(t.name)}${esc(nick(t.name))}</button>`).join("");
+  box.onclick=e=>{const b=e.target.closest(".tchip");if(!b)return;inj.team=b.dataset.t;
+    box.querySelectorAll(".tchip").forEach(x=>x.classList.toggle("on",x===b));renderInjuries()}})();
 function injChips(){
   const n=f=>ALLINJ.filter(x=>(!inj.team||x.team===inj.team)&&injTest(f,x.i.g)).length;
   $("#inj-filter").innerHTML=INJF.map(([k,l])=>`<button class="chip${k===inj.f?" on":""}" data-f="${k}">${["out","dbt","q","ir"].includes(k)?`<span class="st-pill st-${{out:"Out",dbt:"Doubtful",q:"Questionable",ir:"IR"}[k]}">${l}</span>`:l} <span class="n">${n(k)}</span></button>`).join("");
@@ -1103,12 +1119,11 @@ function renderInjuries(){
           <span class="st-pill st-${x.i.k}">${esc(x.i.pill)}</span>
           <span class="meta">${x.injury?`<em>${esc(x.injury)}</em>`:"No injury listed"}${tier&&x.tier!=="reserve"?` · ${tier[0]}`:""}${x.i.note?` · ${esc(x.i.note)}`:""}</span></span>
         <span class="rt">${x.i.rt?`${x.i.rtL?`<b>${x.i.rtL}</b>`:""}${esc(x.i.rt)}`:""}</span></div>`}).join("");
-    return `<div class="injt"><div class="injt-h">${logo(t.name,"tl lg")}<span><span class="city">${esc(t.name.split(" ").slice(0,-1).join(" "))} </span>${esc(t.name.split(" ").slice(-1)[0])}</span>${nx}</div><p class="injt-sub">${esc(t.injTitle||"")}</p>${body||'<p class="hint">No players listed.</p>'}</div>`;
+    return `<div class="injt"><div class="injt-h">${logo(t.name,"tl lg")}<a class="tml" data-t="${esc(t.name)}" title="Schedule & results"><span class="city">${esc(t.name.split(" ").slice(0,-1).join(" "))} </span>${esc(t.name.split(" ").slice(-1)[0])}</a>${nx}</div><p class="injt-sub">${esc(t.injTitle||"")}</p>${body||'<p class="hint">No players listed.</p>'}</div>`;
   }).join("");
   $("#inj-list").innerHTML=html||'<div class="empty">No players match. Try another status filter or clear the search.</div>';
   $("#inj-list").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>openPlayer(el.dataset.p)));
 }
-$("#inj-team").onchange=e=>{inj.team=e.target.value;renderInjuries()};
 $("#inj-q").oninput=e=>{inj.q=e.target.value;renderInjuries()};
 $("#inj-filter").onclick=e=>{const b=e.target.closest("button");if(b){inj.f=b.dataset.f;renderInjuries()}};
 
