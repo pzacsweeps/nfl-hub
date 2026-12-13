@@ -53,7 +53,7 @@ def parse(ev_id, wk):
                     elif cat["name"] == "rushing":
                         row.update(car=num(v.get("CAR")), yds=num(v.get("YDS")), td=num(v.get("TD")), lng=num(v.get("LONG")))
                     else:
-                        row.update(rec=num(v.get("REC")), tgt=num(v.get("TGT")), yds=num(v.get("YDS")), td=num(v.get("TD")), lng=num(v.get("LONG")))
+                        row.update(rec=num(v.get("REC")), tgt=num(v.get("TGTS", v.get("TGT"))), yds=num(v.get("YDS")), td=num(v.get("TD")), lng=num(v.get("LONG")))
                     pl.setdefault(tm, {}).setdefault(cat["name"], []).append(row)
                 continue
             if cat["name"] != "kicking":
@@ -65,7 +65,7 @@ def parse(ev_id, wk):
                 kickers.append({"name": a["athlete"]["displayName"], "id": a["athlete"]["id"], "team": tm,
                                 "fgm": num(fg[0]), "fga": num(fg[1]), "long": num(v.get("LONG")),
                                 "xpm": num(xp[0]), "xpa": num(xp[1]), "pts": num(v.get("PTS"))})
-    return ev_id, {"wk": wk, "home": side.get("home"), "away": side.get("away"), "q": q, "kickers": kickers, "pl": pl}
+    return ev_id, {"wk": wk, "home": side.get("home"), "away": side.get("away"), "q": q, "kickers": kickers, "pl": pl, "v": 2}
 
 
 data = json.load(open(OUT)) if os.path.exists(OUT) else {"games": {}}
@@ -73,7 +73,7 @@ todo = []
 for w in range(1, 19):
     evs = get(SB.format(w=w, s=SEASON)).get("events", [])
     done = [e for e in evs if e["competitions"][0]["status"]["type"].get("completed")]
-    todo += [(e["id"], w) for e in done if e["id"] not in data["games"] or "pl" not in data["games"][e["id"]]]
+    todo += [(e["id"], w) for e in done if e["id"] not in data["games"] or data["games"][e["id"]].get("v", 0) < 2]
     if evs and not done:
         break
 with ThreadPoolExecutor(6) as ex:

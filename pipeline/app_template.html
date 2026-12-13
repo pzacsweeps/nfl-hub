@@ -547,6 +547,27 @@ table.bx-tbl td.l{font-weight:600}
 
 tr.bxr{cursor:pointer}tr.bxr:hover td{background:rgba(255,255,255,.04)}
 a.tml{color:inherit;text-decoration:none;cursor:pointer}a.tml:hover{color:var(--gold)}
+
+/* ===== more colour, like the basketball hubs ===== */
+.stp input{background:#0b1530!important;color:#fff!important;border:1px solid var(--gold)!important;border-left:0!important;border-right:0!important;font:700 17px var(--font)!important;min-height:42px}
+.stp-b{background:linear-gradient(180deg,#1b2c5c,#13204a);border-color:var(--gold);color:#fff}
+.stp-b:hover{background:var(--gold)}
+.stp-j button{border-color:rgba(62,111,224,.45);color:var(--gold-ink)}
+.stp-j button:hover{background:rgba(62,111,224,.18);color:#fff}
+.prop-in{background:linear-gradient(90deg,rgba(62,111,224,.22),rgba(62,111,224,.06));border-top:2px solid var(--gold);border-bottom:1px solid rgba(62,111,224,.35);box-shadow:inset 0 8px 24px rgba(62,111,224,.08)}
+.prop-in .field label{color:var(--gold-ink)}
+.prop-in select{background-color:#0b1530;border-color:rgba(62,111,224,.55)}
+.panel-h{background:linear-gradient(90deg,rgba(62,111,224,.16),transparent 70%);border-bottom:1px solid rgba(62,111,224,.3)}
+.panel-h h3{display:flex;align-items:center;gap:10px}
+.panel-h h3::before{display:block!important;content:"";width:4px;height:18px;border-radius:2px;background:var(--red);clip-path:none}
+.kpi{background:linear-gradient(180deg,rgba(62,111,224,.10),rgba(62,111,224,.03));border-color:rgba(62,111,224,.3);border-left-color:var(--gold)}
+.kpi span{color:var(--gold-ink)}
+.kpi.good{background:linear-gradient(180deg,rgba(31,196,107,.16),rgba(31,196,107,.04));border-color:rgba(31,196,107,.4)}
+.kpi.bad{background:linear-gradient(180deg,rgba(255,77,94,.16),rgba(255,77,94,.04));border-color:rgba(255,77,94,.4)}
+.ph{background:linear-gradient(90deg,rgba(226,58,78,.16),rgba(62,111,224,.12) 55%,transparent)}
+.statline .kv span:last-child{color:#fff}
+.statline .kv span:first-child{color:var(--gold-ink)}
+.vs-head{background:linear-gradient(90deg,rgba(62,111,224,.16),transparent 40%,transparent 60%,rgba(226,58,78,.16))}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -836,12 +857,24 @@ $("#sch-next").onclick=()=>{sch.week=Math.min(18,sch.week+1);renderSchedule()};
 $("#sch-team").onchange=e=>{sch.team=e.target.value;renderSchedule()};
 
 /* ================= BOX SCORE (from the players' game logs + the result) ================= */
+// full ESPN box score lines (fetched the morning after each game), loaded the first time a box score opens
+let BXD=null;
 function openBox(wk,A,B){
   const W=WEEKS[wk];if(!W)return;
   const g=W.games.find(x=>(x.home===A&&x.away===B)||(x.home===B&&x.away===A));if(!g||!g.done)return;
-  const lines=[];
-  for(const p of D.players){if(p.pos==="K")continue;for(const x of p.games){const tm=x.tm||p.team;
-    if(x.wk===wk&&((tm===g.home&&x.opp===g.away)||(tm===g.away&&x.opp===g.home)))lines.push({...x,name:p.name,pos:p.pos,team:tm,pid:p.name+"|"+p.team})}}
+  if(BXD===null){BXD=false;fetch("pipeline/kicking.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{BXD={};
+    for(const x of Object.values(j.games))BXD[`${x.wk}|${x.home}|${x.away}`]=x;
+    const m=$("#boxModal");if(m&&m.classList.contains("on")&&m.dataset.k===`${wk}|${A}|${B}`)openBox(wk,A,B)}).catch(()=>{BXD={}})}
+  const lines=[],ex=BXD&&BXD[`${wk}|${g.home}|${g.away}`];
+  if(ex&&ex.pl&&Object.keys(ex.pl).length){
+    for(const [team,cats] of Object.entries(ex.pl)){const by={};
+      const P=n=>{if(!by[n]){const pid=pidOf(n,team)||"";const pl=PMAP[pid];by[n]={name:n,team,pid,pos:pl?pl.pos:""};lines.push(by[n])}return by[n]};
+      for(const r of cats.passing||[])Object.assign(P(r.n),{cmp:r.cmp,patt:r.att,pyds:r.yds,ptd:r.td,int:r.int});
+      for(const r of cats.rushing||[])Object.assign(P(r.n),{ratt:r.car,ryds:r.yds,rtd:r.td});
+      for(const r of cats.receiving||[])Object.assign(P(r.n),{rec:r.rec,tgt:r.tgt,recyds:r.yds,rectd:r.td})}
+  }else{
+    for(const p of D.players){if(p.pos==="K")continue;for(const x of p.games){const tm=x.tm||p.team;
+      if(x.wk===wk&&((tm===g.home&&x.opp===g.away)||(tm===g.away&&x.opp===g.home)))lines.push({...x,name:p.name,pos:p.pos,team:tm,pid:p.name+"|"+p.team})}}}
   const nm=x=>PMAP[x.pid]?`<a class="plink" data-p="${esc(x.pid)}">${esc(x.name)}</a>`:esc(x.name);
   const sect=(team,title,cols,filter,sort)=>{const ps=lines.filter(x=>x.team===team&&filter(x)).sort(sort);if(!ps.length)return "";
     return `<div class="bx-sec"><h4>${title}</h4><table class="bx-tbl"><thead><tr><th class="l">Player</th>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
@@ -852,12 +885,12 @@ function openBox(wk,A,B){
       <tbody>${ks.map(k=>`<tr><td class="l">${kn(k)} <span class="muted">K</span></td><td class="num">${k.fgm}/${k.fga}</td><td class="num">${k.fga?Math.round(k.fgm/k.fga*100)+"%":"–"}</td><td class="num">${k.long||"–"}</td><td class="num">${k.xpm}/${k.xpa}</td><td class="num">${k.pts}</td></tr>`).join("")}</tbody></table></div>`};
   const side=team=>{const won=team===g.home?g.hs>g.as:g.as>g.hs,tie=g.hs===g.as;
     const tot=k=>lines.filter(x=>x.team===team).reduce((s,x)=>s+(x[k]||0),0);
-    const body=sect(team,"Passing",[["C/ATT",x=>`${x.cmp}/${x.patt}`],["YDS",x=>x.pyds],["AVG",x=>x.patt?(x.pyds/x.patt).toFixed(1):"–"],["TD",x=>x.ptd],["INT",x=>x.int]],x=>x.patt>0,(a,b)=>b.patt-a.patt)
-      +sect(team,"Rushing",[["CAR",x=>x.ratt],["YDS",x=>x.ryds],["AVG",x=>x.ratt?(x.ryds/x.ratt).toFixed(1):"–"],["TD",x=>x.rtd]],x=>x.ratt>0,(a,b)=>b.ryds-a.ryds)
+    const body=sect(team,"Passing",[["C/ATT",x=>`${x.cmp}/${x.patt}`],["YDS",x=>x.pyds],["AVG",x=>x.patt?(x.pyds/x.patt).toFixed(1):"–"],["TD",x=>x.ptd],["INT",x=>x.int]],x=>(x.patt||0)>0,(a,b)=>b.patt-a.patt)
+      +sect(team,"Rushing",[["CAR",x=>x.ratt],["YDS",x=>x.ryds],["AVG",x=>x.ratt?(x.ryds/x.ratt).toFixed(1):"–"],["TD",x=>x.rtd]],x=>(x.ratt||0)>0,(a,b)=>b.ryds-a.ryds)
       +kickSect(team)
-      +sect(team,"Receiving",[["REC",x=>x.rec],["TGT",x=>x.tgt],["YDS",x=>x.recyds],["AVG",x=>x.rec?(x.recyds/x.rec).toFixed(1):"–"],["TD",x=>x.rectd]],x=>x.tgt>0||x.rec>0,(a,b)=>b.recyds-a.recyds);
+      +sect(team,"Receiving",[["REC",x=>x.rec],["TGT",x=>x.tgt],["YDS",x=>x.recyds],["AVG",x=>x.rec?(x.recyds/x.rec).toFixed(1):"–"],["TD",x=>x.rectd]],x=>(x.tgt||0)>0||(x.rec||0)>0,(a,b)=>b.recyds-a.recyds);
     return `<div class="bx-team"><h3>${logo(team)}${esc(team)} <span class="bx-res ${tie?"t":won?"w":"l"}">${tie?"T":won?"W":"L"}</span>
-      ${lines.some(x=>x.team===team)?`<span class="bx-tot">${tot("pyds")} pass yds · ${tot("ryds")} rush yds · ${tot("ptd")+tot("rtd")} offensive TD</span>`:""}</h3>${lines.some(x=>x.team===team)?body:kickSect(team)+'<p class="hint">Passing, rushing and receiving for this game arrive with the Tuesday update.</p>'}</div>`};
+      ${lines.some(x=>x.team===team)?`<span class="bx-tot">${tot("pyds")} pass yds · ${tot("ryds")} rush yds · ${tot("ptd")+tot("rtd")} offensive TD</span>`:""}</h3>${lines.some(x=>x.team===team)?body:kickSect(team)+'<p class="hint">Passing, rushing and receiving for this game arrive the morning after it.</p>'}</div>`};
   let box=$("#boxModal");
   if(!box){box=document.createElement("div");box.id="boxModal";box.className="bx-back";document.body.append(box);
     box.addEventListener("click",e=>{if(e.target===box||e.target.closest(".bx-x"))closeBox()});
@@ -879,9 +912,9 @@ function openBox(wk,A,B){
       <div class="bx-side r"><div><b><a class="tml" data-t="${esc(g.home)}">${esc(g.home.split(" ").slice(-1)[0])}</a></b><small>${recOf(g.home)}</small></div>${logo(g.home,"tl lg")}</div></div>
     <p class="bx-meta">Week ${wk}${g.kick?" · "+kickFmt(g.kick):g.date?" · "+esc(g.date):""}${g.neutral?" · neutral site":""}</p>
     <div class="bx-grid">${side(g.away)}${side(g.home)}</div>
-    ${lines.length||((D.kick||{})[String(wk)]||[]).length?'<p class="hint bx-note">Passing, rushing, kicking and receiving for the players the hub tracks (QB, RB, WR, TE, K).</p>':""}</div>`;
+    ${lines.length||((D.kick||{})[String(wk)]||[]).length?'<p class="hint bx-note">Passing, rushing, receiving and kicking.</p>':""}</div>`;
   box.querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{closeBox();openPlayer(el.dataset.p)}));
-  box.classList.add("on");document.body.classList.add("bx-open");
+  box.dataset.k=`${wk}|${A}|${B}`;box.classList.add("on");document.body.classList.add("bx-open");
 }
 function closeBox(){const b=$("#boxModal");if(b)b.classList.remove("on");document.body.classList.remove("bx-open")}
 // box scores (a.bxl links, tr.bxr rows) and team schedules (a.tml) from anywhere on the page
@@ -1228,7 +1261,12 @@ function depthChart(T){
     return{n,pos:p.pos,v,g:on.length,a:a4,season:all.length?all.reduce((s,x)=>s+x,0)/all.length:0,last,
       rank:last?0.6*last+0.4*a4:0.4*a4}});   // the most recent game counts most
   const rows=[];
-  const qbs=ps.filter(p=>p.pos==="QB"&&p.g).sort((x,y)=>y.last-x.last||y.a-x.a);
+  // QB: the healthy QB with the most starts (half the snaps or more) in the team's last 8 games; ties go to the
+  // most recent starter. A backup who filled in for a few weeks gives way when the starter is healthy again.
+  const w8=sn.weeks.slice(-8).map(String);
+  const qbs=Object.entries(sn.players).filter(([,q])=>q.pos==="QB").map(([n,q])=>{const st=w8.filter(w=>(q.w[w]||0)>=0.5);
+      return{...(ps.find(x=>x.n===n)||{n,pos:"QB",v:wks.map(w=>q.w[String(w)]||0),g:0,a:0,last:q.w[lastW]||0}),starts:st.length,lastStart:st.length?+st[st.length-1]:0}})
+    .filter(q=>q.starts).sort((x,y)=>y.starts-x.starts||y.lastStart-x.lastStart);
   const qb=qbs.find(p=>!down(p.n))||qbs[0];
   rows.push(["QB",qb?[qb]:[]]);
   for(const pos of ["RB","WR","TE"]){const[min,max,need]=DC_RULE[pos];
@@ -1365,7 +1403,6 @@ function propPanel(p){
       <div class="field"><label for="pp-stat">Stat</label><select id="pp-stat">${PSTATS[p.pos].map(([k,l])=>`<option value="${k}" ${k===pp.stat?"selected":""}>${l}</option>`).join("")}</select></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
       <div class="field"><label for="pp-last">Games</label><select id="pp-last"><option value="0" ${!pp.last?"selected":""}>Whole season</option><option value="5" ${pp.last===5?"selected":""}>Last 5</option><option value="3" ${pp.last===3?"selected":""}>Last 3</option></select></div>
-      <p class="hint">Lines are snapped to .5 so there are no pushes. Default line sits at the average over the chosen games (rounded to the nearest .5).</p>
     </div>
     <div class="kpis">
       <div class="kpi ${pct==null?"":pct>=60?"good":pct<=40?"bad":""}"><span>Over ${line} ${esc(lab)}</span><b>${pct??"–"}${pct!=null?"%":""}</b><i>${hits}/${n} games</i></div>
