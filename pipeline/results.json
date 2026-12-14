@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-13T22:01:04Z",
+"updated": "2026-12-14T07:01:05Z",
 "weeks": {
 "1": [
 {
@@ -1766,30 +1766,21 @@
 ],
 "14": [
 {
-"h": "Las Vegas Raiders",
-"a": "Los Angeles Chargers",
-"kick": "2026-12-13T21:05Z",
+"h": "Jacksonville Jaguars",
+"a": "Pittsburgh Steelers",
+"kick": "2026-12-15T01:15Z",
 "hs": null,
 "as": null,
 "final": false,
 "neutral": false
 },
 {
-"h": "San Francisco 49ers",
-"a": "Los Angeles Rams",
-"kick": "2026-12-13T21:25Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Seattle Seahawks",
-"a": "New York Giants",
-"kick": "2026-12-13T21:25Z",
-"hs": null,
-"as": null,
-"final": false,
+"h": "New England Patriots",
+"a": "Minnesota Vikings",
+"kick": "2026-12-11T01:15Z",
+"hs": 9,
+"as": 10,
+"final": true,
 "neutral": false
 },
 {
@@ -1874,30 +1865,39 @@
 "neutral": false
 },
 {
-"h": "Green Bay Packers",
-"a": "Buffalo Bills",
-"kick": "2026-12-14T01:20Z",
-"hs": null,
-"as": null,
-"final": false,
+"h": "Las Vegas Raiders",
+"a": "Los Angeles Chargers",
+"kick": "2026-12-13T21:05Z",
+"hs": 18,
+"as": 41,
+"final": true,
 "neutral": false
 },
 {
-"h": "New England Patriots",
-"a": "Minnesota Vikings",
-"kick": "2026-12-11T01:15Z",
-"hs": 9,
+"h": "San Francisco 49ers",
+"a": "Los Angeles Rams",
+"kick": "2026-12-13T21:25Z",
+"hs": 27,
+"as": 12,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "New York Giants",
+"kick": "2026-12-13T21:25Z",
+"hs": 38,
 "as": 10,
 "final": true,
 "neutral": false
 },
 {
-"h": "Jacksonville Jaguars",
-"a": "Pittsburgh Steelers",
-"kick": "2026-12-15T01:15Z",
-"hs": null,
-"as": null,
-"final": false,
+"h": "Green Bay Packers",
+"a": "Buffalo Bills",
+"kick": "2026-12-14T01:20Z",
+"hs": 37,
+"as": 40,
+"final": true,
 "neutral": false
 }
 ],
