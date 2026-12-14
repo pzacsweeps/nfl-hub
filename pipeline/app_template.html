@@ -661,7 +661,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
   <div class="brand">
     <img class="logo" src="assets/mark.png" alt="NFL" width="47" height="64">
     <span class="brand-bar" aria-hidden="true"></span>
-    <div><h1>NFL <span>Hub</span></h1><div class="brand-tag">Schedule · Matchups · Props · Injuries</div><div class="status" id="status"></div></div>
+    <div><h1>NFL <span>Hub</span></h1><div class="brand-tag">Schedule · Head to Head · Props · Injuries</div><div class="status" id="status"></div></div>
   </div>
   
 </div></header>
@@ -670,7 +670,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
     <button class="tab" role="tab" data-v="schedule" id="tab-schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schedule</span></button>
     <button class="tab" role="tab" data-v="standings" id="tab-standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg><span>Standings</span></button>
     <button class="tab" role="tab" data-v="injuries" id="tab-injuries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Injuries</span></button>
-    <button class="tab" role="tab" data-v="matchup" id="tab-matchup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><span>Matchup</span></button>
+    <button class="tab" role="tab" data-v="matchup" id="tab-matchup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><span>Head to Head</span></button>
     <button class="tab" role="tab" data-v="player" id="tab-player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Player Card</span></button>
   </div>
 </div></div>
@@ -723,7 +723,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
   <section class="view" id="v-matchup" hidden>
     <div class="crumb" id="mu-crumb"></div>
     <div class="view-head">
-      <div><h2>Matchup</h2></div>
+      <div><h2>Head to Head</h2></div>
       <div class="controls">
         <div class="field"><label for="mu-wk">Quick pick</label><select id="mu-wk"></select></div>
         <div class="field"><label for="mu-a">Team A</label><select id="mu-a"></select></div>
@@ -734,7 +734,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
     <div class="panel" id="mu-head"></div>
     <div class="subtabs" role="tablist" id="mu-subtabs">
       <button role="tab" data-s="cmp">Team Comparison</button>
-      <button role="tab" data-s="h2h">Head to Head</button>
+      <button role="tab" data-s="h2h">Past Meetings</button>
       <button role="tab" data-s="props">Prop Check</button>
       <button role="tab" data-s="lineups">Lineups</button>
     </div>
@@ -899,13 +899,13 @@ function renderSchedule(){
     const W=WEEKS[sch.week];
     $("#sch-title").textContent=`Week ${sch.week}`;
     const done=W.games.filter(g=>g.done).length;
-    $("#sch-sub").textContent=`${W.games.length} games · ${done?done+" final":"upcoming"}. Tap a team for its full schedule, or an upcoming game to open its matchup.`;
+    $("#sch-sub").textContent=`${W.games.length} games · ${done?done+" final":"upcoming"}. Tap a team for its full schedule, or an upcoming game to open its head to head.`;
     const side=(t,s,o,done)=>{const cls=!done?"":s>o?"win":s<o?"lose":"";return `<div class="tm ${cls}" data-team="${esc(t)}">${logo(t)}<span class="nm">${esc(t)}</span></div><div class="sc num ${cls==="lose"?"lose":""}">${done?s:""}</div>`};
-    body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"done":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" data-w="${g.wk}" title="${g.done?"Box score":"Open this game in Matchup"}">
+    body.innerHTML=`<div class="games">${W.games.map(g=>`<div class="game ${g.done?"done":"fut"}" data-a="${esc(g.away)}" data-h="${esc(g.home)}" data-w="${g.wk}" title="${g.done?"Box score":"Open this game in Head to Head"}">
         <div class="meta"><span>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}${g.neutral?" · neutral":""}</span><span class="note">${esc(g.notes||"")}</span></div>
         ${side(g.away,g.as,g.hs,g.done)}
         ${side(g.home,g.hs,g.as,g.done)}
-        ${g.done?"":`<div class="go">Open matchup ›</div>`}
+        ${g.done?"":`<div class="go">Head to head ›</div>`}
       </div>`).join("")}</div>
       ${W.byes.length?`<p class="byes">Bye: ${W.byes.map(t=>esc(ab(t))).join(", ")}</p>`:""}`;
     body.querySelectorAll(".tm .nm, .tm img.tl").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();sch.mode="team";sch.team=el.closest(".tm").dataset.team;$("#sch-team").value=sch.team;renderSchedule()}));
@@ -923,7 +923,7 @@ function renderSchedule(){
       const isNext=!m&&!nextMarked&&g.wk>D.lastWeek; if(isNext)nextMarked=true;
       const pre=g.ha==="Away"?"@":g.ha==="Neutral"?"vs":"vs";
       return `<tr class="${isNext?"next":""}"><td class="num">${g.wk}</td><td>${g.kick?kickFmt(g.kick):esc(g.date||"TBD")}</td>
-        <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Matchup ›</button>`:""}</td>
+        <td><span class="muted">${pre}</span> ${logo(g.opp)}${esc(g.opp)}${isNext?'<span class="tag">Next</span>':""}${!m?`<button class="mu-go" data-a="${esc(g.ha==="Away"?t.name:g.opp)}" data-h="${esc(g.ha==="Away"?g.opp:t.name)}">Head to head ›</button>`:""}</td>
         <td class="num">${m?`<a class="bxl" data-w="${g.wk}" data-a="${esc(t.name)}" data-h="${esc(g.opp)}" title="Box score"><span class="res-${m[1].toLowerCase()}">${m[1]}</span> ${esc(m[2])}</a>`:'<span class="muted">–</span>'}</td>
         <td class="muted">${esc(g.notes||(g.ha==="Neutral"?"Neutral site":""))}</td>
 </tr>`}).join("");
@@ -1409,7 +1409,7 @@ function renderH2H(){
   gs.sort((x,y)=>y.season-x.season||ord(y.type)-ord(x.type)||y.wk-x.wk);
   if(h2hOpt.last)gs=gs.slice(0,h2hOpt.last);
   const ctl=`<div class="h2h-ctl"><label class="field"><span>Meetings</span><select id="h2h-last">${[[0,"All since "+H2H.from],[10,"Last 10"],[5,"Last 5"]].map(([v,l])=>`<option value="${v}"${v===h2hOpt.last?" selected":""}>${l}</option>`).join("")}</select></label></div>`;
-  const head=`<div class="panel-h"><h3>${logo(mu.a)}${A} <span class="muted">vs</span> ${logo(mu.b)}${B} · head to head</h3>${ctl}</div>`;
+  const head=`<div class="panel-h"><h3>${logo(mu.a)}${A} <span class="muted">vs</span> ${logo(mu.b)}${B} · past meetings</h3>${ctl}</div>`;
   if(!gs.length){el.innerHTML=head+`<p class="empty">No meetings between these teams since ${H2H.from}.</p>`;bindH2H();return}
   const r=gs.map(g=>{const aH=g.home===A,af=aH?g.hs:g.as,bf=aH?g.as:g.hs,m=af-bf;
     let ats=null,lineA=null,ou=null;
@@ -1612,7 +1612,7 @@ $("#pl-team").onchange=e=>{pl.team=e.target.value;renderPick()};
 /* ---------- side menu (desktop) / bottom bar (phone): schedule -> match -> players ---------- */
 function pcSections(p){const t=TM[p.team],ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
   return [["pp-panel","Prop check"],["pc-log","Game log"],...(ng?[["pc-next",`Next up: ${ab(ng.opp)}`]]:[]),["pc-def",`${ab((pp.defFor===PID(p)&&pp.def)||(ng?ng.opp:""))} defence vs ${p.pos}s`]]}
-const SUBL={cmp:"Team comparison",h2h:"Head to head",props:"Prop check",lineups:"Lineups"};
+const SUBL={cmp:"Team comparison",h2h:"Past meetings",props:"Prop check",lineups:"Lineups"};
 const ICON=v=>$("#tab-"+v).querySelector("svg").outerHTML;
 function gameWk(a,b){const g=WEEKS[NEXTWK]&&WEEKS[NEXTWK].games.find(x=>(x.away===a&&x.home===b)||(x.away===b&&x.home===a));return g?NEXTWK:null}
 function renderSide(){
@@ -1626,7 +1626,7 @@ function renderSide(){
   const p=PMAP[pl.id];
   const psub=p?`<div class="sd-who">${logo(p.team)}<b>${esc(p.name)}</b><i>${p.pos}</i></div>`+pcSections(p).map(([id,l])=>kid(`data-j="${id}"`,l,false)).join(""):"";
   side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
-    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Matchup",msub)}${it("player","Player card",psub)}</nav>`;
+    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Head to Head",msub)}${it("player","Player card",psub)}</nav>`;
   spy();
 }
 function jumpTo(id){const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(innerWidth>=900?16:70),behavior:"smooth"})}
@@ -1649,7 +1649,7 @@ function renderCrumbs(){
   const wk=gameWk(mu.a,mu.b);
   $("#mu-crumb").innerHTML=`<button data-back="schedule">‹ Schedule</button>${wk?`<span>Week ${wk}</span>`:""}<span class="here">${esc(ab(mu.a))} vs ${esc(ab(mu.b))}</span>`;
   const p=PMAP[pl.id];
-  $("#pl-crumb").innerHTML=pl.from?`<button data-back="matchup">‹ ${esc(ab(pl.from.a))} vs ${esc(ab(pl.from.b))} matchup</button>${p?`<span class="here">${esc(p.name)}</span>`:""}`:"";
+  $("#pl-crumb").innerHTML=pl.from?`<button data-back="matchup">‹ ${esc(ab(pl.from.a))} vs ${esc(ab(pl.from.b))} head to head</button>${p?`<span class="here">${esc(p.name)}</span>`:""}`:"";
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".crumb [data-back]");if(!b)return;
   if(b.dataset.back==="matchup"&&pl.from){mu.a=pl.from.a;mu.b=pl.from.b;renderMatchup()}
