@@ -611,6 +611,59 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
 .pick-tg{margin-left:auto;font:600 12px var(--font);letter-spacing:0;text-transform:none;color:var(--gold-ink);background:rgba(62,111,224,.12);border:1px solid rgba(62,111,224,.45);border-radius:999px;padding:6px 12px;cursor:pointer}
 .pick-tg:hover{background:var(--gold);color:#fff}
 .pick.shut .pick-row{display:none}
+
+/* ===== side menu on desktop, bottom bar on phones ===== */
+.sidenav{display:none}
+.crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 13px var(--font);color:var(--muted);margin:0 0 6px}
+.crumb:empty{display:none}
+.crumb button{font:600 13px var(--font);color:var(--gold-ink);background:rgba(62,111,224,.12);border:1px solid rgba(62,111,224,.4);border-radius:999px;padding:5px 12px;cursor:pointer}
+.crumb button:hover{background:var(--gold);color:#fff}
+.crumb span+span::before,.crumb button+span::before{content:"›";margin-right:8px;color:var(--line-2)}
+.crumb .here{color:var(--fg);font-weight:600}
+.pick-sw{display:flex;gap:6px;margin-left:14px}
+.pick-t{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--font);letter-spacing:.03em;color:var(--muted);background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px;padding:4px 10px;cursor:pointer}
+.pick-t img{width:20px;height:20px;margin:0!important}
+.pick-t.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.pc-jump{position:sticky;top:0;z-index:15;max-width:none!important;display:flex!important;overflow-x:auto;scrollbar-width:none;margin:0 0 12px!important;background:rgba(21,25,34,.95)!important;backdrop-filter:blur(8px)}
+.pc-jump button{flex:0 0 auto!important;font-size:13px!important;padding:8px 12px!important}
+.pc-jump button.on{background:var(--gold);color:#fff}
+@media (min-width:900px){
+  body{padding-left:236px}
+  header.top,.tabbar,.pc-jump,#mu-subtabs{display:none!important}
+  .sidenav{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:236px;z-index:40;overflow-y:auto;background:linear-gradient(180deg,#0c1430,#0a0c10 60%);border-right:1px solid var(--line-2);padding:16px 12px 24px}
+  main.wrap{padding-top:22px!important}
+  .sd-brand{display:flex;align-items:center;gap:10px;padding:2px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .sd-brand .logo{width:34px!important;height:46px!important;flex:0 0 34px!important;background:none;padding:0}
+  .sd-brand b{display:block;font:italic 800 24px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+  .sd-brand b span{color:var(--red)}
+  .sd-brand small{font:500 11px var(--font);color:var(--muted)}
+  .sidenav nav{display:flex;flex-direction:column;gap:4px}
+  .sd-grp{border-radius:12px;padding:2px}
+  .sd-grp.on{background:rgba(62,111,224,.08);box-shadow:inset 0 0 0 1px rgba(62,111,224,.25)}
+  .sd-main{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--muted);font:600 15px var(--font);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left}
+  .sd-main svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .sd-main:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .sd-grp.on .sd-main{background:var(--gold);color:#fff}
+  .sd-sub{display:block;width:calc(100% - 22px);margin:2px 0 2px 22px;border:0;border-left:2px solid var(--line-2);background:none;color:var(--muted);font:500 13.5px var(--font);text-align:left;padding:6px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sd-sub:hover{color:#fff;border-left-color:var(--gold-ink)}
+  .sd-sub.on{color:#fff;font-weight:700;border-left-color:var(--red);background:linear-gradient(90deg,rgba(226,58,78,.14),transparent)}
+  .sd-game,.sd-who{display:flex;align-items:center;gap:6px;margin:8px 6px 4px 22px;font:700 13px var(--font);cursor:pointer}
+  .sd-game img,.sd-who img{width:20px;height:20px;margin:0!important}
+  .sd-game i,.sd-who i{font-style:normal;color:var(--muted);font-weight:500;font-size:12px}
+  .sd-who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sd-pl{display:flex;align-items:center;gap:6px;margin:6px 6px 8px 22px;font:600 11px var(--font);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .sd-pl button{display:inline-flex;align-items:center;gap:5px;font:700 12px var(--font);color:#fff;background:rgba(226,58,78,.16);border:1px solid rgba(226,58,78,.5);border-radius:8px;padding:4px 8px;cursor:pointer;text-transform:none;letter-spacing:0}
+  .sd-pl button img{width:16px;height:16px;margin:0!important}
+  .sd-pl button:hover{background:var(--red)}
+}
+@media (max-width:899px){
+  .tabbar{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;border-top:1px solid var(--line-2);border-bottom:0!important;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))!important;background:rgba(10,12,16,.96)!important}
+  .tabbar .tabs{border-radius:12px}
+  .tabbar .tabs button{flex-direction:column;gap:3px;min-height:50px;padding:6px 2px!important;font-size:11.5px!important}
+  body{padding-bottom:84px}
+  #mu-subtabs{position:sticky;top:0;z-index:15;display:flex!important;overflow-x:auto;max-width:none;background:rgba(21,25,34,.96)}
+  #mu-subtabs button{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -634,6 +687,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
   </div>
 </div></div>
 
+<aside class="sidenav" id="side" aria-label="Sections"></aside>
 <main class="wrap">
   <!-- SCHEDULE -->
   <section class="view" id="v-schedule" hidden>
@@ -679,6 +733,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
 
   <!-- MATCHUP -->
   <section class="view" id="v-matchup" hidden>
+    <div class="crumb" id="mu-crumb"></div>
     <div class="view-head">
       <div><h2>Matchup</h2></div>
       <div class="controls">
@@ -735,6 +790,7 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
 
   <!-- PLAYER -->
   <section class="view" id="v-player" hidden>
+    <div class="crumb" id="pl-crumb"></div>
     <div class="view-head">
       <div><h2>Player Card</h2></div>
       <div class="controls">
@@ -1406,7 +1462,9 @@ function relevance(T){
   const sn=(D.snaps||{})[ab(T)],out={};
   if(sn)for(const [n,q] of Object.entries(sn.players)){const pid=pidOf(n,T);if(!pid)continue;
     const on=sn.weeks.map(w=>q.w[String(w)]||0).filter(x=>x>0).slice(-4);
-    out[pid]=(on.length?on.reduce((a,b)=>a+b,0)/on.length:0)+(q.w[String(sn.weeks[sn.weeks.length-1])]?0.15:0)}
+    if(q.pos!==(PMAP[pid]||{}).pos&&!(q.pos==="RB"&&(PMAP[pid]||{}).pos==="RB"))continue;   // a loose name match to someone at another position
+    const v=(on.length?on.reduce((a,b)=>a+b,0)/on.length:0)+(q.w[String(sn.weeks[sn.weeks.length-1])]?0.15:0);
+    out[pid]=Math.max(out[pid]??-1,v)}
   return out;
 }
 function renderPick(){
@@ -1418,13 +1476,15 @@ function renderPick(){
   else{const T=pl.team||(PMAP[pl.id]||{}).team;if(!T){box.innerHTML="";return}
     const rel=relevance(T),ps=D.players.filter(p=>p.team===T);
     box.classList.toggle("shut",!pl.open);
-    box.innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b><button class="pick-tg" aria-expanded="${pl.open}">${pl.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{
-      const list=ps.filter(p=>p.pos===pos).sort((a,b)=>(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);
+    box.innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b>${pl.from?`<span class="pick-sw">${[pl.from.a,pl.from.b].map(t=>`<button class="pick-t${t===T?" on":""}" data-t="${esc(t)}">${logo(t)}${esc(ab(t))}</button>`).join("")}</span>`:""}<button class="pick-tg" aria-expanded="${pl.open}">${pl.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{
+      const hurt=p=>{const i=TM[T].injuries.find(x=>sameName(x.player,p.name));const g=i&&injInfo(i.status).g;return g==="out"||g==="ir"?1:0};
+      const list=ps.filter(p=>p.pos===pos).sort((a,b)=>hurt(a)-hurt(b)||(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);   // anyone Out / IR drops behind the healthy players
       if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n);
       const open=rest.some(p=>PID(p)===pl.id);
       return `<div class="pick-row"><span class="pick-pos">${pos}</span><div class="pick-list">${top.map(p=>chip(p,"top")).join("")}${
         rest.length?`<span class="pick-more"${open?"":" hidden"}>${rest.map(p=>chip(p)).join("")}</span>${open?"":`<button class="pchip more">+${rest.length} more</button>`}`:""}</div></div>`}).join("")}
   box.onclick=e=>{if(e.target.closest(".pick-tg")){pl.open=!pl.open;renderPick();return}
+    const sw=e.target.closest(".pick-t");if(sw){pl.team=sw.dataset.t;pl.open=true;$("#pl-team").value=pl.team;renderPick();return}
     const b=e.target.closest(".pchip");if(!b)return;
     if(b.classList.contains("more")){b.previousElementSibling.hidden=false;b.remove();return}
     pl.id=b.dataset.p;renderPlayer()};
@@ -1543,22 +1603,74 @@ function renderPlayer(){
     ${DCOLS.map((c,i)=>`<td class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}"><div class="cell2">${rk(dv?.rank[c.key],false)}<small>${dv?fmt(dv.val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1"):"–"}</small></div></td>`).join("")}</tr>`}).join("");
   const n=p.games.length;
   const foot=`<tr><td class="stick">Avg</td><td></td>${cols.map(c=>`<td class="r num">${fmt(p.games.reduce((s,g)=>s+g[c[1]],0)/n)}</td>`).join("")}<td class="c num">${p.games.filter(g=>pval(g,pp.stat)>pp.line).length}/${n}</td>${DCOLS.map((c,i)=>{const rs=p.games.map(g=>D.dvp[g.opp]?.rank[c.key]).filter(x=>x!=null);const m=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;return `<td class="c num ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${m==null?"–":rk(Math.round(m),false,"Average opponent rank "+m.toFixed(1))}</td>`}).join("")}</tr>`;
-  body.innerHTML=`<div class="view" style="gap:16px">
+  body.innerHTML=`<div class="subtabs pc-jump">${pcSections(p).map(([id,l])=>`<button data-j="${id}">${esc(l)}</button>`).join("")}</div>
+  <div class="view" style="gap:16px">
     <div class="panel"><div class="ph"><div><h3><span class="pos">${p.pos}</span>${esc(p.name)}</h3><div class="muted" style="margin-top:4px">${esc(p.team)} · ${n} game${n===1?"":"s"} logged · ${D.summary[p.team].record}</div>${p.stints?`<div class="muted" style="margin-top:2px">Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(" → ")} · all games shown</div>`:""}</div>
       <div class="statline">${line.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join("")}</div></div></div>
     ${pp_html}
-    <div class="panel log plog"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
+    <div class="panel log plog" id="pc-log"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
       <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div></div>
-    ${ng?`<div class="panel"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
-    <div class="panel">${defPanel(p,pp.line,plab)}</div>
+    ${ng?`<div class="panel" id="pc-next"><div class="panel-h"><h3>Next up: Week ${ng.wk} ${ng.ha==="Away"?"@":"vs"} ${esc(ng.opp)}</h3><span class="sub">${esc(ng.date||"TBD")}${ng.notes?" · "+esc(ng.notes):""}</span></div><div class="next-opp">${strip(ng.opp)}</div></div>`:""}
+    <div class="panel" id="pc-def">${defPanel(p,pp.line,plab)}</div>
     <p class="note-small">Opponent figures are each defence's season-to-date averages through Week ${D.lastWeek}, matching the tracker. Avg row on the right shows the average rank of the defences faced.</p>
   </div>`;
   bindProp();
 }
-function openPlayer(id){const p=PMAP[id];if(!p)return;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
+function openPlayer(id){const p=PMAP[id];if(!p)return;if(curView==="matchup")pl.from={a:mu.a,b:mu.b};else if(curView!=="player")pl.from=null;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
 $("#pl-q").oninput=e=>{pl.q=e.target.value;renderPlayer()};
 $("#pl-team").onchange=e=>{pl.team=e.target.value;renderPick()};
 
+
+/* ---------- side menu (desktop) / bottom bar (phone): schedule -> match -> players ---------- */
+function pcSections(p){const t=TM[p.team],ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
+  return [["pp-panel","Prop check"],["pc-log","Game log"],...(ng?[["pc-next",`Next up: ${ab(ng.opp)}`]]:[]),["pc-def",`${ab((pp.defFor===PID(p)&&pp.def)||(ng?ng.opp:""))} defence vs ${p.pos}s`]]}
+const SUBL={cmp:"Team comparison",h2h:"Head to head",props:"Prop check",lineups:"Lineups"};
+const ICON=v=>$("#tab-"+v).querySelector("svg").outerHTML;
+function gameWk(a,b){const g=WEEKS[NEXTWK]&&WEEKS[NEXTWK].games.find(x=>(x.away===a&&x.home===b)||(x.away===b&&x.home===a));return g?NEXTWK:null}
+function renderSide(){
+  const side=$("#side");if(!side)return;
+  const it=(v,l,kids="")=>`<div class="sd-grp${curView===v?" on":""}"><button class="sd-main" data-v="${v}">${ICON(v)}<span>${l}</span></button>${kids}</div>`;
+  const kid=(attr,l,on)=>`<button class="sd-sub${on?" on":""}" ${attr}>${esc(l)}</button>`;
+  const stand=["div","AFC","NFC"].map(m=>kid(`data-st="${m}"`,m==="div"?"Divisions":m,curView==="standings"&&stv.m===m)).join("");
+  const mg=`<div class="sd-game" data-v="matchup">${logo(mu.a)}<b>${esc(ab(mu.a))}</b><i>vs</i><b>${esc(ab(mu.b))}</b>${logo(mu.b)}</div>`;
+  const msub=mg+SUBS.map(k=>kid(`data-s="${k}"`,SUBL[k],curView==="matchup"&&muSub.v===k)).join("")
+    +`<div class="sd-pl"><span>Players</span>${[mu.a,mu.b].map(t=>`<button data-pt="${esc(t)}">${logo(t)}${esc(ab(t))}</button>`).join("")}</div>`;
+  const p=PMAP[pl.id];
+  const psub=p?`<div class="sd-who">${logo(p.team)}<b>${esc(p.name)}</b><i>${p.pos}</i></div>`+pcSections(p).map(([id,l])=>kid(`data-j="${id}"`,l,false)).join(""):"";
+  side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
+    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Matchup",msub)}${it("player","Player card",psub)}</nav>`;
+  spy();
+}
+function jumpTo(id){const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(innerWidth>=900?16:70),behavior:"smooth"})}
+function spy(){if(curView!=="player")return;let cur=null;
+  for(const [id] of PMAP[pl.id]?pcSections(PMAP[pl.id]):[]){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id}
+  document.querySelectorAll("#side [data-j],.pc-jump [data-j]").forEach(b=>b.classList.toggle("on",b.dataset.j===cur))}
+addEventListener("scroll",spy,{passive:true});
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-j]");if(j&&(j.closest("#side")||j.closest(".pc-jump"))){if(curView!=="player")show("player");jumpTo(j.dataset.j);return}
+  if(!e.target.closest("#side"))return;
+  const b=e.target.closest("button,[data-v]");if(!b)return;
+  if(b.dataset.st){show("standings");const sb=document.querySelector(`#v-standings .seg button[data-m="${b.dataset.st}"]`);sb&&sb.click();return}
+  if(b.dataset.s){show("matchup");showSub(b.dataset.s);window.scrollTo({top:0});return}
+  if(b.dataset.pt){const T=b.dataset.pt;pl.from={a:mu.a,b:mu.b};pl.team=T;pl.q="";pl.open=true;$("#pl-q").value="";
+    if(PMAP[pl.id]?.team!==T){const rel=relevance(T),qb=D.players.filter(x=>x.team===T&&x.pos==="QB").sort((x,y)=>(rel[PID(y)]??-1)-(rel[PID(x)]??-1))[0];if(qb)pl.id=PID(qb)}
+    renderPlayer();show("player");window.scrollTo({top:0});return}
+  if(b.dataset.v){show(b.dataset.v);window.scrollTo({top:0})}
+});
+function renderCrumbs(){
+  const wk=gameWk(mu.a,mu.b);
+  $("#mu-crumb").innerHTML=`<button data-back="schedule">‹ Schedule</button>${wk?`<span>Week ${wk}</span>`:""}<span class="here">${esc(ab(mu.a))} vs ${esc(ab(mu.b))}</span>`;
+  const p=PMAP[pl.id];
+  $("#pl-crumb").innerHTML=pl.from?`<button data-back="matchup">‹ ${esc(ab(pl.from.a))} vs ${esc(ab(pl.from.b))} matchup</button>${p?`<span class="here">${esc(p.name)}</span>`:""}`:"";
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".crumb [data-back]");if(!b)return;
+  if(b.dataset.back==="matchup"&&pl.from){mu.a=pl.from.a;mu.b=pl.from.b;renderMatchup()}
+  if(b.dataset.back==="schedule"){const wk=gameWk(mu.a,mu.b);if(wk){sch.mode="week";sch.week=wk;renderSchedule()}}
+  show(b.dataset.back);window.scrollTo({top:0})});
+// keep the menu and breadcrumbs in step with whatever changes
+for(const nm of ["show","showSub","renderMatchup","renderPlayer","renderStandings"]){const f=window[nm]||eval(nm);
+  const w=function(){const r=f.apply(this,arguments);try{renderSide();renderCrumbs()}catch(err){console.error(err)}return r};
+  eval(nm+"=w")}
 /* ---------- boot ---------- */
 renderSchedule();renderStandings();renderInjuries();renderMatchup();renderPlayer();
 const h=(location.hash||"").slice(1);
