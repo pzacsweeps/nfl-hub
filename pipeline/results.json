@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14T07:01:05Z",
+"updated": "2026-12-15T07:01:11Z",
 "weeks": {
 "1": [
 {
@@ -1766,15 +1766,6 @@
 ],
 "14": [
 {
-"h": "Jacksonville Jaguars",
-"a": "Pittsburgh Steelers",
-"kick": "2026-12-15T01:15Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "New England Patriots",
 "a": "Minnesota Vikings",
 "kick": "2026-12-11T01:15Z",
@@ -1897,6 +1888,15 @@
 "kick": "2026-12-14T01:20Z",
 "hs": 37,
 "as": 40,
+"final": true,
+"neutral": false
+},
+{
+"h": "Jacksonville Jaguars",
+"a": "Pittsburgh Steelers",
+"kick": "2026-12-15T01:15Z",
+"hs": 27,
+"as": 9,
 "final": true,
 "neutral": false
 }
@@ -2085,18 +2085,9 @@
 "neutral": false
 },
 {
-"h": "Atlanta Falcons",
-"a": "Tampa Bay Buccaneers",
-"kick": "2026-12-27T05:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "Indianapolis Colts",
 "a": "Cincinnati Bengals",
-"kick": "2026-12-27T05:00Z",
+"kick": "2026-12-26T21:30Z",
 "hs": null,
 "as": null,
 "final": false,
@@ -2105,16 +2096,16 @@
 {
 "h": "Minnesota Vikings",
 "a": "Washington Commanders",
-"kick": "2026-12-27T05:00Z",
+"kick": "2026-12-27T01:00Z",
 "hs": null,
 "as": null,
 "final": false,
 "neutral": false
 },
 {
-"h": "Pittsburgh Steelers",
-"a": "Carolina Panthers",
-"kick": "2026-12-27T05:00Z",
+"h": "Atlanta Falcons",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-12-27T18:00Z",
 "hs": null,
 "as": null,
 "final": false,
@@ -2141,6 +2132,15 @@
 {
 "h": "New York Jets",
 "a": "New England Patriots",
+"kick": "2026-12-27T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Carolina Panthers",
 "kick": "2026-12-27T18:00Z",
 "hs": null,
 "as": null,
