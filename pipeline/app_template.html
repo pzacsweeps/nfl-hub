@@ -751,6 +751,11 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
 .ts-vs span{font:500 13px var(--font);color:var(--muted);text-transform:none}
 .ts-vs i{font-style:normal;color:var(--gold);margin:0 6px}
 .ts-inner{margin-bottom:14px}
+
+/* defence vs position inside the game log panel */
+.pc-def{border-top:2px solid var(--line-2);margin-top:4px}
+.pc-def>.panel-h{background:none}
+.pp-defs{padding:10px 16px 4px}
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -1641,7 +1646,7 @@ function propPanel(p,nextHtml){
   const ch=PK.chart(gs.map(x=>({v:x.v,hit:ok(x),lab:(x.home===false?"@":"")+ab(x.g.opp),sub:"W"+x.g.wk,cls:"bxl",attrs:`data-w="${x.g.wk}" data-a="${esc(x.tm)}" data-h="${esc(x.g.opp)}" title="Box score"`})),line,{title:esc(lab),lineLab:`${line}`});
   return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3></div>
     <div class="prop-in pk-ctl">
-      <div class="pk-fld"><label>Stat</label><div id="pp-stats">${PK.pills(PSTATS[p.pos],pp.stat)}</div></div>
+      <div class="pk-fld"><label>Stat</label><div id="pp-stats">${PK.scroll(PK.pills(PSTATS[p.pos],pp.stat))}</div></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
     </div>
     <div class="pp-body">${nextHtml||""}${tiles}${ch}</div></div>`;
@@ -1662,7 +1667,7 @@ function defPanel(p,line,lab){
   const dk=DK[p.pos][pp.stat]||MAINSTAT[p.pos][2],rk1=D.dvp[def]?.rank[dk];
   const fmtv=v=>Number.isInteger(v)?v:fmt(v);
   return `<div class="panel-h"><h3>${ab(def)} defence vs ${p.pos}s</h3><span class="sub">${TOPN>1?`top ${TOPN} ${p.pos}s each game · `:""}${esc(lab)} vs ${line}</span></div>
-    <div class="prop-in"><div class="field"><label for="pp-def">Defence</label><select id="pp-def">${TEAMS.filter(x=>x!==p.team).map(x=>`<option value="${esc(x)}" ${x===def?"selected":""}>${esc(x)}${ng&&x===ng.opp?" (next opponent)":""}</option>`).join("")}</select></div></div>
+    <div class="pp-defs" id="pp-defs">${PK.scroll(PK.pills(TEAMS.filter(x=>x!==p.team).sort((x,y)=>ab(x).localeCompare(ab(y))).map(x=>[x,`${logo(x)}${esc(ab(x))}`]),def,"team-pills"))}</div>
     <div class="kpis">
       <div class="kpi ${pct==null?"":pct>=60?"good":pct<=40?"bad":""}"><span>Opposing ${p.pos} over ${line}</span><b>${pct??"–"}${pct!=null?"%":""}</b><i>${h}/${n} ${TOPN>1?"player-games":"games"} vs ${ab(def)}</i></div>
       <div class="kpi"><span>Average allowed${TOPN>1?` (top ${TOPN} ${p.pos}s)`:""}</span><b>${avg==null?"–":fmt(avg)}</b><i>${ab(def)} rank, ${esc(DV[dk].label)} allowed: ${rk1??"–"} (1 toughest)</i></div>
@@ -1673,10 +1678,11 @@ function defPanel(p,line,lab){
 }
 function bindProp(){
   const st=$("#pp-stats");if(!st)return;
-  st.onclick=e=>{const b=e.target.closest("button");if(!b)return;pp.stat=b.dataset.v;pp.line=NaN;ppRerender()};
+  st.onclick=e=>{const b=e.target.closest(".pk-pills button");if(!b)return;pp.stat=b.dataset.v;pp.line=NaN;ppRerender()};
   $("#pp-line").onchange=e=>{const v=parseFloat(e.target.value);pp.line=isNaN(v)?NaN:toHalf(v);ppRerender()};
   stepper("pp-line",()=>NFLJUMPS[pp.stat]||[],0.5);
-  $("#pp-def").onchange=e=>{pp.def=e.target.value;ppRerender()};
+  const dp=$("#pp-defs");if(dp){dp.onclick=e=>{const b=e.target.closest(".pk-pills button");if(!b)return;pp.def=b.dataset.v;ppRerender()};
+    const row=dp.querySelector(".pk-pills"),on=row&&row.querySelector(".on");if(on)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2}
 }
 function renderPlayer(){
   plOptions();const p=PMAP[pl.id];const body=$("#pl-body");if($("#mpp-body"))$("#mpp-body").innerHTML="";
@@ -1692,7 +1698,7 @@ function renderPlayer(){
   const t=TM[p.team];const ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
   const strip=(opp)=>`<div class="dvp-strip">${D.dvpCols.filter(c=>hot.has(c.key)).map(c=>`<div class="dvp-cell"><div><div class="l${c.label.length>8&&!c.label.includes(" ")?" long":""}">${esc(c.label)}</div><div class="v">${fmt(D.dvp[opp].val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1")}/G</div></div>${rk(D.dvp[opp].rank[c.key],false)}</div>`).join("")}</div>`;
   const DCOLS=D.dvpCols.filter(c=>hot.has(c.key));   // only the categories that matter for this position
-  pp_html=propPanel(p,ng?`<div class="pp-next" id="pc-next"><div class="pp-next-h"><b>Next up</b><span>W${ng.wk} ${ng.ha==="Away"?"@":"vs"}</span>${logo(ng.opp)}<span class="o">${esc(ng.opp)}</span><i>${esc(ng.date||"TBD")}</i><em>${ab(ng.opp)} defence, allowed per game (rank)</em></div>${strip(ng.opp)}</div>`:"");
+  pp_html=propPanel(p,"");
   const cols=STATCOLS[p.pos];
   const plab=PSTATS[p.pos].find(x=>x[0]===pp.stat)?.[1]||"";
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${DCOLS.length}">Opponent defence</th></tr>`;
@@ -1708,8 +1714,8 @@ function renderPlayer(){
       <div class="statline">${line.map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join("")}</div></div></div>
     ${pp_html}
     <div class="panel log plog" id="pc-log"><div class="panel-h"><h3>Game log vs opponent defence</h3><span class="sub">pill = rank (1 toughest, 32 softest) · small number = allowed per game</span></div>
-      <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div></div>
-    <div class="panel" id="pc-def">${defPanel(p,pp.line,plab)}</div>
+      <div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div>
+      <div class="pc-def" id="pc-def">${defPanel(p,pp.line,plab)}</div></div>
     <p class="note-small">Opponent figures are each defence's season-to-date averages through Week ${D.lastWeek}, matching the tracker. Avg row on the right shows the average rank of the defences faced.</p>
   </div>`;
   bindProp();
@@ -1721,7 +1727,6 @@ function openPlayer(id){const p=PMAP[id];if(!p)return;
     if(g){closeBox&&closeBox();mu.a=g.away;mu.b=g.home;const i=WEEKS[NEXTWK].games.indexOf(g);$("#mu-wk").value=String(i);renderMatchup();return openMPP(id)}}if(curView==="matchup")pl.from={a:mu.a,b:mu.b};else if(curView!=="player")pl.from=null;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
 $("#pl-q").oninput=e=>{pl.q=e.target.value;renderPlayer()};
 $("#pl-team").onchange=e=>{pl.team=e.target.value;renderPick()};
-document.addEventListener("click",e=>{const b=e.target.closest(".pk-arr");if(!b)return;const row=b.parentNode.querySelector(".pk-pills");if(row)row.scrollBy({left:(b.classList.contains("l")?-1:1)*row.clientWidth*0.8,behavior:"smooth"})});
 $("#pl-teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pl.team=b.dataset.v;pl.q="";$("#pl-q").value="";pl.open=true;$("#pl-team").value=pl.team;renderPick()});
 
 
@@ -1801,7 +1806,7 @@ document.addEventListener("click",e=>{
 });
 /* ---------- side menu (desktop) / bottom bar (phone): schedule -> match -> players ---------- */
 function pcSections(p){const t=TM[p.team],ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
-  return [["pp-panel","Prop check"],["pc-log","Game log"],...(ng?[["pc-next",`Next up: ${ab(ng.opp)}`]]:[]),["pc-def",`${ab((pp.defFor===PID(p)&&pp.def)||(ng?ng.opp:""))} defence vs ${p.pos}s`]]}
+  return [["pp-panel","Prop check"],["pc-log","Game log"],["pc-def",`${ab((pp.defFor===PID(p)&&pp.def)||(ng?ng.opp:""))} defence vs ${p.pos}s`]]}
 const SUBL={cmp:"Team comparison",h2h:"Past meetings",props:"Prop check",lineups:"Lineups",pprops:"Player props"};
 const ICON=v=>$("#tab-"+v).querySelector("svg").outerHTML;
 function gameWk(a,b){const g=WEEKS[NEXTWK]&&WEEKS[NEXTWK].games.find(x=>(x.away===a&&x.home===b)||(x.away===b&&x.home===a));return g?NEXTWK:null}
