@@ -61,6 +61,8 @@ if os.path.exists(kp):
 sp = os.path.join(HERE, "snaps.json")
 dj["snaps"] = json.load(open(sp)) if os.path.exists(sp) else {}
 body = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", json.dumps(dj, separators=(",", ":")))
+# shared prop check pieces (same files as the basketball hubs)
+body = body.replace("/*PK-JS*/", open(os.path.join(HERE, "propkit.js"), encoding="utf-8").read()).replace("/*PK-CSS*/", open(os.path.join(HERE, "propkit.css"), encoding="utf-8").read())
 open(os.path.join(HERE, "nfl-hub.html"), "w", encoding="utf-8").write(body)
 head = """<!doctype html>
 <html lang="en">
