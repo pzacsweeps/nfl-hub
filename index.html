@@ -777,6 +777,43 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 .pk-scroller .pk-pills{width:auto}
 .pk-arr{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg);font:700 20px/1 system-ui;cursor:pointer}
 .pk-arr:hover{background:var(--gold);border-color:var(--gold)}
+
+/* removed notes */
+#sch-sub,#st-sub{display:none!important}
+/* past meetings: team averages under the avg total */
+.h2k .kpi i{font:500 13px var(--font);color:var(--fg)}
+.h2k .kpi i .avgs strong{font-weight:800;color:#fff}
+.h2k .kpi i:empty{display:none}
+/* player props in Head to Head */
+.lt-row{display:flex;justify-content:center;margin:0 0 14px}
+#mpp-pick{padding:12px 16px;margin-bottom:14px}
+.hp-who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg,rgba(62,111,224,.16),transparent);border:1px solid var(--line)}
+.hp-who>img{width:42px;height:42px;margin:0!important}
+.hp-who b{display:block;font:800 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.hp-who span{font-size:13px;color:var(--muted)}
+#mpp-def{margin-top:14px}
+/* Stats Lab */
+#tab-player{display:none!important}
+.lab-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#0b0e14;margin-bottom:10px}
+.lab-tabs button{border:0;background:none;color:var(--muted);font:600 13px var(--font);padding:6px 14px;border-radius:999px;cursor:pointer}
+.lab-tabs button.on{background:#fff;color:#0b0d12}
+@media (min-width:900px){.lab-tabs{display:none}}
+.sd-nest{margin-left:12px}
+.ts-stats{padding:10px 16px 0}
+.ts-stats .pk-pills{flex-wrap:wrap;border-radius:14px;width:auto}
+.ts-tbl td,.ts-tbl th{white-space:nowrap}
+.ts-t{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.ts-t img{width:22px;height:22px;margin:0!important}
+.ts-t a.tml{color:inherit}
+.ts-tbl td.pos{color:var(--good,#1fc46b)} .ts-tbl td.neg{color:var(--bad,#ff4d5e)}
+.ts-cmp-panel .panel-h{flex-wrap:wrap;gap:12px}
+.ts-ctl{display:flex;align-items:flex-end;gap:8px;margin-left:auto}
+#ts-cmp{padding:14px 16px 16px}
+.ts-vs{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;font:800 20px var(--display);text-transform:uppercase}
+.ts-vs img{width:40px;height:40px;margin:0!important}
+.ts-vs span{font:500 13px var(--font);color:var(--muted);text-transform:none}
+.ts-vs i{font-style:normal;color:var(--gold);margin:0 6px}
+.ts-inner{margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -796,7 +833,8 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
     <button class="tab" role="tab" data-v="standings" id="tab-standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg><span>Standings</span></button>
     <button class="tab" role="tab" data-v="injuries" id="tab-injuries"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Injuries</span></button>
     <button class="tab" role="tab" data-v="matchup" id="tab-matchup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><span>Head to Head</span></button>
-    <button class="tab" role="tab" data-v="player" id="tab-player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Player Card</span></button>
+    <button class="tab" role="tab" data-v="player" id="tab-player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Player Stats</span></button>
+    <button class="tab" role="tab" data-v="teams" id="tab-teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg><span>Stats Lab</span></button>
   </div>
 </div></div>
 
@@ -850,10 +888,8 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
     <div class="view-head">
       <div><h2>Head to Head</h2></div>
       <div class="controls">
-        <div class="field"><label for="mu-wk">Quick pick</label><select id="mu-wk"></select></div>
-        <div class="field"><label for="mu-a">Team A</label><select id="mu-a"></select></div>
-        <button class="btn" id="mu-swap" aria-label="Swap teams">⇄</button>
-        <div class="field"><label for="mu-b">Team B</label><select id="mu-b"></select></div>
+        <div class="field"><label for="mu-wk" id="mu-wk-lab">Matchups</label><select id="mu-wk"></select></div>
+        <select id="mu-a" hidden></select><select id="mu-b" hidden></select>
       </div>
     </div>
     <div class="panel" id="mu-head"></div>
@@ -861,7 +897,7 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
       <button role="tab" data-s="cmp">Team Comparison</button>
       <button role="tab" data-s="h2h">Past Meetings</button>
       <button role="tab" data-s="props">Prop Check</button>
-      <button role="tab" data-s="lineups">Lineups</button>
+      <button role="tab" data-s="lineups">Lineups</button><button role="tab" data-s="pprops" aria-selected="false">Player Props</button>
     </div>
 
     <div class="mu-sub" id="mu-s-cmp">
@@ -886,6 +922,11 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
       </div>
     </div>
 
+    <div class="mu-sub" id="mu-s-pprops" hidden>
+      <div id="mpp-team" class="lt-row"></div>
+      <div class="panel pick" id="mpp-pick"></div>
+      <div id="mpp-body"></div>
+    </div>
     <div class="mu-sub" id="mu-s-lineups" hidden>
       <div class="legend"><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
       <div id="mu-lt"></div>
@@ -894,11 +935,25 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
     </div>
   </section>
 
+
+  <!-- STATS LAB: TEAM STATS -->
+  <section class="view" id="v-teams" hidden>
+    <div class="view-head">
+      <div><div class="lab-tabs"><button data-v="teams" class="on">Team stats</button><button data-v="player">Player stats</button></div><h2>Team Stats</h2></div>
+    </div>
+    <div class="panel" id="ts-league"></div>
+    <div class="panel ts-cmp-panel">
+      <div class="panel-h"><h3>Compare any two teams</h3>
+        <div class="controls ts-ctl"><div class="field"><label for="ts-a">Team A</label><select id="ts-a"></select></div><button class="btn" id="ts-swap" aria-label="Swap teams">⇄</button><div class="field"><label for="ts-b">Team B</label><select id="ts-b"></select></div></div>
+      </div>
+      <div id="ts-cmp"></div>
+    </div>
+  </section>
   <!-- PLAYER -->
   <section class="view" id="v-player" hidden>
     <div class="crumb" id="pl-crumb"></div>
     <div class="view-head">
-      <div><h2>Player Card</h2></div>
+      <div><div class="lab-tabs"><button data-v="teams">Team stats</button><button data-v="player" class="on">Player stats</button></div><h2>Player Stats</h2></div>
       <div class="controls">
         <div class="field"><label for="pl-q">Search</label><input type="search" id="pl-q" placeholder="Player name"></div>
         <select id="pl-team" hidden></select>
@@ -1036,7 +1091,7 @@ const kickFmt=(k,withDay=true)=>{if(!k)return "";const d=new Date(k);if(isNaN(d)
   return withDay?`${d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${t}`:t};
 
 /* ---------- tabs ---------- */
-const VIEWS=["schedule","standings","injuries","matchup","player"];
+const VIEWS=["schedule","standings","injuries","matchup","player","teams"];
 /* Each tab switch is a step in the browser history, so Back / Forward move between tabs;
    every tab remembers its scroll position for when you come back to it. */
 const viewScroll={};let curView="schedule";
@@ -1047,6 +1102,9 @@ function show(v,fromHistory){
   for(const x of VIEWS){$("#v-"+x).hidden=x!==v;$("#tab-"+x).setAttribute("aria-selected",x===v)}
   if(!fromHistory&&location.hash!=="#"+v){try{history.pushState({v},"","#"+v)}catch(e){}}
   curView=v;store.set("nflhub.view",v);
+  $("#tab-teams").setAttribute("aria-selected",v==="teams"||v==="player");
+  if(v==="teams"&&typeof renderTeams==="function")renderTeams();
+  if(v==="player"&&$("#pl-body")&&!$("#pl-body").innerHTML.trim()&&typeof renderPlayer==="function")renderPlayer();
   if(fromHistory){const y=viewScroll[v]||0;requestAnimationFrame(()=>window.scrollTo({top:y}))}
 }
 window.addEventListener("popstate",()=>show((location.hash||"").slice(1)||"schedule",true));
@@ -1376,7 +1434,7 @@ teamOptions($("#mu-a"));teamOptions($("#mu-b"));
 const mu={a:"Chicago Bears",b:"New England Patriots"};
 {const g=WEEKS[NEXTWK].games.find(g=>g.home===mu.a&&g.away===mu.b||g.home===mu.b&&g.away===mu.a);
  if(!g&&WEEKS[NEXTWK].games[0]){mu.a=WEEKS[NEXTWK].games[0].away;mu.b=WEEKS[NEXTWK].games[0].home}}
-$("#mu-wk").innerHTML=`<option value="">Week ${NEXTWK} games…</option>`+WEEKS[NEXTWK].games.map((g,i)=>`<option value="${i}">${ab(g.away)} @ ${ab(g.home)}</option>`).join("");
+$("#mu-wk").innerHTML=`<option value="">Pick a game…</option>`+WEEKS[NEXTWK].games.map((g,i)=>`<option value="${i}">${ab(g.away)} @ ${ab(g.home)}</option>`).join("");$("#mu-wk-lab").textContent=`Week ${NEXTWK} matchups`;
 const DV=Object.fromEntries(D.dvpCols.map(c=>[c.key,c]));
 const POSKEY={QB:["qbpy","qbptd"],RB:["rbry","rbrecy"],WR:["wrry","wrrec"],TE:["tery","terec"],K:["pts","tot"]};
 function playerAgg(p){const g=p.games,n=g.length,s=k=>g.reduce((a,x)=>a+(x[k]||0),0);
@@ -1388,13 +1446,14 @@ function keyPlayers(team){
 }
 function renderMatchup(){
   $("#mu-a").value=mu.a;$("#mu-b").value=mu.b;
+  {const i=(WEEKS[NEXTWK]?.games||[]).findIndex(g=>(g.away===mu.a&&g.home===mu.b)||(g.away===mu.b&&g.home===mu.a));$("#mu-wk").value=i>=0?String(i):""}
   const A=mu.a,B=mu.b,sa=D.summary[A],sb=D.summary[B];
   const rows=[["Pts / G","ppg","1",1],["Pts allowed / G","papg","1",-1],["Point diff / G","diff","1",1],["TO margin / G","tom","2",1],["FG %","fgp","%",1],["XP %","xpp","%",1],["Penalties / G","pen","1",-1],["Pen yds / G","penyds","1",-1],["Time of poss. / G","top","1",1]];
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   // next meeting
   let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>!g.done&&((g.home===A&&g.away===B)||(g.home===B&&g.away===A)));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${g.kick?kickFmt(g.kick):esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
   $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big"><a class="tml" data-t="${esc(A)}" title="Schedule & results">${esc(A)}</a></span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big"><a class="tml" data-t="${esc(B)}" title="Schedule & results">${esc(B)}</a></span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
-    ${meet?`<div class="meet">${meet}</div>`:""}`;
+`;
   $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
     <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
     <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
@@ -1423,9 +1482,10 @@ function renderMatchup(){
   $("#mu-lt").innerHTML=PK.pills([[A,`${logo(A)}${esc(A)}`],[B,`${logo(B)}${esc(B)}`]],LT,"lt-pills");
   $("#mu-players").innerHTML=kp(LT,LO);
   $("#mu-depth").innerHTML=depthChart(LT);
-  $("#mu-depth").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>openPlayer(el.dataset.p)));
+  $("#mu-depth").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openMPP(el.dataset.p)}));
   if(typeof renderH2H==="function"&&muSub.v==="h2h")renderH2H();
-  $("#mu-players").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{openPlayer(el.dataset.p)}));
+  $("#mu-players").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openMPP(el.dataset.p)}));
+  if(muSub.v==="pprops")renderMPP();
 }
 
 /* ---------- game prop check ---------- */
@@ -1483,18 +1543,18 @@ function renderGameProps(){
 $("#gp-mkts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GP.m=b.dataset.v;store.set("nflhub.gpm",GP.m);renderGameProps()});
 $("#gp-line").addEventListener("input",()=>{let v=parseFloat($("#gp-line").value);if(isNaN(v))return;if(GP.m!=="hcp"&&v<0.5){v=0.5;$("#gp-line").value=v}GP.l[GP.m]=v;renderGameProps()});
 stepper("gp-line",()=>GP.m==="fg"?[]:[5,10]);
-PK.onN(()=>{renderGameProps();if(typeof renderPlayer==="function"&&curView==="player")renderPlayer()});
+PK.onN(()=>{renderGameProps();if(curView==="player")renderPlayer();if(curView==="matchup"&&muSub.v==="pprops")renderMPP()});
 
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-lt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mu.lt=b.dataset.v;renderMatchup()});
-$("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
-const SUBS=["cmp","h2h","props","lineups"];
+if($("#mu-swap"))$("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
+const SUBS=["cmp","h2h","props","lineups","pprops"];
 const muSub={v:store.get("nflhub.musub")||"cmp"};
 function showSub(v){if(!SUBS.includes(v))v="cmp";muSub.v=v;store.set("nflhub.musub",v);
   document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
   for(const k of SUBS)$("#mu-s-"+k).hidden=k!==v;
-  if(v==="h2h")renderH2H()}
+  if(v==="h2h")renderH2H();if(v==="pprops")renderMPP()}
 
 /* ---------- offence depth chart from snap counts (nflverse / PFR) ----------
    Last 4 team games, most recent counting most, games a player missed left out: QB = the starter (most snaps last game, skipping anyone listed Out / IR now);
@@ -1567,7 +1627,7 @@ function renderH2H(){
   gs.sort((x,y)=>y.season-x.season||ord(y.type)-ord(x.type)||y.wk-x.wk);
   if(h2hOpt.last)gs=gs.slice(0,h2hOpt.last);
   const ctl=`<div class="h2h-ctl"><label class="field"><span>Meetings</span><select id="h2h-last">${[[0,"All since "+H2H.from],[10,"Last 10"],[5,"Last 5"]].map(([v,l])=>`<option value="${v}"${v===h2hOpt.last?" selected":""}>${l}</option>`).join("")}</select></label></div>`;
-  const head=`<div class="panel-h"><h3>${logo(mu.a)}${A} <span class="muted">vs</span> ${logo(mu.b)}${B} · past meetings</h3>${ctl}</div>`;
+  const head=`<div class="panel-h"><h3>Past meetings</h3>${ctl}</div>`;
   if(!gs.length){el.innerHTML=head+`<p class="empty">No meetings between these teams since ${H2H.from}.</p>`;bindH2H();return}
   const r=gs.map(g=>{const aH=g.home===A,af=aH?g.hs:g.as,bf=aH?g.as:g.hs,m=af-bf;
     let ats=null,lineA=null,ou=null;
@@ -1587,9 +1647,9 @@ function renderH2H(){
   const [wa,la]=sc(r,mA),atH=r.filter(x=>!x.neutral&&x.home===HA),[wh,lh]=sc(atH,mH);
   const atsD=r.filter(x=>x.ats&&x.ats!=="p"),atsW=atsD.filter(x=>x.ats==="y").length;
   const ouD=r.filter(x=>x.ou&&x.ou!=="p"),ov=ouD.filter(x=>x.ou==="o").length;
-  const kpis=`<div class="kpis h2k">${kpi("Head to head",vs(A+" ",wa,la," "+B),`${r.length} meeting${r.length>1?"s":""}`)}${kpi(`At ${HA}`,atH.length?vs(HA+" ",wh,lh," "+AA):"–",`games at ${HA}`)}
-    ${kpi("Avg total",avg("tot").toFixed(1),`${A} ${avg("af").toFixed(1)} · ${B} ${avg("bf").toFixed(1)}`)}${kpi("Spread",atsD.length?vs(A+" ",atsW,atsD.length-atsW," "+B):"–","covers vs closing line")}
-    ${kpi("Over / under",ouD.length?vs("",ov,ouD.length-ov,""):"–","overs : unders vs closing total")}</div>`;
+  const kpis=`<div class="kpis h2k">${kpi("Head to head",vs(A+" ",wa,la," "+B),"")}${kpi(`At ${HA}`,atH.length?vs(HA+" ",wh,lh," "+AA):"–","")}
+    ${kpi("Avg total",avg("tot").toFixed(1),`<bdi class="avgs">${A} <strong>${avg("af").toFixed(1)}</strong> · ${B} <strong>${avg("bf").toFixed(1)}</strong></bdi>`)}${kpi("Spread covers vs closing line",atsD.length?vs(A+" ",atsW,atsD.length-atsW," "+B):"–","")}
+    ${kpi("Over / under",ouD.length?vs("",ov,ouD.length-ov,""):"–","")}</div>`;
   const dt=g=>/^\d{4}-/.test(g.date)?new Date(g.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):esc(g.date||"");
   const full=c=>TEAMS.find(t=>ab(t)===c)||c;
   const rows=r.map(x=>{const hm=x.hs-x.as,cov=x.sp==null?null:hm>x.sp?"h":hm<x.sp?"a":"p";
@@ -1736,13 +1796,13 @@ function defPanel(p,line,lab){
 }
 function bindProp(){
   const st=$("#pp-stats");if(!st)return;
-  st.onclick=e=>{const b=e.target.closest("button");if(!b)return;pp.stat=b.dataset.v;pp.line=NaN;renderPlayer()};
-  $("#pp-line").onchange=e=>{const v=parseFloat(e.target.value);pp.line=isNaN(v)?NaN:toHalf(v);renderPlayer()};
+  st.onclick=e=>{const b=e.target.closest("button");if(!b)return;pp.stat=b.dataset.v;pp.line=NaN;ppRerender()};
+  $("#pp-line").onchange=e=>{const v=parseFloat(e.target.value);pp.line=isNaN(v)?NaN:toHalf(v);ppRerender()};
   stepper("pp-line",()=>NFLJUMPS[pp.stat]||[],0.5);
-  $("#pp-def").onchange=e=>{pp.def=e.target.value;renderPlayer()};
+  $("#pp-def").onchange=e=>{pp.def=e.target.value;ppRerender()};
 }
 function renderPlayer(){
-  plOptions();const p=PMAP[pl.id];const body=$("#pl-body");
+  plOptions();const p=PMAP[pl.id];const body=$("#pl-body");if($("#mpp-body"))$("#mpp-body").innerHTML="";
   if(!p){body.innerHTML=`<div class="panel empty">No player matches those filters. Clear the search or pick another team.</div>`;return}
   let pp_html="";
   const a=playerAgg(p);const hot=new Set([...POSKEY[p.pos],...(p.pos==="QB"?["qbry"]:[]),"pts"].concat(p.pos==="QB"?["pass","take"]:p.pos==="RB"?["rush"]:["pass"]));
@@ -1777,7 +1837,11 @@ function renderPlayer(){
   </div>`;
   bindProp();
 }
-function openPlayer(id){const p=PMAP[id];if(!p)return;if(curView==="matchup")pl.from={a:mu.a,b:mu.b};else if(curView!=="player")pl.from=null;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
+function openPlayer(id){const p=PMAP[id];if(!p)return;
+  if(curView!=="player"){            // everywhere but Player stats: the player's game this week, Player props
+    if(p.team===mu.a||p.team===mu.b)return openMPP(id);
+    const g=(WEEKS[NEXTWK]?.games||[]).find(x=>x.home===p.team||x.away===p.team);
+    if(g){closeBox&&closeBox();mu.a=g.away;mu.b=g.home;const i=WEEKS[NEXTWK].games.indexOf(g);$("#mu-wk").value=String(i);renderMatchup();return openMPP(id)}}if(curView==="matchup")pl.from={a:mu.a,b:mu.b};else if(curView!=="player")pl.from=null;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
 $("#pl-q").oninput=e=>{pl.q=e.target.value;renderPlayer()};
 $("#pl-team").onchange=e=>{pl.team=e.target.value;renderPick()};
 document.addEventListener("click",e=>{const b=e.target.closest(".pk-arr");if(!b)return;const row=b.parentNode.querySelector(".pk-pills");if(row)row.scrollBy({left:(b.classList.contains("l")?-1:1)*row.clientWidth*0.8,behavior:"smooth"})});
@@ -1785,12 +1849,88 @@ $("#pl-teams").addEventListener("click",e=>{const b=e.target.closest("button");i
 
 
 
+
+/* ---------- Head to Head > Player props: the two rosters, one player's prop check against this opponent ---------- */
+const mpp={team:null,id:null};
+const ppRerender=()=>{if(curView==="matchup"&&muSub.v==="pprops")renderMPP();else renderPlayer()};
+function openMPP(id){const p=PMAP[id];if(!p)return;mpp.team=p.team;mpp.id=id;if(curView!=="matchup")show("matchup");showSub("pprops");window.scrollTo({top:0})}
+function renderMPP(){
+  const A=mu.a,B=mu.b;if(mpp.team!==A&&mpp.team!==B){mpp.team=A;mpp.id=null}
+  const T=mpp.team,O=T===A?B:A,rel=relevance(T),ps=D.players.filter(p=>p.team===T);
+  const hurt=p=>{const i=TM[T].injuries.find(x=>sameName(x.player,p.name));const g=i&&injInfo(i.status).g;return g==="out"||g==="ir"?1:0};
+  const ord=pos=>ps.filter(p=>p.pos===pos).sort((a,b)=>hurt(a)-hurt(b)||(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);
+  if(!PMAP[mpp.id]||PMAP[mpp.id].team!==T){const q=ord("QB")[0]||ps[0];mpp.id=q?PID(q):null}
+  $("#mpp-team").innerHTML=PK.pills([[A,`${logo(A)}${esc(A)}`],[B,`${logo(B)}${esc(B)}`]],T,"lt-pills");
+  const chip=(p,cls="")=>{const id=PID(p),i=TM[T].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);
+    return `<button class="pchip ${cls}${id===mpp.id?" on":""}" data-p="${esc(id)}">${esc(p.name)}${ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""}</button>`};
+  $("#mpp-pick").innerHTML=["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
+    return `<div class="pick-row"><span class="pick-pos">${pos}</span><div class="pick-list">${top.map(p=>chip(p,"top")).join("")}${rest.length?`<span class="pick-more"${open?"":" hidden"}>${rest.map(p=>chip(p)).join("")}</span>${open?"":`<button class="pchip more">+${rest.length} more</button>`}`:""}</div></div>`}).join("");
+  const p=PMAP[mpp.id];if(!p){$("#mpp-body").innerHTML="";return}
+  $("#pl-body").innerHTML="";                                    // one prop check on the page at a time (shared ids)
+  const hot=new Set([...POSKEY[p.pos],...(p.pos==="QB"?["qbry"]:[]),"pts"].concat(p.pos==="QB"?["pass","take"]:p.pos==="RB"?["rush"]:["pass"]));
+  const strip=`<div class="dvp-strip">${D.dvpCols.filter(c=>hot.has(c.key)).map(c=>`<div class="dvp-cell"><div><div class="l${c.label.length>8&&!c.label.includes(" ")?" long":""}">${esc(c.label)}</div><div class="v">${fmt(D.dvp[O].val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1")}/G</div></div>${rk(D.dvp[O].rank[c.key],false)}</div>`).join("")}</div>`;
+  const g=(WEEKS[NEXTWK]?.games||[]).find(x=>(x.home===T&&x.away===O)||(x.home===O&&x.away===T));
+  const nextHtml=`<div class="pp-next"><div class="pp-next-h"><b>Opponent</b><span>${g?`W${g.wk||NEXTWK} `:""}${g?(g.home===T?"vs":"@"):"vs"}</span>${logo(O)}<span class="o">${esc(O)}</span><em>${ab(O)} defence, allowed per game (rank)</em></div>${strip}</div>`;
+  const a=playerAgg(p);
+  const sl=p.pos==="K"?"":p.pos==="QB"?`${fmt(a.pyds)} pass yds · ${fmt(a.ptd,"2")} TD · ${fmt(a.ryds)} rush yds`:p.pos==="RB"?`${fmt(a.ryds)} rush yds · ${fmt(a.rec)} rec · ${fmt(a.recyds)} rec yds`:`${fmt(a.rec)} rec · ${fmt(a.recyds)} yds · ${fmt(a.tgt)} tgt`;
+  pp.def=O;pp.defFor=PID(p);
+  const prop=propPanel(p,nextHtml);
+  $("#mpp-body").innerHTML=`<div class="hp-who">${logo(p.team)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${p.pos} · ${p.games.length} games${sl?" · "+sl+" per game":""}</span></div></div>${prop}<div class="panel" id="mpp-def">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1])}</div>`;
+  bindProp();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("#mpp-team button");if(t){mpp.team=t.dataset.v;mpp.id=null;renderMPP();return}
+  const m=e.target.closest("#mpp-pick .pchip.more");if(m){m.previousElementSibling.hidden=false;m.remove();return}
+  const c=e.target.closest("#mpp-pick .pchip");if(c){mpp.id=c.dataset.p;renderMPP()}
+});
+
+/* ================= STATS LAB: TEAM STATS ================= */
+function teamCmpHTML(A,B){const sa=D.summary[A],sb=D.summary[B];
+  const rows=[["Pts / G","ppg","1",1],["Pts allowed / G","papg","1",-1],["Point diff / G","diff","1",1],["TO margin / G","tom","2",1],["FG %","fgp","%",1],["XP %","xpp","%",1],["Penalties / G","pen","1",-1],["Pen yds / G","penyds","1",-1],["Time of poss. / G","top","1",1]];
+  const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
+  const unit=(O,Df)=>{const so=D.teamStats[O],sd=D.teamStats[Df];
+    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
+    <div class="scroll"><table><thead><tr><th>Stat</th><th class="c">Edge</th><th class="r">Off/G</th><th class="c">Rk</th><th class="r">Allows/G</th><th class="c">Rk</th><th class="r">Blend</th></tr></thead><tbody>
+    ${D.stats.map(s=>{const ov=so.off[s.key],dv=sd.def[s.key],orr=so.offRank[s.key],dr=sd.defRank[s.key];
+      const blend=ov!=null&&dv!=null?(ov+dv)/2:null;const e=orr!=null&&dr!=null?dr-orr:null;
+      const ec=e==null?"zero":e>0?"pos":e<0?"neg":"zero";
+      return `<tr><td>${esc(s.label)}</td><td class="c"><span class="edge ${ec}">${e==null?"–":(e>0?"+":"")+e}</span></td><td class="r num">${fmt(ov,s.fmt)}</td><td class="c">${rk(orr)}</td><td class="r num">${fmt(dv,s.fmt)}</td><td class="c">${rk(dr)}</td><td class="r num">${fmt(blend,s.fmt)}</td></tr>`}).join("")}
+    </tbody></table></div></div>`};
+  const cmp=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
+    <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
+    <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
+  return `<div class="ts-vs">${logo(A,"tl lg")}<b>${esc(A)}</b><span>${sa.record}</span><i>vs</i><span>${sb.record}</span><b>${esc(B)}</b>${logo(B,"tl lg")}</div><div class="panel ts-inner">${cmp}</div><div class="mu-grid">${unit(A,B)+unit(B,A)}</div>`}
+const ts={a:TEAMS[0],b:TEAMS[1],side:"off",sort:"pts",dir:-1};
+teamOptions($("#ts-a"));teamOptions($("#ts-b"));
+function renderTeams(){
+  if(ts.a===ts.b)ts.b=TEAMS.find(t=>t!==ts.a);
+  $("#ts-a").value=ts.a;$("#ts-b").value=ts.b;
+  const side=ts.side,val=t=>D.teamStats[t][side][ts.sort],rkk=t=>D.teamStats[t][side+"Rank"][ts.sort];
+  const list=[...TEAMS].sort((x,y)=>(rkk(x)??99)-(rkk(y)??99));
+  const st=D.stats.find(x=>x.key===ts.sort)||D.stats[0];
+  $("#ts-league").innerHTML=`<div class="panel-h"><h3>League rankings</h3><div class="seg" id="ts-side"><button data-s="off" aria-pressed="${side==="off"}">Offence</button><button data-s="def" aria-pressed="${side==="def"}">Defence</button></div></div>
+    <div class="ts-stats">${PK.pills(D.stats.map(x=>[x.key,esc(x.label)]),ts.sort,"sm")}</div>
+    <div class="scroll"><table class="ts-tbl"><thead><tr><th class="c">#</th><th>Team</th><th class="r">${esc(st.label)}${side==="def"?" allowed":""} / G</th><th>Record</th><th class="r">Pts / G</th><th class="r">Allowed / G</th><th class="r">Diff</th><th class="r">TO margin</th></tr></thead><tbody>
+    ${list.map(t=>{const s2=D.summary[t];return `<tr><td class="c">${rk(rkk(t))}</td><td><span class="ts-t">${logo(t)}<a class="tml" data-t="${esc(t)}">${esc(t)}</a></span></td><td class="r num"><b>${fmt(val(t),st.fmt)}</b></td><td class="num">${s2.record}</td><td class="r num">${fmt(s2.ppg)}</td><td class="r num">${fmt(s2.papg)}</td><td class="r num ${s2.diff>0?"pos":s2.diff<0?"neg":""}">${s2.diff>0?"+":""}${fmt(s2.diff)}</td><td class="r num">${s2.tom>0?"+":""}${fmt(s2.tom,"2")}</td></tr>`}).join("")}</tbody></table></div>`;
+  $("#ts-cmp").innerHTML=teamCmpHTML(ts.a,ts.b);
+}
+$("#ts-a").onchange=e=>{ts.a=e.target.value;renderTeams()};
+$("#ts-b").onchange=e=>{ts.b=e.target.value;renderTeams()};
+$("#ts-swap").onclick=()=>{[ts.a,ts.b]=[ts.b,ts.a];renderTeams()};
+document.addEventListener("click",e=>{
+  const sd=e.target.closest("#ts-side button");if(sd){ts.side=sd.dataset.s;renderTeams();return}
+  const sp=e.target.closest(".ts-stats button");if(sp){ts.sort=sp.dataset.v;renderTeams();return}
+  const lt=e.target.closest(".lab-tabs button");if(lt){show(lt.dataset.v);if(lt.dataset.v==="teams")renderTeams();else renderPlayer();window.scrollTo({top:0})}
+});
 /* ---------- side menu (desktop) / bottom bar (phone): schedule -> match -> players ---------- */
 function pcSections(p){const t=TM[p.team],ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
   return [["pp-panel","Prop check"],["pc-log","Game log"],...(ng?[["pc-next",`Next up: ${ab(ng.opp)}`]]:[]),["pc-def",`${ab((pp.defFor===PID(p)&&pp.def)||(ng?ng.opp:""))} defence vs ${p.pos}s`]]}
-const SUBL={cmp:"Team comparison",h2h:"Past meetings",props:"Prop check",lineups:"Lineups"};
+const SUBL={cmp:"Team comparison",h2h:"Past meetings",props:"Prop check",lineups:"Lineups",pprops:"Player props"};
 const ICON=v=>$("#tab-"+v).querySelector("svg").outerHTML;
 function gameWk(a,b){const g=WEEKS[NEXTWK]&&WEEKS[NEXTWK].games.find(x=>(x.away===a&&x.home===b)||(x.away===b&&x.home===a));return g?NEXTWK:null}
+function labGrp(psub){const on=curView==="teams"||curView==="player";
+  return `<div class="sd-grp${on?" on":""}"><button class="sd-main" data-v="teams">${ICON("teams")}<span>Stats Lab</span></button>
+    <button class="sd-sub${curView==="teams"?" on":""}" data-v="teams">Team stats</button><button class="sd-sub${curView==="player"?" on":""}" data-v="player">Player stats</button>${curView==="player"?`<div class="sd-nest">${psub}</div>`:""}</div>`}
 function renderSide(){
   const side=$("#side");if(!side)return;
   const it=(v,l,kids="")=>`<div class="sd-grp${curView===v?" on":""}"><button class="sd-main" data-v="${v}">${ICON(v)}<span>${l}</span></button>${kids}</div>`;
@@ -1802,7 +1942,7 @@ function renderSide(){
   const p=PMAP[pl.id];
   const psub=p?`<div class="sd-who">${logo(p.team)}<b>${esc(p.name)}</b><i>${p.pos}</i></div>`+pcSections(p).map(([id,l])=>kid(`data-j="${id}"`,l,false)).join(""):"";
   side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
-    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Head to Head",msub)}${it("player","Player card",psub)}</nav>`;
+    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Head to Head",msub)}${labGrp(psub)}</nav>`;
   spy();
 }
 function jumpTo(id){const el=document.getElementById(id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(innerWidth>=900?16:70),behavior:"smooth"})}
