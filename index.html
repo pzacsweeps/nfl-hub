@@ -749,6 +749,34 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 .pm-tbl .cov img{width:18px;height:18px;margin:0!important}
 
 #v-standings .view-head{justify-content:flex-start;align-items:center;gap:16px 32px}
+
+/* line picker: quick jumps either side (-10 -5 [ - line + ] +5 +10) */
+.stp-box{flex-direction:row!important;align-items:center;gap:6px;min-width:0!important}
+.stp{max-width:none;width:210px}
+.stp-j{margin-top:0!important;flex-wrap:nowrap!important}
+.stp-j button{flex:none!important;min-width:44px;min-height:42px!important}
+@media (max-width:600px){.stp{width:150px}.stp-b{width:38px!important}.stp-j button{min-width:36px;padding:0 4px;font-size:11.5px!important}.stp-box{gap:4px}}
+
+/* game prop: market pills centred above the line */
+#mu-props .pk-ctl{flex-direction:column;align-items:center;gap:14px}
+#mu-props .pk-ctl .field{align-items:center;text-align:center}
+.pk-log{margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.pk-log table{font-size:13px}
+/* past meetings: "SF 2 : 5 LAC" */
+.h2s{font:800 22px/1.1 var(--display);white-space:nowrap}
+.h2s strong{display:inline;font-weight:900;color:#fff}
+.h2s{display:inline}
+.h2k .kpi b{font-size:22px}
+/* lineups: pick a team */
+#mu-lt{display:flex;justify-content:center;margin:0 0 14px}
+.lt-pills button{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lt-pills button img{width:22px;height:22px;margin:0!important}
+/* team pills with arrows */
+.pk-scroller{display:flex;align-items:center;gap:6px}
+.pk-scroller>div{flex:1;min-width:0}
+.pk-scroller .pk-pills{width:auto}
+.pk-arr{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface-2);color:var(--fg);font:700 20px/1 system-ui;cursor:pointer}
+.pk-arr:hover{background:var(--gold);border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -851,7 +879,7 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
     <div class="panel" id="mu-props">
         <div class="panel-h"><h3>Game prop check</h3></div>
         <div class="prop-in pk-ctl">
-          <div class="pk-fld"><label>Market</label><div id="gp-mkts"></div></div>
+          <div class="pk-fld"><div id="gp-mkts"></div></div>
           <div class="field"><label for="gp-line" id="gp-line-lab">Line</label><input id="gp-line" type="number" step="0.5" inputmode="decimal"></div>
         </div>
         <div class="pk-two" id="gp-out"></div>
@@ -860,8 +888,9 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 
     <div class="mu-sub" id="mu-s-lineups" hidden>
       <div class="legend"><span>Opp rank vs position</span><span>1 toughest</span><span class="ramp"></span><span>32 softest</span></div>
-      <div class="mu-grid" id="mu-depth"></div>
-      <div class="mu-grid" id="mu-players"></div>
+      <div id="mu-lt"></div>
+      <div id="mu-depth"></div>
+      <div id="mu-players"></div>
     </div>
   </section>
 
@@ -875,7 +904,7 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
         <select id="pl-team" hidden></select>
       </div>
     </div>
-    <div class="pl-teams" id="pl-teams"></div>
+    <div class="pl-teams pk-scroller"><button class="pk-arr l" type="button" aria-label="Scroll left">‹</button><div id="pl-teams"></div><button class="pk-arr r" type="button" aria-label="Scroll right">›</button></div>
     <div class="panel pick" id="pl-pick"></div>
     <div id="pl-body"></div>
   </section>
@@ -1176,14 +1205,16 @@ function stepper(id, jumps, min) {
   const btn = (t, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stp-b'; b.textContent = t; b.dataset.d = d; b.setAttribute('aria-label', d > 0 ? 'Raise line' : 'Lower line'); return b; };
   const minus = btn('−', -1), plus = btn('+', 1);
   wrap.append(minus, inp, plus);
-  const jw = document.createElement('div'); jw.className = 'stp-j'; box.append(jw);
+  const jn = document.createElement('div'); jn.className = 'stp-j jneg'; box.insertBefore(jn, wrap);
+  const jw = document.createElement('div'); jw.className = 'stp-j jpos'; box.append(jw);
   const cur = () => { const v = parseFloat(live().value); return isNaN(v) ? (min != null ? min : 0.5) : v; };
   const set = v => { if (min != null && v < min) v = min; const el = live(); el.value = halfLine(v);
     el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
-  const draw = () => { const js = jumps ? jumps() : []; jw.hidden = !js.length;
-    jw.innerHTML = js.slice().reverse().map(j => `<button type="button" data-d="${-j}">−${j}</button>`).join('') + js.map(j => `<button type="button" data-d="${j}">+${j}</button>`).join(''); };
+  const draw = () => { const js = jumps ? jumps() : []; jn.hidden = jw.hidden = !js.length;
+    jn.innerHTML = js.slice().reverse().map(j => `<button type="button" data-d="${-j}">−${j}</button>`).join('');
+    jw.innerHTML = js.map(j => `<button type="button" data-d="${j}">+${j}</button>`).join(''); };
   draw(); inp._jumps = draw;
-  jw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(cur() + Number(b.dataset.d)); });
+  [jn, jw].forEach(x => x.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(cur() + Number(b.dataset.d)); }));
   let t = null, n = 0;
   const stop = () => { clearTimeout(t); t = null; };
   const go = d => { set(cur() + d); n++; t = setTimeout(() => go(d), n < 3 ? 380 : n < 10 ? 140 : 60); };
@@ -1380,7 +1411,7 @@ function renderMatchup(){
   const kp=(T,Opp)=>{const dv=D.dvp[Opp];
     const injOf=n=>{const x=TM[T].injuries.find(i=>sameName(i.player,n));if(!x)return "";const i=injInfo(x.status);
       return ["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}" title="${esc(x.status)}${x.injury?" · "+esc(x.injury):""}">${esc(i.pill)}</span>`:""};
-    return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${esc(T.split(" ").slice(-1)[0])} lineup <span class="muted">vs</span> ${ab(Opp)} defence</h3></div>
+    return `<div class="panel"><div class="panel-h"><h3>vs ${logo(Opp)}${esc(Opp.split(" ").slice(-1)[0])} defence</h3></div>
     <div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th class="r">GP</th><th class="r">Main / G</th><th class="r">Rec / G</th><th class="r">TD / G</th><th class="c" colspan="2">Opp allows to pos (rk)</th></tr></thead><tbody>
     ${keyPlayers(T).map(({p,a})=>{const [k1,k2]=POSKEY[p.pos];
       const main=p.pos==="QB"?`${fmt(a.pyds)} pass`:p.pos==="RB"?`${fmt(a.ryds)} rush`:`${fmt(a.recyds)} rec`;
@@ -1388,8 +1419,10 @@ function renderMatchup(){
       return `<tr><td><span class="abbr">${p.pos}</span></td><td><a class="plink" data-p="${esc(p.name)}|${esc(p.team)}">${esc(p.name)}</a>${injOf(p.name)}</td><td class="r num">${a.gp}</td><td class="r num">${main}</td><td class="r num">${p.pos==="QB"?"–":fmt(a.rec)}</td><td class="r num">${fmt(td,"2")}</td>
       <td class="r num"><span class="muted" style="font-size:11px">${DV[k1].label}</span> ${fmt(dv.val[k1])} ${rk(dv.rank[k1],false)}</td><td class="r num"><span class="muted" style="font-size:11px">${DV[k2].label}</span> ${fmt(dv.val[k2],k2==="qbptd"?"2":"1")} ${rk(dv.rank[k2],false)}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No player data yet.</td></tr>`}
     </tbody></table></div></div>`};
-  $("#mu-players").innerHTML=kp(A,B)+kp(B,A);
-  $("#mu-depth").innerHTML=depthChart(A)+depthChart(B);
+  if(mu.lt!==A&&mu.lt!==B)mu.lt=A;const LT=mu.lt,LO=LT===A?B:A;
+  $("#mu-lt").innerHTML=PK.pills([[A,`${logo(A)}${esc(A)}`],[B,`${logo(B)}${esc(B)}`]],LT,"lt-pills");
+  $("#mu-players").innerHTML=kp(LT,LO);
+  $("#mu-depth").innerHTML=depthChart(LT);
   $("#mu-depth").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>openPlayer(el.dataset.p)));
   if(typeof renderH2H==="function"&&muSub.v==="h2h")renderH2H();
   $("#mu-players").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",()=>{openPlayer(el.dataset.p)}));
@@ -1418,16 +1451,19 @@ function gpProjection(){
 /* field goals: each team's kicking in a game */
 function teamFG(t,wk,opp){const ks=((D.kick||{})[String(wk)]||[]).filter(k=>k.t===t&&k.o===opp);
   return ks.length?{m:ks.reduce((a,k)=>a+k.fgm,0),a:ks.reduce((a,k)=>a+k.fga,0)}:null}
-function gpBlock(t,{title,chip,metric,hit,line,lineLab,isHome,known,chartT}){
+function gpBlock(t,{title,chip,metric,hit,line,lineLab,isHome,known,chartT,col,cell}){
   const rows=teamGames(t).map(r=>({r,v:metric(r)})).filter(x=>x.v!=null);
-  const head=`<div class="pk-bh">${logo(t)}${esc(t.split(" ").slice(-1)[0])} <small>${title}</small><span class="ln">${chip}</span></div>`;
+  const head=`<div class="pk-bh">${logo(t)}${esc(t.split(" ").slice(-1)[0])}<span class="ln">${chip}</span></div>`;
   if(!rows.length)return `<div class="pk-block">${head}<p class="pk-empty">No games yet.</p></div>`;
   const ok=x=>hit(x.v),ven=rows.filter(x=>!x.r.neutral&&x.r.home===isHome);
   const avg=rows.reduce((a,x)=>a+x.v,0)/rows.length;
   const tiles=`<div class="pk-tiles">${PK.tile("All games",rows.filter(ok).length,rows.length)}${PK.tile(isHome?"Home games":"Away games",ven.filter(ok).length,ven.length,known?"":"no game set")}${PK.stat("Season avg",fmt(avg,"1"),`${rows.length} games`)}</div>`;
   const ch=PK.chart(rows.map(x=>({v:x.v,hit:ok(x),lab:(x.r.home?"":"@")+ab(x.r.oppT),sub:"W"+x.r.wk,cls:"bxl",attrs:`data-w="${x.r.wk}" data-a="${esc(t)}" data-h="${esc(x.r.oppT)}" title="Box score"`})),line,{lineLab,title:chartT});
-  return `<div class="pk-block">${head}${tiles}${ch}</div>`;
+  const log=`<div class="scroll pk-log"><table><thead><tr><th>Wk</th><th>Opp</th><th>Score</th><th class="r">${col}</th><th class="c">${hitLab(lineLab)}</th></tr></thead><tbody>${rows.slice().reverse().map(x=>{const r=x.r,h=ok(x);
+    return `<tr class="${!r.neutral&&r.home===isHome?"venue":""} bxr" data-w="${r.wk}" data-a="${esc(t)}" data-h="${esc(r.oppT)}" title="Box score"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.oppT)}</td><td class="num"><span class="${r.margin>0?"res-w":r.margin<0?"res-l":"res-t"}">${r.margin>0?"W":r.margin<0?"L":"T"}</span> ${r.own}-${r.opp}</td><td class="r num">${cell?cell(r,x.v):x.v}</td><td class="c ${h?"hit":"miss"}">${h?"✓":"✗"}</td></tr>`}).join("")}</tbody></table></div>`;
+  return `<div class="pk-block">${head}${tiles}${ch}${log}</div>`;
 }
+const hitLab=l=>l&&/^[+-]/.test(l)?"Cover "+l:"Over "+l;
 function renderGameProps(){
   const {H,W,known}=gpSides(),m=GP.m;if(GP.l[m]==null)gpProjection();
   $("#gp-mkts").innerHTML=PK.pills(GPM,m);
@@ -1436,12 +1472,12 @@ function renderGameProps(){
   $("#gp-line-lab").textContent={hcp:`Handicap ${ab(H)}`,tot:"Game total",home:`${ab(H)} points`,away:`${ab(W)} points`,fg:"FG made (each team)"}[m];
   const B=(t,o)=>gpBlock(t,{isHome:t===H,known,...o});
   let out="";
-  if(m==="hcp")out=[[H,L],[W,-L]].map(([t,l])=>B(t,{title:"margin",chip:`${ab(t)} ${hs(l)}`,metric:r=>r.margin,hit:v=>v+l>0,line:-l,lineLab:`${hs(l)}`,chartT:"Margin"})).join("");
-  else if(m==="tot")out=[H,W].map(t=>B(t,{title:"game totals",chip:`o${L}`,metric:r=>r.total,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Game total"})).join("");
+  if(m==="hcp")out=[[H,L],[W,-L]].map(([t,l])=>B(t,{title:"margin",chip:`${ab(t)} ${hs(l)}`,col:"Margin",cell:(r,v)=>hs(v),metric:r=>r.margin,hit:v=>v+l>0,line:-l,lineLab:`${hs(l)}`,chartT:"Margin"})).join("");
+  else if(m==="tot")out=[H,W].map(t=>B(t,{title:"game totals",chip:`o${L}`,col:"Total",metric:r=>r.total,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Game total"})).join("");
   else if(m==="home"||m==="away"){const S=m==="home"?H:W,O=S===H?W:H;
-    out=B(S,{title:"points scored",chip:`${ab(S)} o${L}`,metric:r=>r.own,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points scored"})
-       +B(O,{title:"points allowed",chip:`allows o${L}`,metric:r=>r.opp,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points allowed"})}
-  else out=[H,W].map(t=>B(t,{title:"field goals made",chip:`FG o${L}`,metric:r=>{const k=teamFG(t,r.wk,r.oppT);return k?k.m:null},hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"FG made"})).join("");
+    out=B(S,{title:"points scored",chip:`${ab(S)} scores o${L}`,col:"Scored",metric:r=>r.own,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points scored"})
+       +B(O,{title:"points allowed",chip:`${ab(O)} allows o${L}`,col:"Allowed",metric:r=>r.opp,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points allowed"})}
+  else out=[H,W].map(t=>B(t,{title:"field goals made",chip:`FG o${L}`,col:"FG",cell:r=>{const k=teamFG(t,r.wk,r.oppT);return k?`<b>${k.m}</b>/${k.a}`:"–"},metric:r=>{const k=teamFG(t,r.wk,r.oppT);return k?k.m:null},hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"FG made"})).join("");
   $("#gp-out").innerHTML=out;
 }
 $("#gp-mkts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GP.m=b.dataset.v;store.set("nflhub.gpm",GP.m);renderGameProps()});
@@ -1451,6 +1487,7 @@ PK.onN(()=>{renderGameProps();if(typeof renderPlayer==="function"&&curView==="pl
 
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
+$("#mu-lt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mu.lt=b.dataset.v;renderMatchup()});
 $("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
 const SUBS=["cmp","h2h","props","lineups"];
 const muSub={v:store.get("nflhub.musub")||"cmp"};
@@ -1543,9 +1580,16 @@ function renderH2H(){
   const kpi=(lab,v,sub)=>`<div class="kpi"><span>${lab}</span><b>${v}</b><i>${sub}</i></div>`;
   const ha=r.filter(x=>!x.neutral&&x.aH),aw=r.filter(x=>!x.neutral&&!x.aH);
   const last=r[0];
-  const kpis=`<div class="kpis">${kpi(`${A} record`,rec(r),`${r.length} meeting${r.length>1?"s":""}`)}${kpi(`At ${A}`,ha.length?rec(ha):"–",`${A} home games`)}${kpi(`At ${B}`,aw.length?rec(aw):"–",`${A} away games`)}
-    ${kpi("Avg total",avg("tot").toFixed(1),`${A} ${avg("af").toFixed(1)} · ${B} ${avg("bf").toFixed(1)}`)}${kpi(`${A} ATS`,cnt(r,"ats","y"),"vs closing line")}${kpi("Over / under",cnt(r,"ou","o"),"overs vs closing total")}
-    ${kpi("Last meeting",`${last.m>0?A:last.m<0?B:"Tie"} ${Math.max(last.af,last.bf)}-${Math.min(last.af,last.bf)}`,`${last.season} · ${last.type==="REG"?"Wk "+last.wk:RND[last.type]}`)}</div>`;
+  const {H:Hn}=gpSides(),HA=ab(Hn),AA=HA===A?B:A;            // the home side of the next meeting
+  const sc=(arr,fa)=>{const w=arr.filter(x=>fa(x)>0).length,l=arr.filter(x=>fa(x)<0).length;return[w,l]};
+  const vs=(l,a2,b2,r2)=>`<bdi class="h2s">${l}<strong>${a2}</strong> : <strong>${b2}</strong>${r2}</bdi>`;
+  const mA=x=>x.m,mH=x=>HA===A?x.m:-x.m;
+  const [wa,la]=sc(r,mA),atH=r.filter(x=>!x.neutral&&x.home===HA),[wh,lh]=sc(atH,mH);
+  const atsD=r.filter(x=>x.ats&&x.ats!=="p"),atsW=atsD.filter(x=>x.ats==="y").length;
+  const ouD=r.filter(x=>x.ou&&x.ou!=="p"),ov=ouD.filter(x=>x.ou==="o").length;
+  const kpis=`<div class="kpis h2k">${kpi("Head to head",vs(A+" ",wa,la," "+B),`${r.length} meeting${r.length>1?"s":""}`)}${kpi(`At ${HA}`,atH.length?vs(HA+" ",wh,lh," "+AA):"–",`games at ${HA}`)}
+    ${kpi("Avg total",avg("tot").toFixed(1),`${A} ${avg("af").toFixed(1)} · ${B} ${avg("bf").toFixed(1)}`)}${kpi("Spread",atsD.length?vs(A+" ",atsW,atsD.length-atsW," "+B):"–","covers vs closing line")}
+    ${kpi("Over / under",ouD.length?vs("",ov,ouD.length-ov,""):"–","overs : unders vs closing total")}</div>`;
   const dt=g=>/^\d{4}-/.test(g.date)?new Date(g.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):esc(g.date||"");
   const full=c=>TEAMS.find(t=>ab(t)===c)||c;
   const rows=r.map(x=>{const hm=x.hs-x.as,cov=x.sp==null?null:hm>x.sp?"h":hm<x.sp?"a":"p";
@@ -1736,6 +1780,7 @@ function renderPlayer(){
 function openPlayer(id){const p=PMAP[id];if(!p)return;if(curView==="matchup")pl.from={a:mu.a,b:mu.b};else if(curView!=="player")pl.from=null;pl.q="";pl.team=p.team;pl.id=id;$("#pl-q").value="";$("#pl-team").value=p.team;renderPlayer();show("player");window.scrollTo({top:0})}
 $("#pl-q").oninput=e=>{pl.q=e.target.value;renderPlayer()};
 $("#pl-team").onchange=e=>{pl.team=e.target.value;renderPick()};
+document.addEventListener("click",e=>{const b=e.target.closest(".pk-arr");if(!b)return;const row=b.parentNode.querySelector(".pk-pills");if(row)row.scrollBy({left:(b.classList.contains("l")?-1:1)*row.clientWidth*0.8,behavior:"smooth"})});
 $("#pl-teams").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pl.team=b.dataset.v;pl.q="";$("#pl-q").value="";pl.open=true;$("#pl-team").value=pl.team;renderPick()});
 
 
