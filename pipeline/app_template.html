@@ -1820,7 +1820,7 @@ function renderSide(){
   const stand=["div","AFC","NFC"].map(m=>kid(`data-st="${m}"`,m==="div"?"Divisions":m,curView==="standings"&&stv.m===m)).join("");
   const mg=`<div class="sd-game" data-v="matchup">${logo(mu.a)}<b>${esc(ab(mu.a))}</b><i>vs</i><b>${esc(ab(mu.b))}</b>${logo(mu.b)}</div>`;
   const msub=mg+SUBS.map(k=>kid(`data-s="${k}"`,SUBL[k],curView==="matchup"&&muSub.v===k)).join("")
-    +`<div class="sd-pl"><span>Players</span>${[mu.a,mu.b].map(t=>`<button data-pt="${esc(t)}">${logo(t)}${esc(ab(t))}</button>`).join("")}</div>`;
+    +"";
   const p=PMAP[pl.id];
   const psub=p?`<div class="sd-who">${logo(p.team)}<b>${esc(p.name)}</b><i>${p.pos}</i></div>`+pcSections(p).map(([id,l])=>kid(`data-j="${id}"`,l,false)).join(""):"";
   side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
