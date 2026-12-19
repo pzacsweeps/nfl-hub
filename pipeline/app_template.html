@@ -1443,7 +1443,7 @@ const muSub={v:store.get("nflhub.musub")||"cmp"};
 function showSub(v){if(!SUBS.includes(v))v="cmp";muSub.v=v;store.set("nflhub.musub",v);
   document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
   for(const k of SUBS)$("#mu-s-"+k).hidden=k!==v;
-  if(v==="h2h")renderH2H();if(v==="pprops")renderMPP()}
+  if(v==="h2h")renderH2H();if(v==="pprops")setTimeout(renderMPP,0)}   // after the whole script has loaded (the page can open straight onto this tab)
 
 /* ---------- offence depth chart from snap counts (nflverse / PFR) ----------
    Last 4 team games, most recent counting most, games a player missed left out: QB = the starter (most snaps last game, skipping anyone listed Out / IR now);
