@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T07:01:10Z",
+"updated": "2026-12-20T22:01:05Z",
 "weeks": {
 "1": [
 {
@@ -1903,78 +1903,6 @@
 ],
 "15": [
 {
-"h": "Green Bay Packers",
-"a": "Miami Dolphins",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Tennessee Titans",
-"a": "Indianapolis Colts",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "New York Giants",
-"a": "Cleveland Browns",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Pittsburgh Steelers",
-"a": "Baltimore Ravens",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Tampa Bay Buccaneers",
-"a": "New Orleans Saints",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Washington Commanders",
-"a": "Atlanta Falcons",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Carolina Panthers",
-"a": "Cincinnati Bengals",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Houston Texans",
-"a": "Jacksonville Jaguars",
-"kick": "2026-12-20T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "Arizona Cardinals",
 "a": "New York Jets",
 "kick": "2026-12-20T21:05Z",
@@ -1999,6 +1927,78 @@
 "hs": null,
 "as": null,
 "final": false,
+"neutral": false
+},
+{
+"h": "Green Bay Packers",
+"a": "Miami Dolphins",
+"kick": "2026-12-20T18:00Z",
+"hs": 28,
+"as": 7,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tennessee Titans",
+"a": "Indianapolis Colts",
+"kick": "2026-12-20T18:00Z",
+"hs": 20,
+"as": 14,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Giants",
+"a": "Cleveland Browns",
+"kick": "2026-12-20T18:00Z",
+"hs": 21,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Baltimore Ravens",
+"kick": "2026-12-20T18:00Z",
+"hs": 13,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Tampa Bay Buccaneers",
+"a": "New Orleans Saints",
+"kick": "2026-12-20T18:00Z",
+"hs": 20,
+"as": 32,
+"final": true,
+"neutral": false
+},
+{
+"h": "Washington Commanders",
+"a": "Atlanta Falcons",
+"kick": "2026-12-20T18:00Z",
+"hs": 21,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "Carolina Panthers",
+"a": "Cincinnati Bengals",
+"kick": "2026-12-20T18:00Z",
+"hs": 45,
+"as": 20,
+"final": true,
+"neutral": false
+},
+{
+"h": "Houston Texans",
+"a": "Jacksonville Jaguars",
+"kick": "2026-12-20T18:00Z",
+"hs": 10,
+"as": 16,
+"final": true,
 "neutral": false
 },
 {
