@@ -852,6 +852,19 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 #pp-panel .pk-ctl .field{align-items:center;text-align:center}
 #pp-panel .pp-next{margin:14px 0 0}
 .pc-def.fixed{padding-top:6px}
+
+/* player props: roster tucked away, the player as the headline */
+#mpp-pick.shut .pick-row{display:none}
+#mpp-pick .pick-h{margin:0}
+#mpp-pick:not(.shut) .pick-h{margin-bottom:4px}
+.pp-hero{position:relative;display:flex;align-items:center;gap:20px;margin:0 0 14px;padding:22px 24px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(110deg,rgba(226,58,78,.28),rgba(62,111,224,.22) 55%,rgba(21,25,34,.6));border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pp-hero>img{width:84px;height:84px;margin:0!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.pp-hero-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pp-hero-t b{font:900 clamp(32px,5vw,54px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);overflow-wrap:anywhere}
+.pp-hero-pos{align-self:flex-start;font:800 13px var(--font);letter-spacing:.08em;color:#fff;background:var(--red);border-radius:6px;padding:3px 10px}
+.pp-hero-sub{font:600 15px var(--font);color:rgba(255,255,255,.8)}
+@media (max-width:600px){.pp-hero{padding:16px;gap:14px}.pp-hero>img{width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -1918,7 +1931,7 @@ function gameLogTable(p){
   return `<div class="scroll"><table><thead>${head1}${head2}</thead><tbody>${games}</tbody><tfoot>${foot}</tfoot></table></div>`;
 }
 /* ---------- Head to Head > Player props: the two rosters, one player's prop check against this opponent ---------- */
-const mpp={team:null,id:null};
+const mpp={team:null,id:null,open:false};
 const ppRerender=()=>{if(curView==="matchup"&&muSub.v==="pprops")renderMPP();else renderPlayer()};
 function openMPP(id){const p=PMAP[id];if(!p)return;mpp.team=p.team;mpp.id=id;if(curView!=="matchup")show("matchup");showSub("pprops");window.scrollTo({top:0})}
 function renderMPP(){
@@ -1930,7 +1943,8 @@ function renderMPP(){
   headPick();
   const chip=(p,cls="")=>{const id=PID(p),i=TM[T].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);
     return `<button class="pchip ${cls}${id===mpp.id?" on":""}" data-p="${esc(id)}">${esc(p.name)}${ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""}</button>`};
-  $("#mpp-pick").innerHTML=["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
+  $("#mpp-pick").classList.toggle("shut",!mpp.open);
+  $("#mpp-pick").innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b><button class="pick-tg mpp-tg">${mpp.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
     return `<div class="pick-row"><span class="pick-pos">${pos}</span><div class="pick-list">${top.map(p=>chip(p,"top")).join("")}${rest.length?`<span class="pick-more"${open?"":" hidden"}>${rest.map(p=>chip(p)).join("")}</span>${open?"":`<button class="pchip more">+${rest.length} more</button>`}`:""}</div></div>`}).join("");
   const p=PMAP[mpp.id];if(!p){$("#mpp-body").innerHTML="";return}
   $("#pl-body").innerHTML="";                                    // one prop check on the page at a time (shared ids)
@@ -1946,13 +1960,14 @@ function renderMPP(){
   const sumHtml=`<div class="hp-sum">${[["GP",p.games.length],...AV].map(([l,v,f])=>`<div class="stat"><b>${typeof v==="number"&&l!=="GP"&&l!=="Long"?fmt(v,f||"1"):v}</b><span>${l}</span></div>`).join("")}</div>`;
   pp.def=O;pp.defFor=PID(p);
   const prop=propPanel(p,nextHtml);
-  $("#mpp-body").innerHTML=`<div class="hp-who">${logo(p.team)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${p.pos}${p.pos==="K"?"":" · per game"}</span></div></div>${sumHtml}${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def fixed">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1],true)}</div></div>`;
+  $("#mpp-body").innerHTML=`<div class="pp-hero">${logo(p.team)}<div class="pp-hero-t"><span class="pp-hero-pos">${p.pos}</span><b>${esc(p.name)}</b><span class="pp-hero-sub">${esc(p.team)}${(()=>{const i=TM[p.team].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);return ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""})()}</span></div></div>${sumHtml}${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def fixed">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1],true)}</div></div>`;
   bindProp();
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("#mpp-team button");if(t){mpp.team=t.dataset.v;mpp.id=null;renderMPP();return}
+  if(e.target.closest(".mpp-tg")){mpp.open=!mpp.open;renderMPP();return}
   const m=e.target.closest("#mpp-pick .pchip.more");if(m){m.previousElementSibling.hidden=false;m.remove();return}
-  const c=e.target.closest("#mpp-pick .pchip");if(c){mpp.id=c.dataset.p;renderMPP()}
+  const c=e.target.closest("#mpp-pick .pchip");if(c){mpp.id=c.dataset.p;mpp.open=false;renderMPP();document.getElementById("mpp-body").scrollIntoView({behavior:"smooth",block:"start"})}
 });
 
 /* ================= STATS LAB: TEAM STATS ================= */
