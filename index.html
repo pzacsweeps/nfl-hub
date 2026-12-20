@@ -865,6 +865,9 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 .pp-hero-pos{align-self:flex-start;font:800 11px var(--font);letter-spacing:.08em;color:#fff;background:var(--red);border-radius:6px;padding:2px 8px}
 .pp-hero-sub{font:600 13px var(--font);color:rgba(255,255,255,.8)}
 @media (max-width:600px){.pp-hero{padding:12px 14px;gap:12px}.pp-hero>img{width:42px;height:42px}}
+
+#mpp-pick .pick-h{justify-content:flex-end}
+#mpp-pick.shut{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1944,7 +1947,7 @@ function renderMPP(){
   const chip=(p,cls="")=>{const id=PID(p),i=TM[T].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);
     return `<button class="pchip ${cls}${id===mpp.id?" on":""}" data-p="${esc(id)}">${esc(p.name)}${ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""}</button>`};
   $("#mpp-pick").classList.toggle("shut",!mpp.open);
-  $("#mpp-pick").innerHTML=`<div class="pick-h">${logo(T,"tl lg")}<b>${esc(T)}</b><button class="pick-tg mpp-tg">${mpp.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
+  $("#mpp-pick").innerHTML=`<div class="pick-h"><button class="pick-tg mpp-tg">${mpp.open?"Hide players ▴":"Show players ▾"}</button></div>`+["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
     return `<div class="pick-row"><span class="pick-pos">${pos}</span><div class="pick-list">${top.map(p=>chip(p,"top")).join("")}${rest.length?`<span class="pick-more"${open?"":" hidden"}>${rest.map(p=>chip(p)).join("")}</span>${open?"":`<button class="pchip more">+${rest.length} more</button>`}`:""}</div></div>`}).join("");
   const p=PMAP[mpp.id];if(!p){$("#mpp-body").innerHTML="";return}
   $("#pl-body").innerHTML="";                                    // one prop check on the page at a time (shared ids)
