@@ -834,6 +834,24 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
 .pm-match{white-space:nowrap}
 .pm-match>span,.pm-match>i{vertical-align:middle}
 .pm-match i{display:inline-block;line-height:20px}
+
+/* head box halves as the team switch (Lineups, Player props) */
+#mu-lt,#mpp-team{display:none!important}
+.vs-head.pickable .side{cursor:pointer;border-radius:12px;padding:8px 10px;margin:-8px -10px;transition:background .15s,box-shadow .15s;opacity:.55}
+.vs-head.pickable .side:hover{opacity:.85;background:rgba(255,255,255,.04)}
+.vs-head.pickable .side.sel{opacity:1;background:rgba(62,111,224,.16);box-shadow:inset 0 0 0 2px var(--gold)}
+.vs-head.pickable .side a.tml{pointer-events:none}
+/* player props header */
+.hp-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:0 0 14px}
+.hp-sum .stat{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hp-sum .stat b{display:block;font:800 24px/1 var(--display);color:#fff}
+.hp-sum .stat span{display:block;margin-top:4px;font:600 11px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* stat and line centred, like the game prop check */
+#pp-panel .pk-ctl{flex-direction:column;align-items:center;gap:14px}
+#pp-panel .pk-ctl .pk-fld{max-width:100%}
+#pp-panel .pk-ctl .field{align-items:center;text-align:center}
+#pp-panel .pp-next{margin:14px 0 0}
+.pc-def.fixed{padding-top:6px}
 </style>
 </head>
 <body>
@@ -921,7 +939,6 @@ a.pk-col:hover .pk-bar{filter:brightness(1.2)}
     </div>
 
     <div class="mu-sub" id="mu-s-cmp">
-      <p class="sub-note">Ranks: 1 = best in the league. Edge = defence rank minus offence rank.</p>
       <div class="panel" id="mu-cmp"></div>
       <div class="mu-grid" id="mu-units"></div>
       <div class="legend"><span>Team rank</span><span>1</span><span class="ramp rev"></span><span>32</span></div>
@@ -1480,13 +1497,13 @@ function renderMatchup(){
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   // next meeting
   let meet="";for(let w=D.lastWeek+1;w<=18;w++){const g=WEEKS[w].games.find(g=>!g.done&&((g.home===A&&g.away===B)||(g.home===B&&g.away===A)));if(g){meet=`Next meeting: <b>Week ${w}</b> · ${g.kick?kickFmt(g.kick):esc(g.date||"TBD")} · ${ab(g.away)} @ ${ab(g.home)}${g.notes?" · "+esc(g.notes):""}`;break}}
-  $("#mu-head").innerHTML=`<div class="vs-head"><div class="side">${logo(A,"tl lg")}<span class="big"><a class="tml" data-t="${esc(A)}" title="Schedule & results">${esc(A)}</a></span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b">${logo(B,"tl lg")}<span class="big"><a class="tml" data-t="${esc(B)}" title="Schedule & results">${esc(B)}</a></span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
+  $("#mu-head").innerHTML=`<div class="vs-head"><div class="side" data-side="${esc(A)}">${logo(A,"tl lg")}<span class="big"><a class="tml" data-t="${esc(A)}" title="Schedule & results">${esc(A)}</a></span><span class="rec">${sa.record} · ${sa.gp} GP</span></div><span class="vs">VS</span><div class="side b" data-side="${esc(B)}">${logo(B,"tl lg")}<span class="big"><a class="tml" data-t="${esc(B)}" title="Schedule & results">${esc(B)}</a></span><span class="rec">${sb.record} · ${sb.gp} GP</span></div></div>
 `;
-  $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
+  $("#mu-cmp").innerHTML=`<div class="panel-h"><h3>Team stats</h3></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
     <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
     <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
   const unit=(O,Df)=>{const so=D.teamStats[O],sd=D.teamStats[Df];
-    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
+    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3></div>
     <div class="scroll"><table><thead><tr><th>Stat</th><th class="c">Edge</th><th class="r">Off/G</th><th class="c">Rk</th><th class="r">Allows/G</th><th class="c">Rk</th><th class="r">Blend</th></tr></thead><tbody>
     ${D.stats.map(s=>{const ov=so.off[s.key],dv=sd.def[s.key],orr=so.offRank[s.key],dr=sd.defRank[s.key];
       const blend=ov!=null&&dv!=null?(ov+dv)/2:null;const e=orr!=null&&dr!=null?dr-orr:null;
@@ -1507,7 +1524,7 @@ function renderMatchup(){
       <td class="r num"><span class="muted" style="font-size:11px">${DV[k1].label}</span> ${fmt(dv.val[k1])} ${rk(dv.rank[k1],false)}</td><td class="r num"><span class="muted" style="font-size:11px">${DV[k2].label}</span> ${fmt(dv.val[k2],k2==="qbptd"?"2":"1")} ${rk(dv.rank[k2],false)}</td></tr>`}).join("")||`<tr><td colspan="8" class="empty">No player data yet.</td></tr>`}
     </tbody></table></div></div>`};
   if(mu.lt!==A&&mu.lt!==B)mu.lt=A;const LT=mu.lt,LO=LT===A?B:A;
-  $("#mu-lt").innerHTML=PK.pills([[A,`${logo(A)}${esc(A)}`],[B,`${logo(B)}${esc(B)}`]],LT,"lt-pills");
+  headPick();
   $("#mu-players").innerHTML="";
   $("#mu-depth").innerHTML=`<div class="panel lu-one">${depthChart(LT).replace(/^\s*<div class="panel[^"]*">/,"").replace(/<\/div>\s*$/,"")}<div class="lu-vs">${kp(LT,LO).replace(/^\s*<div class="panel[^"]*">/,"").replace(/<\/div>\s*$/,"")}</div></div>`;
   $("#mu-depth").querySelectorAll(".plink").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openMPP(el.dataset.p)}));
@@ -1574,14 +1591,21 @@ PK.onN(()=>{renderGameProps();if(curView==="player")renderPlayer();if(curView===
 
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
-$("#mu-lt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mu.lt=b.dataset.v;renderMatchup()});
+// on Lineups and Player props the two halves of the head box pick the team to show
+function headPick(){const vh=$("#mu-head .vs-head");if(!vh)return;const sub=muSub.v,on=sub==="lineups"||sub==="pprops";
+  let mt=null;try{mt=mpp.team}catch(e){}            // Player props state may not exist yet while the page starts
+  const cur=sub==="lineups"?(mu.lt===mu.b?mu.b:mu.a):(mt===mu.b?mu.b:mu.a);
+  vh.classList.toggle("pickable",on);vh.querySelectorAll(".side").forEach(x=>x.classList.toggle("sel",on&&x.dataset.side===cur))}
+$("#mu-head").addEventListener("click",e=>{const vh=e.target.closest(".vs-head.pickable"),sd=e.target.closest(".side");if(!vh||!sd)return;
+  e.preventDefault();e.stopPropagation();const t=sd.dataset.side;
+  if(muSub.v==="lineups"){mu.lt=t;renderMatchup()}else{mpp.team=t;mpp.id=null;renderMPP();headPick()}});
 if($("#mu-swap"))$("#mu-swap").onclick=()=>{[mu.a,mu.b]=[mu.b,mu.a];renderMatchup()};
 const SUBS=["cmp","h2h","props","lineups","pprops"];
 const muSub={v:store.get("nflhub.musub")||"cmp"};
 function showSub(v){if(!SUBS.includes(v))v="cmp";muSub.v=v;store.set("nflhub.musub",v);
   document.querySelectorAll("#mu-subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===v));
   for(const k of SUBS)$("#mu-s-"+k).hidden=k!==v;
-  if(v==="h2h")renderH2H();if(v==="pprops")setTimeout(renderMPP,0)}   // after the whole script has loaded (the page can open straight onto this tab)
+  if(v==="h2h")renderH2H();if(v==="pprops")setTimeout(renderMPP,0);setTimeout(()=>{try{headPick()}catch(e){}},0)}   // after the whole script has loaded (the page can open straight onto this tab)
 
 /* ---------- offence depth chart from snap counts (nflverse / PFR) ----------
    Last 4 team games, most recent counting most, games a player missed left out: QB = the starter (most snaps last game, skipping anyone listed Out / IR now);
@@ -1791,13 +1815,13 @@ function propPanel(p,nextHtml){
   const ch=PK.chart(gs.map(x=>({v:x.v,hit:ok(x),lab:(x.home===false?"@":"")+ab(x.g.opp),sub:"W"+x.g.wk,cls:"bxl",attrs:`data-w="${x.g.wk}" data-a="${esc(x.tm)}" data-h="${esc(x.g.opp)}" title="Box score"`})),line,{title:esc(lab),lineLab:`${line}`});
   return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3></div>
     <div class="prop-in pk-ctl">
-      <div class="pk-fld"><label>Stat</label><div id="pp-stats">${PK.scroll(PK.pills(PSTATS[p.pos],pp.stat))}</div></div>
+      <div class="pk-fld"><div id="pp-stats">${PK.scroll(PK.pills(PSTATS[p.pos],pp.stat))}</div></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
     </div>
-    <div class="pp-body">${nextHtml||""}${tiles}${ch}</div></div>`;
+    <div class="pp-body">${tiles}${ch}${nextHtml||""}</div></div>`;
 }
 // what the chosen defence allowed to this position, game by game (the leading player at the position each game)
-function defPanel(p,line,lab){
+function defPanel(p,line,lab,fixed){
   const t=TM[p.team],ng=t.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE");
   if(!pp.def||pp.defFor!==PID(p)){pp.def=ng?ng.opp:TEAMS.find(x=>x!==p.team);pp.defFor=PID(p)}
   const def=pp.def,games={},TOPN={RB:2,WR:3,TE:2}[p.pos]||1;
@@ -1811,8 +1835,8 @@ function defPanel(p,line,lab){
     WR:{recyds:"wrry",rec:"wrrec",tgt:"wrrec",rr:"wrry",td:"wrry"},TE:{recyds:"tery",rec:"terec",tgt:"terec",rr:"tery",td:"tery"}};
   const dk=DK[p.pos][pp.stat]||MAINSTAT[p.pos][2],rk1=D.dvp[def]?.rank[dk];
   const fmtv=v=>Number.isInteger(v)?v:fmt(v);
-  return `<div class="panel-h"><h3>${ab(def)} defence vs ${p.pos}s</h3><span class="sub">${TOPN>1?`top ${TOPN} ${p.pos}s each game · `:""}${esc(lab)} vs ${line}</span></div>
-    <div class="pp-defs" id="pp-defs">${PK.scroll(PK.pills(TEAMS.filter(x=>x!==p.team).sort((x,y)=>ab(x).localeCompare(ab(y))).map(x=>[x,`${logo(x)}${esc(ab(x))}`]),def,"team-pills"))}</div>
+  return `${fixed?"":`<div class="panel-h"><h3>${ab(def)} defence vs ${p.pos}s</h3><span class="sub">${TOPN>1?`top ${TOPN} ${p.pos}s each game · `:""}${esc(lab)} vs ${line}</span></div>`}
+    <div class="pp-defs" id="pp-defs"${fixed?" hidden":""}>${PK.scroll(PK.pills(TEAMS.filter(x=>x!==p.team).sort((x,y)=>ab(x).localeCompare(ab(y))).map(x=>[x,`${logo(x)}${esc(ab(x))}`]),def,"team-pills"))}</div>
     <div class="kpis">
       <div class="kpi ${pct==null?"":pct>=60?"good":pct<=40?"bad":""}"><span>Opposing ${p.pos} over ${line}</span><b>${pct??"–"}${pct!=null?"%":""}</b><i>${h}/${n} ${TOPN>1?"player-games":"games"} vs ${ab(def)}</i></div>
       <div class="kpi"><span>Average allowed${TOPN>1?` (top ${TOPN} ${p.pos}s)`:""}</span><b>${avg==null?"–":fmt(avg)}</b><i>${ab(def)} rank, ${esc(DV[dk].label)} allowed: ${rk1??"–"} (1 toughest)</i></div>
@@ -1903,7 +1927,7 @@ function renderMPP(){
   const hurt=p=>{const i=TM[T].injuries.find(x=>sameName(x.player,p.name));const g=i&&injInfo(i.status).g;return g==="out"||g==="ir"?1:0};
   const ord=pos=>ps.filter(p=>p.pos===pos).sort((a,b)=>hurt(a)-hurt(b)||(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);
   if(!PMAP[mpp.id]||PMAP[mpp.id].team!==T){const q=ord("QB")[0]||ps[0];mpp.id=q?PID(q):null}
-  $("#mpp-team").innerHTML=PK.pills([[A,`${logo(A)}${esc(A)}`],[B,`${logo(B)}${esc(B)}`]],T,"lt-pills");
+  headPick();
   const chip=(p,cls="")=>{const id=PID(p),i=TM[T].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);
     return `<button class="pchip ${cls}${id===mpp.id?" on":""}" data-p="${esc(id)}">${esc(p.name)}${ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""}</button>`};
   $("#mpp-pick").innerHTML=["QB","RB","WR","TE","K"].map(pos=>{const list=ord(pos);if(!list.length)return "";const n=PICKN[pos],top=list.slice(0,n),rest=list.slice(n),open=rest.some(p=>PID(p)===mpp.id);
@@ -1913,12 +1937,16 @@ function renderMPP(){
   const hot=new Set([...POSKEY[p.pos],...(p.pos==="QB"?["qbry"]:[]),"pts"].concat(p.pos==="QB"?["pass","take"]:p.pos==="RB"?["rush"]:["pass"]));
   const strip=`<div class="dvp-strip">${D.dvpCols.filter(c=>hot.has(c.key)).map(c=>`<div class="dvp-cell"><div><div class="l${c.label.length>8&&!c.label.includes(" ")?" long":""}">${esc(c.label)}</div><div class="v">${fmt(D.dvp[O].val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1")}/G</div></div>${rk(D.dvp[O].rank[c.key],false)}</div>`).join("")}</div>`;
   const g=(WEEKS[NEXTWK]?.games||[]).find(x=>(x.home===T&&x.away===O)||(x.home===O&&x.away===T));
-  const nextHtml=`<div class="pp-next"><div class="pp-next-h"><b>Opponent</b><span>${g?`W${g.wk||NEXTWK} `:""}${g?(g.home===T?"vs":"@"):"vs"}</span>${logo(O)}<span class="o">${esc(O)}</span><em>${ab(O)} defence, allowed per game (rank)</em></div>${strip}</div>`;
+  const nextHtml=`<div class="pp-next"><div class="pp-next-h"><b>Opponent</b><span>${g?`W${g.wk||NEXTWK} `:""}${g?(g.home===T?"vs":"@"):"vs"}</span>${logo(O)}<span class="o">${esc(O)}</span></div>${strip}</div>`;
   const a=playerAgg(p);
-  const sl=p.pos==="K"?"":p.pos==="QB"?`${fmt(a.pyds)} pass yds · ${fmt(a.ptd,"2")} TD · ${fmt(a.ryds)} rush yds`:p.pos==="RB"?`${fmt(a.ryds)} rush yds · ${fmt(a.rec)} rec · ${fmt(a.recyds)} rec yds`:`${fmt(a.rec)} rec · ${fmt(a.recyds)} yds · ${fmt(a.tgt)} tgt`;
+  const kk=p.games.reduce((t,g)=>({m:t.m+(g.fgm||0),a:t.a+(g.fga||0),xm:t.xm+(g.xpm||0),xa:t.xa+(g.xpa||0)}),{m:0,a:0,xm:0,xa:0});
+  const AV={QB:[["Cmp",a.cmp],["Att",a.patt],["Pass yds",a.pyds],["Pass TD",a.ptd,"2"],["INT",a.int,"2"],["Rush yds",a.ryds]],RB:[["Car",a.ratt],["Rush yds",a.ryds],["Rush TD",a.rtd,"2"],["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds]],
+    WR:[["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds],["TD",a.td,"2"],["Rush yds",a.ryds]],TE:[["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds],["TD",a.td,"2"]],
+    K:[["FG",`${kk.m}/${kk.a}`],["XP",`${kk.xm}/${kk.xa}`],["Long",Math.max(0,...p.games.map(g=>g.long||0))]]}[p.pos]||[];
+  const sumHtml=`<div class="hp-sum">${[["GP",p.games.length],...AV].map(([l,v,f])=>`<div class="stat"><b>${typeof v==="number"&&l!=="GP"&&l!=="Long"?fmt(v,f||"1"):v}</b><span>${l}</span></div>`).join("")}</div>`;
   pp.def=O;pp.defFor=PID(p);
   const prop=propPanel(p,nextHtml);
-  $("#mpp-body").innerHTML=`<div class="hp-who">${logo(p.team)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${p.pos} · ${p.games.length} games${sl?" · "+sl+" per game":""}</span></div></div>${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1])}</div></div>`;
+  $("#mpp-body").innerHTML=`<div class="hp-who">${logo(p.team)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${p.pos}${p.pos==="K"?"":" · per game"}</span></div></div>${sumHtml}${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def fixed">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1],true)}</div></div>`;
   bindProp();
 }
 document.addEventListener("click",e=>{
@@ -1932,14 +1960,14 @@ function teamCmpHTML(A,B){const sa=D.summary[A],sb=D.summary[B];
   const rows=[["Pts / G","ppg","1",1],["Pts allowed / G","papg","1",-1],["Point diff / G","diff","1",1],["TO margin / G","tom","2",1],["FG %","fgp","%",1],["XP %","xpp","%",1],["Penalties / G","pen","1",-1],["Pen yds / G","penyds","1",-1],["Time of poss. / G","top","1",1]];
   const cell=(v,o,dir,f,side)=>{const better=v!=null&&o!=null&&(dir>0?v>o+1e-9:v<o-1e-9);return `<td class="num ${side} ${better?"better":""}" style="text-align:${side==="a"?"right":"left"}">${fmt(v,f)}</td>`};
   const unit=(O,Df)=>{const so=D.teamStats[O],sd=D.teamStats[Df];
-    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3><span class="sub">per game</span></div>
+    return `<div class="panel"><div class="panel-h"><h3>${logo(O)}${ab(O)} offence <span class="muted">vs</span> ${ab(Df)} defence</h3></div>
     <div class="scroll"><table><thead><tr><th>Stat</th><th class="c">Edge</th><th class="r">Off/G</th><th class="c">Rk</th><th class="r">Allows/G</th><th class="c">Rk</th><th class="r">Blend</th></tr></thead><tbody>
     ${D.stats.map(s=>{const ov=so.off[s.key],dv=sd.def[s.key],orr=so.offRank[s.key],dr=sd.defRank[s.key];
       const blend=ov!=null&&dv!=null?(ov+dv)/2:null;const e=orr!=null&&dr!=null?dr-orr:null;
       const ec=e==null?"zero":e>0?"pos":e<0?"neg":"zero";
       return `<tr><td>${esc(s.label)}</td><td class="c"><span class="edge ${ec}">${e==null?"–":(e>0?"+":"")+e}</span></td><td class="r num">${fmt(ov,s.fmt)}</td><td class="c">${rk(orr)}</td><td class="r num">${fmt(dv,s.fmt)}</td><td class="c">${rk(dr)}</td><td class="r num">${fmt(blend,s.fmt)}</td></tr>`}).join("")}
     </tbody></table></div></div>`};
-  const cmp=`<div class="panel-h"><h3>Team stats</h3><span class="sub">per game this season</span></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
+  const cmp=`<div class="panel-h"><h3>Team stats</h3></div><div class="scroll"><table class="cmp"><tbody>${rows.map(([l,k,f,d])=>`<tr>${cell(sa[k],sb[k],d,f,"a")}<td class="lab">${l}</td>${cell(sb[k],sa[k],d,f,"b")}</tr>`).join("")}
     <tr><td class="num" style="text-align:right">${sa.home}</td><td class="lab">Home record</td><td class="num">${sb.home}</td></tr>
     <tr><td class="num" style="text-align:right">${sa.away}</td><td class="lab">Away record</td><td class="num">${sb.away}</td></tr></tbody></table></div>`;
   return `<div class="ts-vs">${logo(A,"tl lg")}<b>${esc(A)}</b><span>${sa.record}</span><i>vs</i><span>${sb.record}</span><b>${esc(B)}</b>${logo(B,"tl lg")}</div><div class="panel ts-inner">${cmp}</div><div class="mu-grid">${unit(A,B)+unit(B,A)}</div>`}
