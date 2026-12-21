@@ -1153,6 +1153,16 @@ footer,.foot{background:none!important;border-top:1px solid #21262d!important;fo
 /* player banner on player stats: no coloured band */
 .ph{background:none!important;background-image:none!important;padding:6px 0 14px!important;border-bottom:1px solid #30363d}
 .ph h3{font:700 30px/1.1 var(--font)!important;letter-spacing:-.01em!important;text-transform:none!important}
+/* standings header: small season label, big title, conference tabs under it */
+.st-top{margin:4px 0 18px;border-bottom:1px solid #30363d}
+.st-title h2{margin:4px 0 12px!important}
+.st-season{display:block}
+.st-tabs{display:flex!important;gap:28px!important}
+.st-tabs button{padding:0 0 10px!important;font-size:15px!important}
+/* player props: name and averages side by side, like player stats */
+.pp-ph{align-items:flex-end}
+.pp-ph .statline .kv span:first-child{font:500 12px var(--font)!important;color:#8b949e!important;letter-spacing:.04em}
+.pp-ph{margin-bottom:14px}
 
 </style>
 </head>
@@ -2281,10 +2291,10 @@ function renderMPP(){
   const AV={QB:[["Cmp",a.cmp],["Att",a.patt],["Pass yds",a.pyds],["Pass TD",a.ptd,"2"],["INT",a.int,"2"],["Rush yds",a.ryds]],RB:[["Car",a.ratt],["Rush yds",a.ryds],["Rush TD",a.rtd,"2"],["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds]],
     WR:[["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds],["TD",a.td,"2"],["Rush yds",a.ryds]],TE:[["Tgt",a.tgt],["Rec",a.rec],["Rec yds",a.recyds],["TD",a.td,"2"]],
     K:[["FG",`${kk.m}/${kk.a}`],["XP",`${kk.xm}/${kk.xa}`],["Long",Math.max(0,...p.games.map(g=>g.long||0))]]}[p.pos]||[];
-  const sumHtml=`<div class="hp-sum">${[["GP",p.games.length],...AV].map(([l,v,f])=>`<div class="stat"><b>${typeof v==="number"&&l!=="GP"&&l!=="Long"?fmt(v,f||"1"):v}</b><span>${l}</span></div>`).join("")}</div>`;
+  const sumHtml=`<div class="statline">${[["GP",p.games.length],...AV].map(([l,v,f])=>`<div class="kv"><span>${l}</span><span>${typeof v==="number"&&l!=="GP"&&l!=="Long"?fmt(v,f||"1"):v}</span></div>`).join("")}</div>`;
   pp.def=O;pp.defFor=PID(p);
   const prop=propPanel(p,nextHtml);
-  $("#mpp-body").innerHTML=`<button class="back-lu" type="button">‹ Back to lineups</button><div class="pp-hero">${logo(p.team)}<div class="pp-hero-t"><span class="pp-hero-pos">${p.pos}</span><b>${esc(p.name)}</b><span class="pp-hero-sub">${esc(p.team)}${(()=>{const i=TM[p.team].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);return ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""})()}</span></div></div>${sumHtml}${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def fixed">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1],true)}</div></div>`;
+  $("#mpp-body").innerHTML=`<button class="back-lu" type="button">‹ Back to lineups</button><div class="ph pp-ph"><div><h3><span class="pos">${p.pos}</span>${esc(p.name)}</h3><div class="muted" style="margin-top:4px">${esc(p.team)}${(()=>{const i=TM[p.team].injuries.find(x=>sameName(x.player,p.name)),ii=i&&injInfo(i.status);return ii&&["out","dbt","q","ir"].includes(ii.g)?` <span class="st-pill st-${ii.k}">${esc(ii.pill)}</span>`:""})()}</div></div>${sumHtml}</div>${prop}<div class="panel log plog" id="mpp-log"><div class="panel-h"><h3>Game log vs opponent defence</h3></div>${gameLogTable(p)}<div class="pc-def fixed">${defPanel(p,pp.line,PSTATS[p.pos].find(x=>x[0]===pp.stat)[1],true)}</div></div>`;
   bindProp();
 }
 document.addEventListener("click",e=>{
