@@ -6,14 +6,14 @@
 "player": "Keleki Latu",
 "pos": "TE",
 "injury": "Thumb",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Greg Rousseau",
 "pos": "LB",
 "injury": "Knee",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -38,18 +38,18 @@
 "tier": "reserve"
 },
 {
-"player": "Dee Alford",
-"pos": "CB",
-"injury": "Forearm",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "Josh Palmer",
 "pos": "WR",
 "injury": "Hamstring",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "backup"
+},
+{
+"player": "Dee Alford",
+"pos": "CB",
+"injury": "Forearm",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Dorian Strong",
@@ -67,14 +67,14 @@
 "player": "Zayne Anderson",
 "pos": "S",
 "injury": "Neck",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
+"status": "Wk 15: Questionable",
 "tier": "starter"
 },
 {
 "player": "Ollie Gordon II",
 "pos": "RB",
 "injury": "Ankle",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -95,7 +95,7 @@
 "player": "Dante Trader Jr.",
 "pos": "S",
 "injury": "Groin, Quadricep",
-"status": "Wk 15: Doubtful",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -104,6 +104,13 @@
 "injury": "Groin",
 "status": "Wk 15: Questionable",
 "tier": "star"
+},
+{
+"player": "Jaylen Wright",
+"pos": "RB",
+"injury": "Shoulder",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "backup"
 },
 {
 "player": "Jonah Savaiinaea",
@@ -120,6 +127,13 @@
 "tier": "backup"
 },
 {
+"player": "Bradley Pinion",
+"pos": "P",
+"injury": "Groin",
+"status": "IR \u00b7 earliest return Wk 18",
+"tier": "reserve"
+},
+{
 "player": "Chris Johnson",
 "pos": "CB",
 "injury": "Shoulder",
@@ -134,25 +148,11 @@
 "tier": "reserve"
 },
 {
-"player": "Bradley Pinion",
-"pos": "P",
-"injury": "Groin",
-"status": "IR \u00b7 earliest return Wk 18",
-"tier": "reserve"
-},
-{
 "player": "Seydou Traore",
 "pos": "TE",
 "injury": "Calf",
 "status": "IR \u00b7 earliest return Wk 18",
 "tier": "reserve"
-},
-{
-"player": "Malik Washington",
-"pos": "WR",
-"injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
 },
 {
 "player": "Ronnie Harrison Jr.",
@@ -162,11 +162,11 @@
 "tier": "backup"
 },
 {
-"player": "Zeek Biggers",
-"pos": "DT",
-"injury": "Knee - Meniscus",
+"player": "Malik Washington",
+"pos": "WR",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
-"tier": "backup"
+"tier": "starter"
 },
 {
 "player": "Jordan Phillips",
@@ -174,6 +174,13 @@
 "injury": "Biceps",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
+},
+{
+"player": "Zeek Biggers",
+"pos": "DT",
+"injury": "Knee - Meniscus",
+"status": "IR \u00b7 no return date",
+"tier": "backup"
 },
 {
 "player": "Zach Sieler",
@@ -300,6 +307,20 @@
 "tier": "backup"
 },
 {
+"player": "Khalil Jacobs",
+"pos": "LB",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Mike Onwenu",
+"pos": "G",
+"injury": "Ankle",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
+},
+{
 "player": "Quintayvious Hutchins",
 "pos": "LB",
 "injury": "Knee",
@@ -318,20 +339,6 @@
 "pos": "LB",
 "injury": "Knee",
 "status": "PUP \u00b7 earliest return Wk 16",
-"tier": "reserve"
-},
-{
-"player": "Mike Onwenu",
-"pos": "G",
-"injury": "Ankle",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
-"player": "Khalil Jacobs",
-"pos": "LB",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
@@ -410,11 +417,11 @@
 "tier": "backup"
 },
 {
-"player": "Kingsley Jonathan",
-"pos": "DE",
-"injury": "Thigh",
+"player": "Arian Smith",
+"pos": "WR",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
+"tier": "backup"
 },
 {
 "player": "Chip Trayanum",
@@ -424,11 +431,11 @@
 "tier": "reserve"
 },
 {
-"player": "Arian Smith",
-"pos": "WR",
-"injury": "Knee - ACL",
+"player": "Kingsley Jonathan",
+"pos": "DE",
+"injury": "Thigh",
 "status": "IR \u00b7 no return date",
-"tier": "backup"
+"tier": "reserve"
 }
 ]
 },
@@ -467,7 +474,7 @@
 "player": "Keyon Martin",
 "pos": "CB",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -481,7 +488,14 @@
 "player": "Nate Wiggins",
 "pos": "CB",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
+"player": "Roger Rosengarten",
+"pos": "T",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -567,6 +581,13 @@
 "tier": "backup"
 },
 {
+"player": "Chase Brown",
+"pos": "RB",
+"injury": "Ankle",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
 "player": "Swayze Bozeman",
 "pos": "LB",
 "injury": "Neck",
@@ -577,13 +598,6 @@
 "player": "Jordan Battle",
 "pos": "S",
 "injury": "Neck",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "starter"
-},
-{
-"player": "Chase Brown",
-"pos": "RB",
-"injury": "Ankle",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
@@ -645,7 +659,21 @@
 "player": "Quinshon Judkins",
 "pos": "RB",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
+"player": "Michael Hall Jr.",
+"pos": "DT",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "reserve"
+},
+{
+"player": "Quincy Williams",
+"pos": "LB",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -656,18 +684,11 @@
 "tier": "starter"
 },
 {
-"player": "Michael Hall Jr.",
-"pos": "DT",
-"injury": "Concussion",
-"status": "Wk 15: Inactive",
+"player": "Joe Royer",
+"pos": "TE",
+"injury": "Personal",
+"status": "NFI list",
 "tier": "reserve"
-},
-{
-"player": "Teven Jenkins",
-"pos": "G",
-"injury": "Back",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "starter"
 },
 {
 "player": "Michael Burton",
@@ -677,11 +698,11 @@
 "tier": "reserve"
 },
 {
-"player": "Joe Royer",
-"pos": "TE",
-"injury": "Personal",
-"status": "NFI list",
-"tier": "reserve"
+"player": "Teven Jenkins",
+"pos": "G",
+"injury": "Back",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "starter"
 },
 {
 "player": "Carson Schwesinger",
@@ -712,18 +733,18 @@
 "tier": "reserve"
 },
 {
-"player": "Jeremiah Owusu-Koramoah",
-"pos": "LB",
-"injury": "Neck",
-"status": "PUP \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "Alex Wright",
 "pos": "DE",
 "injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
+},
+{
+"player": "Jeremiah Owusu-Koramoah",
+"pos": "LB",
+"injury": "Neck",
+"status": "PUP \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Edefuan Ulofoshio",
@@ -741,14 +762,14 @@
 "player": "Chris Boswell",
 "pos": "K",
 "injury": "Back",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Sean Murphy-Bunting",
 "pos": "CB",
 "injury": "Quadricep",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -762,7 +783,14 @@
 "player": "Jack Sawyer",
 "pos": "LB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "backup"
+},
+{
+"player": "Mason Rudolph",
+"pos": "QB",
+"injury": "Hamstring",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -822,15 +850,15 @@
 "tier": "reserve"
 },
 {
-"player": "Logan Lee",
-"pos": "DT",
+"player": "Daequan Hardy",
+"pos": "CB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Daequan Hardy",
-"pos": "CB",
+"player": "Logan Lee",
+"pos": "DT",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -865,28 +893,28 @@
 "player": "Logan Hall",
 "pos": "DE",
 "injury": "Knee",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
 "player": "Jake Hansen",
 "pos": "LB",
 "injury": "Back",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Ed Ingram",
 "pos": "G",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Marlin Klein",
 "pos": "TE",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -953,6 +981,13 @@
 "tier": "starter"
 },
 {
+"player": "K.C. Ossai",
+"pos": "LB",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Mario Edwards",
 "pos": "DT",
 "injury": "Knee - ACL",
@@ -974,17 +1009,10 @@
 "tier": "reserve"
 },
 {
-"player": "Solomon Byrd",
-"pos": "DE",
-"injury": "Ankle",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "K.C. Ossai",
+"player": "E.J. Speed",
 "pos": "LB",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
+"injury": "Quadriceps",
+"status": "PUP \u00b7 no return date",
 "tier": "reserve"
 },
 {
@@ -995,16 +1023,16 @@
 "tier": "starter"
 },
 {
-"player": "E.J. Speed",
-"pos": "LB",
-"injury": "Quadriceps",
-"status": "PUP \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Dylan Horton",
 "pos": "DE",
 "injury": "Achilles",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Solomon Byrd",
+"pos": "DE",
+"injury": "Ankle",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1031,7 +1059,7 @@
 "player": "Arden Key",
 "pos": "DE",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -1045,7 +1073,7 @@
 "player": "Andrew Ogletree",
 "pos": "TE",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -1070,18 +1098,18 @@
 "tier": "starter"
 },
 {
-"player": "Akeem Davis-Gaither",
-"pos": "LB",
-"injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "starter"
-},
-{
 "player": "Mo Alie-Cox",
 "pos": "TE",
 "injury": "Groin",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "reserve"
+},
+{
+"player": "Akeem Davis-Gaither",
+"pos": "LB",
+"injury": "Knee",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "starter"
 },
 {
 "player": "Jaylon Carlies",
@@ -1127,27 +1155,20 @@
 "player": "Trevor Lawrence",
 "pos": "QB",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "star"
 },
 {
 "player": "Jalen McLeod",
 "pos": "LB",
 "injury": "Concussion",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Kaevon Merriweather",
 "pos": "S",
 "injury": "Foot",
-"status": "Wk 15: Questionable",
-"tier": "reserve"
-},
-{
-"player": "LeQuint Allen",
-"pos": "RB",
-"injury": "Shoulder",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
@@ -1155,6 +1176,13 @@
 "player": "Cole Van Lanen",
 "pos": "G",
 "injury": "Ankle",
+"status": "Hurt \u00b7 listed out for Wk 16",
+"tier": "reserve"
+},
+{
+"player": "LeQuint Allen",
+"pos": "RB",
+"injury": "Shoulder",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
@@ -1222,18 +1250,18 @@
 "tier": "starter"
 },
 {
-"player": "Jared Bartlett",
-"pos": "LB",
-"injury": "Leg",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "Parker Hughes",
 "pos": "LB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
+},
+{
+"player": "Jared Bartlett",
+"pos": "LB",
+"injury": "Leg",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Sam Mustipher",
@@ -1265,7 +1293,7 @@
 "player": "Truman Jones",
 "pos": "DE",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -1332,9 +1360,9 @@
 "tier": "starter"
 },
 {
-"player": "Jaylen Harrell",
-"pos": "DE",
-"injury": "Knee - ACL",
+"player": "Jaren Kanak",
+"pos": "TE",
+"injury": "Pectoral",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -1346,9 +1374,9 @@
 "tier": "reserve"
 },
 {
-"player": "Jaren Kanak",
-"pos": "TE",
-"injury": "Pectoral",
+"player": "Jaylen Harrell",
+"pos": "DE",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1361,7 +1389,7 @@
 "player": "Jonathon Cooper",
 "pos": "LB",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -1379,18 +1407,18 @@
 "tier": "starter"
 },
 {
-"player": "Jonah Elliss",
-"pos": "LB",
-"injury": "Ankle",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "backup"
-},
-{
 "player": "Frank Crum",
 "pos": "T",
 "injury": "Undisclosed",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "reserve"
+},
+{
+"player": "Jonah Elliss",
+"pos": "LB",
+"injury": "Ankle",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "backup"
 },
 {
 "player": "Nick Gargiulo",
@@ -1414,13 +1442,6 @@
 "tier": "backup"
 },
 {
-"player": "Matt Henningsen",
-"pos": "DE",
-"injury": "Achilles",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Michael Deiter",
 "pos": "C",
 "injury": "Quadriceps",
@@ -1431,6 +1452,13 @@
 "player": "Levelle Bailey",
 "pos": "LB",
 "injury": "Leg",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Matt Henningsen",
+"pos": "DE",
+"injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -1580,13 +1608,6 @@
 "tier": "reserve"
 },
 {
-"player": "Ethan Downs",
-"pos": "LB",
-"injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "John Michael Gyllenborg",
 "pos": "TE",
 "injury": "Knee",
@@ -1597,6 +1618,13 @@
 "player": "Jimmy Holiday",
 "pos": "WR",
 "injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Ethan Downs",
+"pos": "LB",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -1616,21 +1644,21 @@
 "player": "Jack Bech",
 "pos": "WR",
 "injury": "Concussion, Neck",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Darrell Luter Jr.",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "JJ Pegues",
 "pos": "DT",
 "injury": "Elbow",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -1641,11 +1669,11 @@
 "tier": "backup"
 },
 {
-"player": "Maxx Crosby",
-"pos": "DE",
-"injury": "Shoulder",
+"player": "Bryce Cabeldue",
+"pos": "G",
+"injury": "Undisclosed",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "starter"
+"tier": "backup"
 },
 {
 "player": "Jackson Powers-Johnson",
@@ -1662,16 +1690,16 @@
 "tier": "reserve"
 },
 {
-"player": "Justin Pickett",
-"pos": "G",
-"injury": "Undisclosed",
+"player": "Keyron Crawford",
+"pos": "DE",
+"injury": "Ankle",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Keyron Crawford",
-"pos": "DE",
-"injury": "Ankle",
+"player": "Brennan Jackson",
+"pos": "LB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -1683,8 +1711,8 @@
 "tier": "reserve"
 },
 {
-"player": "Brennan Jackson",
-"pos": "LB",
+"player": "Justin Pickett",
+"pos": "G",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -1705,14 +1733,14 @@
 "player": "Tre Harris",
 "pos": "WR",
 "injury": "Back",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Daiyan Henley",
 "pos": "LB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -1726,7 +1754,7 @@
 "player": "Kimani Vidal",
 "pos": "RB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "backup"
 },
 {
@@ -1737,13 +1765,6 @@
 "tier": "reserve"
 },
 {
-"player": "Donte Jackson",
-"pos": "CB",
-"injury": "Hamstring",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "starter"
-},
-{
 "player": "Trevor Penning",
 "pos": "T",
 "injury": "Concussion",
@@ -1751,17 +1772,17 @@
 "tier": "backup"
 },
 {
+"player": "Donte Jackson",
+"pos": "CB",
+"injury": "Hamstring",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
 "player": "Branson Taylor",
 "pos": "T",
 "injury": "Ankle",
 "status": "IR \u00b7 earliest return Wk 16",
-"tier": "reserve"
-},
-{
-"player": "Denzel Perryman",
-"pos": "LB",
-"injury": "Undisclosed",
-"status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
@@ -1772,25 +1793,18 @@
 "tier": "backup"
 },
 {
+"player": "Denzel Perryman",
+"pos": "LB",
+"injury": "Undisclosed",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Rodney Shelley",
 "pos": "CB",
 "injury": "Ankle",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "backup"
-},
-{
-"player": "Trey Lance",
-"pos": "QB",
-"injury": "Groin",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "backup"
-},
-{
-"player": "Isaiah World",
-"pos": "T",
-"injury": "Knee",
-"status": "NFI list",
-"tier": "reserve"
 },
 {
 "player": "Rashawn Slater",
@@ -1800,11 +1814,18 @@
 "tier": "star"
 },
 {
-"player": "Isas Waxter",
-"pos": "CB",
-"injury": "Suspension",
-"status": "Suspended",
+"player": "Isaiah World",
+"pos": "T",
+"injury": "Knee",
+"status": "NFI list",
 "tier": "reserve"
+},
+{
+"player": "Trey Lance",
+"pos": "QB",
+"injury": "Groin",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "backup"
 },
 {
 "player": "Brenen Thompson",
@@ -1836,7 +1857,7 @@
 "player": "Jake Ferguson",
 "pos": "TE",
 "injury": "Knee, Ankle",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -1861,17 +1882,17 @@
 "tier": "backup"
 },
 {
-"player": "T.J. Bass",
-"pos": "G",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "backup"
-},
-{
 "player": "LT Overton",
 "pos": "DT",
 "injury": "Shoulder",
 "status": "IR \u00b7 earliest return Wk 18",
+"tier": "backup"
+},
+{
+"player": "T.J. Bass",
+"pos": "G",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
 "tier": "backup"
 },
 {
@@ -1880,13 +1901,6 @@
 "injury": "Ankle",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "starter"
-},
-{
-"player": "Princeton Fant",
-"pos": "TE",
-"injury": "Knee - ACL + MCL",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
 },
 {
 "player": "Matt Hennessy",
@@ -1901,6 +1915,13 @@
 "injury": "Hip",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Princeton Fant",
+"pos": "TE",
+"injury": "Knee - ACL + MCL",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Kelvin Gilliam Jr.",
@@ -1932,14 +1953,21 @@
 "player": "Francis Mauigoa",
 "pos": "T",
 "injury": "Shoulder",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Darnell Mooney",
 "pos": "WR",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
+"player": "Jon Runyan",
+"pos": "G",
+"injury": "Ankle",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -1985,22 +2013,15 @@
 "tier": "reserve"
 },
 {
-"player": "Calvin Austin III",
-"pos": "WR",
-"injury": "Knee",
+"player": "Thaddeus Dixon",
+"pos": "CB",
+"injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
 "player": "Roy Robertson-Harris",
 "pos": "DE",
-"injury": "Achilles",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Thaddeus Dixon",
-"pos": "CB",
 "injury": "Achilles",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -2013,9 +2034,16 @@
 "tier": "star"
 },
 {
-"player": "Rico Payton",
-"pos": "CB",
-"injury": "Undisclosed",
+"player": "Gunner Olszewski",
+"pos": "WR",
+"injury": "Achilles",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Calvin Austin III",
+"pos": "WR",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -2027,9 +2055,9 @@
 "tier": "reserve"
 },
 {
-"player": "Gunner Olszewski",
-"pos": "WR",
-"injury": "Achilles",
+"player": "Rico Payton",
+"pos": "CB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -2042,14 +2070,14 @@
 "player": "Darius Cooper",
 "pos": "WR",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
 "player": "Dallas Goedert",
 "pos": "TE",
 "injury": "Shoulder",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -2077,7 +2105,7 @@
 "player": "Kelee Ringo",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -2088,18 +2116,18 @@
 "tier": "starter"
 },
 {
+"player": "Tariq Woolen",
+"pos": "CB",
+"injury": "Quadriceps",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "reserve"
+},
+{
 "player": "Joe Milton III",
 "pos": "QB",
 "injury": "Ankle",
 "status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "backup"
-},
-{
-"player": "Nolan Smith",
-"pos": "LB",
-"injury": "Elbow",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "reserve"
 },
 {
 "player": "Will Shipley",
@@ -2109,13 +2137,6 @@
 "tier": "backup"
 },
 {
-"player": "Tariq Woolen",
-"pos": "CB",
-"injury": "Quadriceps",
-"status": "Wk 15: Inactive",
-"tier": "reserve"
-},
-{
 "player": "Saquon Barkley",
 "pos": "RB",
 "injury": "Shoulder",
@@ -2123,16 +2144,23 @@
 "tier": "star"
 },
 {
-"player": "Zack Baun",
+"player": "Nolan Smith",
 "pos": "LB",
-"injury": "Back",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "starter"
+"injury": "Elbow",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "reserve"
 },
 {
 "player": "Dontayvion Wicks",
 "pos": "WR",
 "injury": "Ankle",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "starter"
+},
+{
+"player": "Zack Baun",
+"pos": "LB",
+"injury": "Back",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "starter"
 },
@@ -2165,6 +2193,13 @@
 "tier": "star"
 },
 {
+"player": "Tucker Large",
+"pos": "S",
+"injury": "Undisclosed",
+"status": "NFI list",
+"tier": "reserve"
+},
+{
 "player": "Andre' Sam",
 "pos": "S",
 "injury": "Foot",
@@ -2176,13 +2211,6 @@
 "pos": "WR",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Tucker Large",
-"pos": "S",
-"injury": "Undisclosed",
-"status": "NFI list",
 "tier": "reserve"
 }
 ]
@@ -2208,7 +2236,7 @@
 "player": "Charles Omenihu",
 "pos": "DE",
 "injury": "Calf",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -2247,18 +2275,18 @@
 "tier": "reserve"
 },
 {
-"player": "Javon Kinlaw",
-"pos": "DT",
-"injury": "Knee - MCL",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
 "player": "Jeremy McNichols",
 "pos": "RB",
 "injury": "Foot",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Javon Kinlaw",
+"pos": "DT",
+"injury": "Knee - MCL",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
 },
 {
 "player": "Daron Payne",
@@ -2297,7 +2325,7 @@
 "player": "Austin Booker",
 "pos": "DE",
 "injury": "Oblique",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -2318,21 +2346,21 @@
 "player": "Cam Lewis",
 "pos": "S",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Colston Loveland",
 "pos": "TE",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Clark Phillips III",
 "pos": "CB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -2385,18 +2413,18 @@
 "tier": "reserve"
 },
 {
-"player": "Stephen Carlson",
-"pos": "TE",
-"injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
-"tier": "backup"
-},
-{
 "player": "Devin Bush",
 "pos": "LB",
 "injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
+},
+{
+"player": "Stephen Carlson",
+"pos": "TE",
+"injury": "Knee - ACL",
+"status": "IR \u00b7 no return date",
+"tier": "backup"
 },
 {
 "player": "Josh Blackwell",
@@ -2406,15 +2434,15 @@
 "tier": "backup"
 },
 {
-"player": "Braxton Jones",
-"pos": "T",
+"player": "Kentavius Street",
+"pos": "DE",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
 },
 {
-"player": "Kentavius Street",
-"pos": "DE",
+"player": "Braxton Jones",
+"pos": "T",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
@@ -2425,6 +2453,20 @@
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Nikola Kalinic",
+"pos": "TE",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Dallis Flowers",
+"pos": "CB",
+"injury": "Leg",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Brittain Brown",
@@ -2441,51 +2483,30 @@
 "tier": "reserve"
 },
 {
-"player": "Dallis Flowers",
-"pos": "CB",
-"injury": "Leg",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Ruben Hyppolite II",
 "pos": "LB",
 "injury": "Shoulder",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Nikola Kalinic",
-"pos": "TE",
-"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
 ]
 },
 "Detroit Lions": {
-"title": "Week 15 \u00b7 final game statuses \u00b7 Sun Dec 20 \u00b7 inactives 90 min before kickoff",
+"title": "Week 15 played \u00b7 Week 16 reports start next week",
 "injuries": [
 {
 "player": "DeAndre Carter",
 "pos": "WR",
 "injury": "Abdomen",
-"status": "QUESTIONABLE",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Devin Cochran",
 "pos": "T",
 "injury": "Knee",
-"status": "OUT",
+"status": "Hurt \u00b7 listed out for Wk 16",
 "tier": "reserve"
-},
-{
-"player": "Jahmyr Gibbs",
-"pos": "RB",
-"injury": "Ankle",
-"status": "No designation",
-"tier": "star"
 },
 {
 "player": "Thomas Harper",
@@ -2498,7 +2519,7 @@
 "player": "Tyler Lacy",
 "pos": "DE",
 "injury": "Shoulder",
-"status": "OUT",
+"status": "Wk 15: Out",
 "tier": "backup"
 },
 {
@@ -2509,38 +2530,45 @@
 "tier": "reserve"
 },
 {
-"player": "Seth McLaughlin",
-"pos": "C",
-"injury": "Back",
-"status": "No designation",
-"tier": "reserve"
-},
-{
 "player": "Blake Miller",
 "pos": "T",
 "injury": "Knee",
-"status": "OUT",
+"status": "Hurt \u00b7 listed out for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Isiah Pacheco",
 "pos": "RB",
 "injury": "Ankle",
-"status": "OUT",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Ennis Rakestraw Jr.",
 "pos": "CB",
 "injury": "Shoulder",
-"status": "QUESTIONABLE",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Sione Vaki",
 "pos": "RB",
 "injury": "Concussion",
-"status": "OUT",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "backup"
+},
+{
+"player": "Amon-Ra St. Brown",
+"pos": "WR",
+"injury": "Ribs",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "star"
+},
+{
+"player": "Christian Izien",
+"pos": "S",
+"injury": "Quadriceps",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -2614,6 +2642,13 @@
 "tier": "backup"
 },
 {
+"player": "Kendrick Law",
+"pos": "WR",
+"injury": "Knee - ACL",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Payton Turner",
 "pos": "DE",
 "injury": "Back",
@@ -2633,13 +2668,6 @@
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
-},
-{
-"player": "Kendrick Law",
-"pos": "WR",
-"injury": "Knee - ACL",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
 }
 ]
 },
@@ -2650,7 +2678,7 @@
 "player": "Aaron Banks",
 "pos": "G",
 "injury": "Elbow, Shoulder",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -2671,7 +2699,7 @@
 "player": "Brandon Cisse",
 "pos": "CB",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "backup"
 },
 {
@@ -2775,77 +2803,21 @@
 ]
 },
 "Minnesota Vikings": {
-"title": "Week 15 \u00b7 final game statuses \u00b7 Sun Dec 20 \u00b7 inactives 90 min before kickoff",
+"title": "Week 15 played \u00b7 Week 16 reports start next week",
 "injuries": [
-{
-"player": "Christian Darrisaw",
-"pos": "T",
-"injury": null,
-"status": "No designation \u00b7 DNP (not injury-related or rest)",
-"tier": "star"
-},
 {
 "player": "T.J. Hockenson",
 "pos": "TE",
 "injury": "Chest, Illness",
-"status": "QUESTIONABLE",
+"status": "Wk 15: Questionable",
 "tier": "starter"
-},
-{
-"player": "Justin Jefferson",
-"pos": "WR",
-"injury": null,
-"status": "No designation",
-"tier": "star"
-},
-{
-"player": "Brian O'Neill",
-"pos": "T",
-"injury": null,
-"status": "No designation \u00b7 DNP (not injury-related or rest)",
-"tier": "starter"
-},
-{
-"player": "Myles Price",
-"pos": "WR",
-"injury": "Groin",
-"status": "No designation",
-"tier": "backup"
-},
-{
-"player": "Isaiah Rodgers",
-"pos": "CB",
-"injury": "Thigh",
-"status": "No designation",
-"tier": "backup"
-},
-{
-"player": "Harrison Smith",
-"pos": "S",
-"injury": null,
-"status": "No designation",
-"tier": "backup"
-},
-{
-"player": "Kyle Van Noy",
-"pos": "LB",
-"injury": null,
-"status": "No designation",
-"tier": "reserve"
 },
 {
 "player": "Carson Wentz",
 "pos": "QB",
 "injury": "Back",
-"status": "OUT",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
-},
-{
-"player": "Demond Claiborne",
-"pos": "RB",
-"injury": "Knee",
-"status": "IR \u00b7 earliest return Wk 16",
-"tier": "reserve"
 },
 {
 "player": "Nick Samac",
@@ -2862,6 +2834,27 @@
 "tier": "backup"
 },
 {
+"player": "Demond Claiborne",
+"pos": "RB",
+"injury": "Knee",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "reserve"
+},
+{
+"player": "Gavin Bartholomew",
+"pos": "TE",
+"injury": "Knee - MCL",
+"status": "IR \u00b7 no return date",
+"tier": "backup"
+},
+{
+"player": "Donovan Jackson",
+"pos": "G",
+"injury": "Knee - Meniscus",
+"status": "IR \u00b7 no return date",
+"tier": "starter"
+},
+{
 "player": "Josh Oliver",
 "pos": "TE",
 "injury": "Biceps",
@@ -2874,20 +2867,6 @@
 "injury": "Shoulder",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
-},
-{
-"player": "Donovan Jackson",
-"pos": "G",
-"injury": "Knee - Meniscus",
-"status": "IR \u00b7 no return date",
-"tier": "starter"
-},
-{
-"player": "Gavin Bartholomew",
-"pos": "TE",
-"injury": "Knee - MCL",
-"status": "IR \u00b7 no return date",
-"tier": "backup"
 },
 {
 "player": "Jamal Adams",
@@ -2912,7 +2891,7 @@
 "player": "Billy Bowman Jr.",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -2944,18 +2923,18 @@
 "tier": "reserve"
 },
 {
-"player": "Drake London",
-"pos": "WR",
-"injury": "Concussion",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "starter"
-},
-{
 "player": "Bijan Robinson",
 "pos": "RB",
 "injury": "Knee",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "star"
+},
+{
+"player": "Drake London",
+"pos": "WR",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
 },
 {
 "player": "JD Bertrand",
@@ -3007,6 +2986,13 @@
 "tier": "reserve"
 },
 {
+"player": "Storm Norton",
+"pos": "T",
+"injury": "Foot",
+"status": "PUP \u00b7 no return date",
+"tier": "reserve"
+},
+{
 "player": "Jalon Walker",
 "pos": "LB",
 "injury": "Knee - ACL",
@@ -3025,13 +3011,6 @@
 "pos": "RB",
 "injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Storm Norton",
-"pos": "T",
-"injury": "Foot",
-"status": "PUP \u00b7 no return date",
 "tier": "reserve"
 }
 ]
@@ -3064,7 +3043,7 @@
 "player": "Patrick Jones II",
 "pos": "LB",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -3078,22 +3057,15 @@
 "player": "Devin Lloyd",
 "pos": "LB",
 "injury": "Groin",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Darren Waller",
 "pos": "TE",
 "injury": "Knee",
-"status": "Wk 15: Doubtful",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
-},
-{
-"player": "Isaiah Simmons",
-"pos": "S",
-"injury": "Knee",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
 },
 {
 "player": "Xavier Legette",
@@ -3108,6 +3080,13 @@
 "injury": "Triceps",
 "status": "IR \u00b7 no return date",
 "tier": "backup"
+},
+{
+"player": "Isaiah Simmons",
+"pos": "S",
+"injury": "Knee",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Brady Christensen",
@@ -3131,16 +3110,16 @@
 "tier": "backup"
 },
 {
-"player": "Nic Scourton",
-"pos": "LB",
-"injury": "Knee - ACL",
+"player": "Chris Brazzell II",
+"pos": "WR",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Chris Brazzell II",
-"pos": "WR",
-"injury": "Knee",
+"player": "Nic Scourton",
+"pos": "LB",
+"injury": "Knee - ACL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -3153,7 +3132,7 @@
 "player": "Barion Brown",
 "pos": "WR",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "backup"
 },
 {
@@ -3167,14 +3146,14 @@
 "player": "Martin Emerson",
 "pos": "CB",
 "injury": "Shin",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Tyler Shough",
 "pos": "QB",
 "injury": "Shoulder",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed out for Wk 16",
 "tier": "star"
 },
 {
@@ -3188,7 +3167,7 @@
 "player": "Pete Werner",
 "pos": "LB",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -3213,16 +3192,23 @@
 "tier": "backup"
 },
 {
-"player": "Ty Chandler",
-"pos": "RB",
+"player": "Dillon Radunz",
+"pos": "T",
+"injury": "Knee - ACL",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
+},
+{
+"player": "Moliki Matavao",
+"pos": "TE",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Dillon Radunz",
-"pos": "T",
-"injury": "Knee - ACL",
+"player": "Rejzohn Wright",
+"pos": "CB",
+"injury": "Hip",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3234,15 +3220,8 @@
 "tier": "starter"
 },
 {
-"player": "Rejzohn Wright",
-"pos": "CB",
-"injury": "Hip",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
-"player": "Moliki Matavao",
-"pos": "TE",
+"player": "Ty Chandler",
+"pos": "RB",
 "injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
@@ -3270,28 +3249,35 @@
 "player": "Bucky Irving",
 "pos": "RB",
 "injury": "Ankle, Not injury related - personal matter",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Justin Skule",
 "pos": "T",
 "injury": "Calf",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
 "player": "Antoine Winfield Jr.",
 "pos": "S",
 "injury": "Ankle",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
+},
+{
+"player": "Tristan Wirfs",
+"pos": "T",
+"injury": "Knee",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Kameron Johnson",
 "pos": "WR",
 "injury": "Ankle",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
+"status": "Hurt \u00b7 listed out for Wk 16",
 "tier": "backup"
 },
 {
@@ -3338,21 +3324,42 @@
 "player": "Teagan Quitoriano",
 "pos": "TE",
 "injury": "Hamstring",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
+},
+{
+"player": "Isaac Seumalo",
+"pos": "G",
+"injury": "Shoulder",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "starter"
 },
 {
 "player": "Wydett Williams Jr.",
 "pos": "S",
 "injury": "Knee",
-"status": "Wk 15: Questionable",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "backup"
+},
+{
+"player": "Karson Sharar",
+"pos": "LB",
+"injury": "Concussion",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "reserve"
+},
+{
+"player": "Jayden Williams",
+"pos": "T",
+"injury": "Knee",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
 "player": "Kedon Slovis",
 "pos": "QB",
 "injury": "Abdomen",
-"status": "Hurt \u00b7 listed out for Wk 16",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -3363,10 +3370,10 @@
 "tier": "backup"
 },
 {
-"player": "Jayden Williams",
-"pos": "T",
-"injury": "Knee",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
+"player": "Tip Reiman",
+"pos": "TE",
+"injury": "Ankle",
+"status": "PUP \u00b7 earliest return Wk 16",
 "tier": "backup"
 },
 {
@@ -3374,13 +3381,6 @@
 "pos": "RB",
 "injury": "Foot",
 "status": "IR \u00b7 earliest return Wk 16",
-"tier": "backup"
-},
-{
-"player": "Tip Reiman",
-"pos": "TE",
-"injury": "Ankle",
-"status": "PUP \u00b7 earliest return Wk 16",
 "tier": "backup"
 },
 {
@@ -3398,18 +3398,18 @@
 "tier": "backup"
 },
 {
-"player": "Gardner Minshew",
-"pos": "QB",
-"injury": "Elbow",
-"status": "IR \u00b7 no return date",
-"tier": "reserve"
-},
-{
 "player": "Michael Wilson",
 "pos": "WR",
 "injury": "Neck",
 "status": "IR \u00b7 no return date",
 "tier": "starter"
+},
+{
+"player": "Gardner Minshew",
+"pos": "QB",
+"injury": "Elbow",
+"status": "IR \u00b7 no return date",
+"tier": "reserve"
 },
 {
 "player": "Kendrick Bourne",
@@ -3440,16 +3440,16 @@
 "tier": "starter"
 },
 {
-"player": "Kaleb Proctor",
-"pos": "DT",
-"injury": "Knee - Meniscus",
+"player": "Chase Bisontis",
+"pos": "T",
+"injury": "Knee - MCL",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Chase Bisontis",
-"pos": "T",
-"injury": "Knee - MCL",
+"player": "Kaleb Proctor",
+"pos": "DT",
+"injury": "Knee - Meniscus",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3483,14 +3483,14 @@
 "player": "Omar Speights",
 "pos": "LB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed doubtful for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Josh Wallace",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "backup"
 },
 {
@@ -3585,9 +3585,9 @@
 "tier": "reserve"
 },
 {
-"player": "Daniel Rickert",
-"pos": "LB",
-"injury": "Knee",
+"player": "Matthew Caldwell",
+"pos": "QB",
+"injury": "Undisclosed",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
@@ -3599,9 +3599,9 @@
 "tier": "reserve"
 },
 {
-"player": "Matthew Caldwell",
-"pos": "QB",
-"injury": "Undisclosed",
+"player": "Daniel Rickert",
+"pos": "LB",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
@@ -3628,7 +3628,7 @@
 "player": "Deommodore Lenoir",
 "pos": "CB",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
@@ -3646,18 +3646,18 @@
 "tier": "star"
 },
 {
+"player": "Nick Martin",
+"pos": "LB",
+"injury": "Hamstring",
+"status": "IR \u00b7 earliest return Wk 16",
+"tier": "reserve"
+},
+{
 "player": "Christian Kirk",
 "pos": "WR",
 "injury": "Knee - Meniscus",
 "status": "IR \u00b7 earliest return Wk 16",
 "tier": "backup"
-},
-{
-"player": "Isaac Guerendo",
-"pos": "RB",
-"injury": "Pectoral",
-"status": "PUP \u00b7 earliest return Wk 16",
-"tier": "reserve"
 },
 {
 "player": "Sam Okuayinonu",
@@ -3667,10 +3667,10 @@
 "tier": "reserve"
 },
 {
-"player": "Nick Martin",
-"pos": "LB",
-"injury": "Hamstring",
-"status": "IR \u00b7 earliest return Wk 16",
+"player": "Isaac Guerendo",
+"pos": "RB",
+"injury": "Pectoral",
+"status": "PUP \u00b7 earliest return Wk 16",
 "tier": "reserve"
 },
 {
@@ -3773,21 +3773,21 @@
 "player": "DeMarcus Lawrence",
 "pos": "LB",
 "injury": "Shoulder",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
 },
 {
 "player": "Ty Okada",
 "pos": "S",
 "injury": "Knee",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed out for Wk 16",
 "tier": "reserve"
 },
 {
 "player": "Nehemiah Pritchett",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "Wk 15: Out",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "reserve"
 },
 {
@@ -3798,18 +3798,18 @@
 "tier": "reserve"
 },
 {
-"player": "Tyrice Knight",
-"pos": "LB",
-"injury": "Ankle",
-"status": "Hurt \u00b7 listed questionable for Wk 16",
-"tier": "backup"
-},
-{
 "player": "Josh Jobe",
 "pos": "CB",
 "injury": "Knee - MCL",
 "status": "Hurt \u00b7 listed questionable for Wk 16",
 "tier": "starter"
+},
+{
+"player": "Tyrice Knight",
+"pos": "LB",
+"injury": "Ankle",
+"status": "Hurt \u00b7 listed questionable for Wk 16",
+"tier": "backup"
 },
 {
 "player": "Julian Neal",
@@ -3875,16 +3875,16 @@
 "tier": "reserve"
 },
 {
-"player": "Robbie Ouzts",
-"pos": "RB",
-"injury": "Neck",
+"player": "Jake Bobo",
+"pos": "WR",
+"injury": "Knee",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 },
 {
-"player": "Jake Bobo",
-"pos": "WR",
-"injury": "Knee",
+"player": "Robbie Ouzts",
+"pos": "RB",
+"injury": "Neck",
 "status": "IR \u00b7 no return date",
 "tier": "reserve"
 }
