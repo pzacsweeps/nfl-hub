@@ -44,7 +44,7 @@
           <div class="pk-avg" style="bottom:${y(avg)}%"></div>
           <div class="pk-cols">${cols}</div></div>
         <div class="pk-labs">${labs}</div>
-        <div class="pk-ch-f">${dec ? `<b>${hits}/${dec}</b> hit in the last ${r.length}` : ''}<span>avg <b>${fmt(+avg.toFixed(1))}</b></span></div></div>`;
+        <div class="pk-ch-f">${!PK.avgOnly && dec ? `<b>${hits}/${dec}</b> hit in the last ${r.length}` : ''}<span>avg <b>${fmt(+avg.toFixed(1))}</b></span></div></div>`;
     },
     onN(fn) { subs.push(fn); },
     // a long pill row with arrows either side to scroll through it
