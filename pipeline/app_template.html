@@ -3,7 +3,7 @@
 <link rel="preload" href="assets/wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: stadium-scoreboard band (yard-line texture, NFL blue) with a red/white rule over a black field; four views switched by slanted broadcast tabs; square edges everywhere, slants mark anything you can press. Single dark look by design. */
 :root{
@@ -832,6 +832,7 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
 .st-tabs button:hover{color:#fff!important}
 .st-tabs button[aria-pressed="true"]{color:#fff!important}
 .st-tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
+/*THEME-CSS*/
 </style>
 
 <header class="top"><div class="wrap top-in">
@@ -927,7 +928,7 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
           <div class="pk-fld"><div id="gp-mkts"></div></div>
           <div class="field"><label for="gp-line" id="gp-line-lab">Line</label><input id="gp-line" type="number" step="0.5" inputmode="decimal"></div>
         </div>
-        <div class="pk-two" id="gp-out"></div>
+        <div id="gp-out"></div>
       </div>
     </div>
 
@@ -1442,6 +1443,7 @@ function renderMatchup(){
 }
 
 /* ---------- game prop check ---------- */
+const GPS=[];
 const toHalf=x=>Math.floor(x)+0.5;           // totals always end in .5, so no pushes
 const half=x=>Math.round(x*2)/2;
 const sgn=x=>(x>0?"+":"")+x;
@@ -1467,15 +1469,15 @@ function teamFG(t,wk,opp){const ks=((D.kick||{})[String(wk)]||[]).filter(k=>k.t=
   return ks.length?{m:ks.reduce((a,k)=>a+k.fgm,0),a:ks.reduce((a,k)=>a+k.fga,0)}:null}
 function gpBlock(t,{title,chip,metric,hit,line,lineLab,isHome,known,chartT,col,cell}){
   const rows=teamGames(t).map(r=>({r,v:metric(r)})).filter(x=>x.v!=null);
-  const head=`<div class="pk-bh">${logo(t)}${esc(t.split(" ").slice(-1)[0])}</div>`;
+  const nick=esc(t.split(" ").slice(-1)[0]),head=`<div class="pk-bh">${logo(t)}${nick} game log</div>`;
   if(!rows.length)return `<div class="pk-block">${head}<p class="pk-empty">No games yet.</p></div>`;
   const ok=x=>hit(x.v),ven=rows.filter(x=>!x.r.neutral&&x.r.home===isHome);
   const avg=rows.reduce((a,x)=>a+x.v,0)/rows.length;
-  const tiles=`<div class="pk-tiles">${PK.tile("All games",rows.filter(ok).length,rows.length)}${PK.tile(isHome?"Home games":"Away games",ven.filter(ok).length,ven.length,known?"":"no game set")}${PK.stat("Season avg",fmt(avg,"1"),`${rows.length} games`)}</div>`;
-  const ch=PK.chart(rows.map(x=>({v:x.v,hit:ok(x),lab:(x.r.home?"":"@")+ab(x.r.oppT),sub:"W"+x.r.wk,cls:"bxl",attrs:`data-w="${x.r.wk}" data-a="${esc(t)}" data-h="${esc(x.r.oppT)}" title="Box score"`})),line,{lineLab,title:chartT});
+  GPS.push({name:nick+(/points/.test(title)?` <i>${title.replace("points ","")}</i>`:""),line:lineLab,all:[rows.filter(ok).length,rows.length],ven:[ven.filter(ok).length,ven.length,isHome?"home":"away"],
+    avg:col==="Margin"?sgn(+avg.toFixed(1)):fmt(avg,"1"),games:rows.map(x=>({d:x.v-line,hit:ok(x)}))});
   const log=`<div class="scroll pk-log"><table><thead><tr><th>Wk</th><th>Opp</th><th>Score</th><th class="r">${col}</th><th class="c">${hitLab(lineLab)}</th></tr></thead><tbody>${rows.slice().reverse().map(x=>{const r=x.r,h=ok(x);
     return `<tr class="${!r.neutral&&r.home===isHome?"venue":""} bxr" data-w="${r.wk}" data-a="${esc(t)}" data-h="${esc(r.oppT)}" title="Box score"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.oppT)}</td><td class="num"><span class="${r.margin>0?"res-w":r.margin<0?"res-l":"res-t"}">${r.margin>0?"W":r.margin<0?"L":"T"}</span> ${r.own}-${r.opp}</td><td class="r num">${cell?cell(r,x.v):x.v}</td><td class="c ${h?"hit":"miss"}">${h?"✓":"✗"}</td></tr>`}).join("")}</tbody></table></div>`;
-  return `<div class="pk-block">${head}${tiles}${ch}${log}</div>`;
+  return `<div class="pk-block">${head}${log}</div>`;
 }
 const hitLab=l=>l&&/^[+-]/.test(l)?"Cover "+l:"Over "+l;
 function renderGameProps(){
@@ -1485,14 +1487,14 @@ function renderGameProps(){
   const L=parseFloat(inp.value),hs=x=>(x>0?"+":"")+x;
   $("#gp-line-lab").textContent={hcp:`Handicap ${ab(H)}`,tot:"Game total",home:`${ab(H)} points`,away:`${ab(W)} points`,fg:"FG made (each team)"}[m];
   const B=(t,o)=>gpBlock(t,{isHome:t===H,known,...o});
-  let out="";
+  let out="";GPS.length=0;
   if(m==="hcp")out=[[H,L],[W,-L]].map(([t,l])=>B(t,{title:"margin",chip:`${ab(t)} ${hs(l)}`,col:"Margin",cell:(r,v)=>hs(v),metric:r=>r.margin,hit:v=>v+l>0,line:-l,lineLab:`${hs(l)}`,chartT:"Margin"})).join("");
   else if(m==="tot")out=[H,W].map(t=>B(t,{title:"game totals",chip:`o${L}`,col:"Total",metric:r=>r.total,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Game total"})).join("");
   else if(m==="home"||m==="away"){const S=m==="home"?H:W,O=S===H?W:H;
     out=B(S,{title:"points scored",chip:`${ab(S)} scores o${L}`,col:"Scored",metric:r=>r.own,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points scored"})
        +B(O,{title:"points allowed",chip:`${ab(O)} allows o${L}`,col:"Allowed",metric:r=>r.opp,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points allowed"})}
   else out=[H,W].map(t=>B(t,{title:"field goals made",chip:`FG o${L}`,col:"FG",cell:r=>{const k=teamFG(t,r.wk,r.oppT);return k?`<b>${k.m}</b>/${k.a}`:"–"},metric:r=>{const k=teamFG(t,r.wk,r.oppT);return k?k.m:null},hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"FG made"})).join("");
-  $("#gp-out").innerHTML=out;
+  $("#gp-out").innerHTML=PK.cover(GPS,{title:m==="hcp"?"Cover rate":"Over rate",avgLab:{hcp:"Avg margin",tot:"Avg total",home:"Avg points",away:"Avg points",fg:"Avg FG"}[m]})+`<div class="pk-two">${out}</div>`;
 }
 $("#gp-mkts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GP.m=b.dataset.v;store.set("nflhub.gpm",GP.m);renderGameProps()});
 $("#gp-line").addEventListener("input",()=>{let v=parseFloat($("#gp-line").value);if(isNaN(v))return;if(GP.m!=="hcp"&&v<0.5){v=0.5;$("#gp-line").value=v}GP.l[GP.m]=v;renderGameProps()});

@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/wordmark.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: stadium-scoreboard band (yard-line texture, NFL blue) with a red/white rule over a black field; four views switched by slanted broadcast tabs; square edges everywhere, slants mark anything you can press. Single dark look by design. */
 :root{
@@ -664,67 +664,85 @@ tr.wk-first td{border-top:2px solid var(--line-2)}
   #mu-subtabs{position:sticky;top:0;z-index:15;display:flex!important;overflow-x:auto;max-width:none;background:rgba(21,25,34,.96)}
   #mu-subtabs button{flex:0 0 auto}
 }
-/* PropKit: market pills, hit-rate tiles, last 5 / 10 bar chart (colours come from the --pk-* variables each hub sets) */
-.pk-pills{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px;background:var(--pk-pillbg,#0e1117);border-radius:999px;width:max-content;max-width:100%}
+/* PropKit: market tabs, hit-rate figures, cover table, last 5 / 10 bar chart. Flat "data terminal" look: no cards, underline tabs, thin rules. Colours come from the --pk-* variables each hub sets. */
+.pk-pills{display:flex;gap:2px 22px;overflow-x:auto;scrollbar-width:none;padding:0;background:none;border-radius:0;width:max-content;max-width:100%}
 .pk-pills::-webkit-scrollbar{display:none}
-.pk-pills button{flex:0 0 auto;border:0;background:none;color:var(--pk-txt,#e8eaf0);font:500 14px var(--pk-font,Inter,system-ui,sans-serif);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;opacity:.85}
-.pk-pills button:hover{opacity:1;background:rgba(255,255,255,.06)}
-.pk-pills button.on{background:#fff;color:#0b0d12;font-weight:700;opacity:1}
-.pk-pills.sm button{font-size:12.5px;padding:6px 12px}
-.pk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
-.pk-tile{background:var(--pk-card,#151922);border:1px solid var(--pk-line,#262b36);border-radius:10px;padding:9px 12px;min-width:0}
-.pk-tile span{display:block;font:600 10.5px var(--pk-font,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--pk-mut,#9aa3b5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk-tile b{display:block;font:800 26px/1.1 var(--pk-display,"Barlow Condensed",sans-serif);color:var(--pk-txt,#fff)}
-.pk-tile i{display:block;font:500 11.5px var(--pk-font,Inter,sans-serif);font-style:normal;color:var(--pk-mut,#9aa3b5)}
-.pk-tile.good{border-color:color-mix(in srgb,var(--pk-hit,#1fc46b) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pk-hit,#1fc46b) 16%,transparent),transparent),var(--pk-card,#151922)}
-.pk-tile.good b{color:var(--pk-hit,#1fc46b)}
-.pk-tile.bad{border-color:color-mix(in srgb,var(--pk-miss,#ff4d5e) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pk-miss,#ff4d5e) 16%,transparent),transparent),var(--pk-card,#151922)}
-.pk-tile.bad b{color:var(--pk-miss,#ff4d5e)}
-.pk-chart{background:var(--pk-card,#151922);border:1px solid var(--pk-line,#262b36);border-radius:12px;padding:12px 14px 10px}
-.pk-ch-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.pk-ch-t{font:700 12px var(--pk-font,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--pk-mut,#9aa3b5)}
-.pk-ch-h .pk-pills{margin-left:auto}
-.pk-ch-h .pk-pills button{font-size:12px;padding:5px 12px}
-.pk-plot{position:relative;height:170px;margin:4px 0 0}
-.pk-cols{position:absolute;inset:0;display:flex;gap:6px}
+.pk-pills button{flex:0 0 auto;border:0;background:none;color:var(--pk-mut,#9aa4b2);font:500 14px var(--pk-font,"IBM Plex Sans",system-ui,sans-serif);padding:6px 0 7px;border-radius:0;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}
+.pk-pills button:hover{color:var(--pk-txt,#e6edf3)}
+.pk-pills button.on{color:var(--pk-txt,#e6edf3);font-weight:600;box-shadow:inset 0 -2px 0 var(--pk-acc,#f0b429)}
+.pk-pills.sm button{font-size:13px;padding:4px 0 5px}
+.pk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 14px;border-top:1px solid var(--pk-line,#30363d);border-bottom:1px solid var(--pk-line,#30363d)}
+.pk-tile{background:none;border:0;border-left:1px solid var(--pk-line,#30363d);border-radius:0;padding:10px 14px;min-width:0}
+.pk-tile:first-child{border-left:0;padding-left:0}
+.pk-tile span{display:block;font:500 12px var(--pk-font,"IBM Plex Sans",sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--pk-mut,#8b949e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-tile b{display:block;font:600 24px/1.25 var(--pk-mono,"IBM Plex Mono",monospace);color:var(--pk-txt,#e6edf3)}
+.pk-tile i{display:block;font:400 12px var(--pk-mono,"IBM Plex Mono",monospace);font-style:normal;color:var(--pk-mut,#8b949e)}
+.pk-tile.good,.pk-tile.bad{background:none;border-color:var(--pk-line,#30363d)}
+.pk-tile.good b{color:var(--pk-hit,#3fb950)}
+.pk-tile.bad b{color:var(--pk-miss,#f85149)}
+.pk-chart{background:none;border:0;border-radius:0;padding:0 0 4px}
+.pk-ch-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pk-ch-t{font:600 12px var(--pk-font,"IBM Plex Sans",sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--pk-mut,#8b949e)}
+.pk-ch-h .pk-pills{margin-left:auto;gap:16px}
+.pk-ch-h .pk-pills button{font-size:13px;padding:3px 0 4px}
+.pk-plot{position:relative;height:190px;margin:22px 0 0;border-bottom:1px solid var(--pk-line,#30363d)}
+.pk-cols{position:absolute;inset:0;display:flex;gap:14px;padding:0 4px}
 .pk-col{position:relative;flex:1;min-width:0;display:block;color:inherit;text-decoration:none}
 a.pk-col{cursor:pointer}
-a.pk-col:hover .pk-bar{filter:brightness(1.2)}
-.pk-bar{position:absolute;left:12%;right:12%;border-radius:5px 5px 2px 2px;background:#5b6476}
-.pk-bar.hit{background:linear-gradient(180deg,#2ee07f,#179a54)}
-.pk-bar.miss{background:linear-gradient(180deg,#ff6474,#c23040)}
-.pk-bar b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-3px);font:700 12.5px var(--pk-font,Inter,sans-serif);color:var(--pk-txt,#fff);white-space:nowrap}
-.pk-bar b.neg{bottom:auto;top:100%;transform:translate(-50%,3px)}
+a.pk-col:hover .pk-bar{filter:brightness(1.15)}
+.pk-bar{position:absolute;left:16%;right:16%;border-radius:0;background:#59616e}
+.pk-bar.hit{background:var(--pk-hit,#2ea043)}
+.pk-bar.miss{background:var(--pk-miss,#da3633)}
+.pk-bar b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);font:600 13px var(--pk-mono,"IBM Plex Mono",monospace);color:var(--pk-txt,#e6edf3);white-space:nowrap}
+.pk-bar b.neg{bottom:auto;top:100%;transform:translate(-50%,4px)}
 .pk-line,.pk-avg,.pk-zero{position:absolute;left:0;right:0;height:0;z-index:2;pointer-events:none}
-.pk-line{border-top:2px dashed var(--pk-acc,#f4b829)}
-.pk-line em{position:absolute;right:0;top:-19px;font:700 11px var(--pk-font,Inter,sans-serif);font-style:normal;color:var(--pk-acc-ink,#0b0d12);background:var(--pk-acc,#f4b829);border-radius:4px;padding:1px 6px}
-.pk-avg{border-top:1px dotted rgba(255,255,255,.55)}
-.pk-avg em{position:absolute;left:0;top:-17px;font:600 10.5px var(--pk-font,Inter,sans-serif);font-style:normal;color:var(--pk-mut,#9aa3b5);background:var(--pk-card,#151922);padding:0 4px}
-.pk-zero{border-top:1px solid rgba(255,255,255,.18)}
-.pk-labs{display:flex;gap:6px;margin-top:6px}
-.pk-lab{flex:1;min-width:0;text-align:center;line-height:1.2}
-.pk-lab b{display:block;font:600 11.5px var(--pk-font,Inter,sans-serif);color:var(--pk-txt,#e8eaf0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk-lab i{display:block;font:500 10.5px var(--pk-font,Inter,sans-serif);font-style:normal;color:var(--pk-mut,#9aa3b5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk-ch-f{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--pk-line,#262b36);font:500 12px var(--pk-font,Inter,sans-serif);color:var(--pk-mut,#9aa3b5)}
-.pk-ch-f b{color:var(--pk-txt,#fff)}
-.pk-empty{color:var(--pk-mut,#9aa3b5);font-size:13px;margin:6px 0}
+.pk-line{border-top:2px dashed var(--pk-acc,#f0b429)}
+.pk-line em{position:absolute;right:0;top:-20px;font:600 12px var(--pk-mono,"IBM Plex Mono",monospace);font-style:normal;color:var(--pk-acc,#f0b429);background:var(--pk-bg,#0d1117);padding:0 4px}
+.pk-avg{display:none}
+.pk-zero{border-top:1px solid var(--pk-mut,#8b949e)}
+.pk-labs{display:flex;gap:14px;margin-top:7px;padding:0 4px}
+.pk-lab{flex:1;min-width:0;text-align:center;line-height:1.25}
+.pk-lab b{display:block;font:500 12px var(--pk-mono,"IBM Plex Mono",monospace);color:var(--pk-txt,#e6edf3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-lab i{display:block;font:400 11px var(--pk-mono,"IBM Plex Mono",monospace);font-style:normal;color:var(--pk-mut,#8b949e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-ch-f{display:flex;justify-content:space-between;margin-top:10px;padding-top:0;border-top:0;font:400 13px var(--pk-font,"IBM Plex Sans",sans-serif);color:var(--pk-mut,#8b949e)}
+.pk-ch-f b{color:var(--pk-txt,#e6edf3);font-family:var(--pk-mono,"IBM Plex Mono",monospace)}
+.pk-empty{color:var(--pk-mut,#8b949e);font-size:13px;margin:6px 0}
 .pk-block{min-width:0}
-.pk-bh{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 18px var(--pk-display,"Barlow Condensed",sans-serif);letter-spacing:.03em;text-transform:uppercase;color:var(--pk-txt,#fff)}
-.pk-bh img{width:26px;height:26px;object-fit:contain}
-.pk-bh .ln{margin-left:auto;font:700 13px var(--pk-font,Inter,sans-serif);letter-spacing:0;text-transform:none;color:var(--pk-acc-ink,#0b0d12);background:var(--pk-acc,#f4b829);border-radius:6px;padding:3px 9px}
-.pk-bh small{font:500 12px var(--pk-font,Inter,sans-serif);text-transform:none;letter-spacing:0;color:var(--pk-mut,#9aa3b5)}
-.pk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
-.pk-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin:0 0 16px}
+.pk-bh{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--pk-line,#30363d);font:600 16px var(--pk-font,"IBM Plex Sans",sans-serif);letter-spacing:0;text-transform:none;color:var(--pk-txt,#e6edf3)}
+.pk-bh img{width:24px;height:24px;object-fit:contain}
+.pk-bh .ln{margin-left:auto;font:600 13px var(--pk-mono,"IBM Plex Mono",monospace);color:var(--pk-acc,#f0b429);background:none;border-radius:0;padding:0}
+.pk-bh small{font:400 13px var(--pk-font,"IBM Plex Sans",sans-serif);color:var(--pk-mut,#8b949e)}
+.pk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px 32px}
+.pk-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;margin:0 0 16px}
 .pk-ctl .pk-fld{display:flex;flex-direction:column;gap:6px}
-.pk-ctl .pk-fld>label{font:600 11px var(--pk-font,Inter,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:var(--pk-mut,#9aa3b5)}
-@media (max-width:600px){.pk-tiles{gap:6px}.pk-tile{padding:8px}.pk-tile b{font-size:22px}.pk-plot{height:150px}.pk-cols,.pk-labs{gap:3px}.pk-bar b{font-size:11px}.pk-two{grid-template-columns:1fr}}
+.pk-ctl .pk-fld>label{font:500 12px var(--pk-font,"IBM Plex Sans",sans-serif);letter-spacing:.04em;text-transform:uppercase;color:var(--pk-mut,#8b949e)}
+/* cover-rate table with a small bar per game (game prop check) */
+.pk-cover{margin:0 0 22px}
+.pk-cover table{width:100%;border-collapse:collapse;font:400 14px var(--pk-mono,"IBM Plex Mono",monospace)}
+.pk-cover th{font:500 12px var(--pk-font,"IBM Plex Sans",sans-serif);letter-spacing:.03em;text-transform:none;color:var(--pk-mut,#8b949e);text-align:right;padding:8px 10px;border-bottom:1px solid var(--pk-line,#30363d);background:none;white-space:nowrap}
+.pk-cover td{text-align:right;padding:11px 10px;border-bottom:1px solid var(--pk-line2,#21262d);white-space:nowrap;background:none}
+.pk-cover th:first-child,.pk-cover td:first-child{text-align:left;padding-left:0}
+.pk-cover td:first-child{font-family:var(--pk-font,"IBM Plex Sans",sans-serif);font-weight:600}
+.pk-cover td:first-child span{font-family:var(--pk-mono,"IBM Plex Mono",monospace);font-weight:400;color:var(--pk-acc,#f0b429);margin-left:6px}
+.pk-cover td i{font-style:normal;color:var(--pk-mut,#8b949e);margin-left:6px}
+.pk-cover td.good{color:var(--pk-hit,#3fb950)}
+.pk-cover td.bad{color:var(--pk-miss,#f85149)}
+.pk-cover th.sp,.pk-cover td.sp{text-align:left;padding-left:24px}
+.pk-spark{display:inline-flex;gap:4px;height:36px;vertical-align:middle}
+.pk-spark span{display:flex;flex-direction:column;width:12px}
+.pk-spark span>i{height:18px;display:flex;margin:0!important}
+.pk-spark span>i:first-child{align-items:flex-end}
+.pk-spark span>i:last-child{border-top:1px solid var(--pk-line,#30363d);align-items:flex-start}
+.pk-spark u{display:block;width:12px;background:var(--pk-hit,#3fb950)}
+.pk-spark u.m{background:var(--pk-miss,#f85149)}
+@media (max-width:600px){.pk-tile{padding:8px}.pk-tile b{font-size:20px}.pk-plot{height:160px}.pk-cols,.pk-labs{gap:5px}.pk-bar b{font-size:11px}.pk-two{grid-template-columns:1fr}.pk-cover th.sp,.pk-cover td.sp{display:none}}
 
-/* pill rows with arrows */
-.pk-scroller{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+/* tab rows with arrows */
+.pk-scroller{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
 .pk-scroller>div{flex:1;min-width:0}
 .pk-scroller .pk-pills{width:auto}
-.pk-arr{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--pk-line,#262b36);background:var(--pk-card,#151922);color:var(--pk-txt,#fff);font:700 20px/1 system-ui;cursor:pointer}
-.pk-arr:hover{background:var(--pk-acc,#3e6fe0);border-color:var(--pk-acc,#3e6fe0);color:var(--pk-acc-ink,#fff)}
+.pk-arr{flex:none;width:30px;height:30px;border-radius:0;border:1px solid var(--pk-line,#30363d);background:none;color:var(--pk-txt,#e6edf3);font:500 18px/1 system-ui;cursor:pointer}
+.pk-arr:hover{border-color:var(--pk-mut,#8b949e);background:var(--pk-hover,#161b22)}
 
 :root{--pk-card:var(--surface-2);--pk-line:var(--line);--pk-mut:var(--muted);--pk-txt:var(--fg);--pk-acc:#3e6fe0;--pk-acc-ink:#fff;--pk-hit:#1fc46b;--pk-miss:#ff4d5e;--pk-font:var(--font);--pk-display:var(--display);--pk-pillbg:#0b0e14}
 #gp-out{padding:4px 16px 18px}
@@ -902,6 +920,219 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
 .st-tabs button:hover{color:#fff!important}
 .st-tabs button[aria-pressed="true"]{color:#fff!important}
 .st-tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
+/* ===== Theme: "pro data terminal". Loaded last, so it sets the look over the older layers:
+   flat dark page, IBM Plex Sans for text and Plex Mono for numbers, no cards, underline tabs, thin rules. ===== */
+:root{
+  /* NFL names */
+  --bg:#0d1117;--surface:#0d1117;--surface-2:#161b22;--line:#21262d;--line-2:#30363d;
+  --fg:#e6edf3;--muted:#8b949e;--navy:#0b0f14;--navy-2:#0b0f14;--gold:#f0b429;--gold-ink:#7cb7ff;
+  --win:#3fb950;--loss:#f85149;
+  --display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --slant:none;--slant-sm:none;
+  /* basketball names */
+  --bg2:#161b22;--card:#0d1117;--line2:#30363d;--txt:#e6edf3;--mut:#8b949e;--dim:#6e7681;
+  --org:#f0b429;--org2:#7cb7ff;--orgbg:rgba(240,180,41,.10);
+  --soft:#3fb950;--softbg:rgba(63,185,80,.12);--tough:#f85149;--toughbg:rgba(248,81,73,.12);--r:0px;
+  /* shared pieces */
+  --pk-bg:#0d1117;--pk-card:#0d1117;--pk-line:#30363d;--pk-line2:#21262d;--pk-mut:#8b949e;--pk-txt:#e6edf3;
+  --pk-acc:#f0b429;--pk-acc-ink:#0d1117;--pk-hit:#2ea043;--pk-miss:#da3633;--pk-hover:#161b22;
+  --pk-font:"IBM Plex Sans",system-ui,sans-serif;--pk-display:"IBM Plex Sans",system-ui,sans-serif;--pk-mono:"IBM Plex Mono",ui-monospace,monospace;--pk-pillbg:transparent;
+  --stp-line:#30363d;--stp-bg:#0d1117;--stp-fg:#e6edf3;--stp-hov:#161b22;--stp-acc:#f0b429;--stp-mut:#8b949e;
+}
+html,body{background:#0d1117!important;color:#e6edf3;font-family:var(--font);-webkit-font-smoothing:antialiased}
+body::before{background:#0b0f14}
+*:not(img){border-radius:0!important}
+a{color:#7cb7ff}
+::selection{background:rgba(240,180,41,.3)}
+.num,td,.sc,.rk,.edge{font-variant-numeric:tabular-nums}
+
+/* ---- side menu ---- */
+@media (min-width:900px){
+  body{padding-left:228px!important}
+  .sidenav{width:228px!important;background:#0b0f14!important;border-right:1px solid #262c36!important;padding:18px 0 28px!important}
+  .sd-brand{padding:0 18px 16px!important;margin-bottom:12px!important;border-bottom:1px solid #262c36!important}
+  .sd-brand b{font:700 17px var(--font)!important;letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
+  .sd-brand small{font:400 12px var(--mono)!important;color:#8b949e!important;letter-spacing:.02em}
+  .sidenav nav{gap:0!important}
+  .sd-grp,.sd-grp.on{background:none!important;box-shadow:none!important;padding:0!important}
+  .sd-main{font:500 14px var(--font)!important;color:#9aa4b2!important;padding:7px 18px!important;background:none!important;gap:0!important}
+  .sd-main svg{display:none!important}
+  .sd-main:hover{color:#e6edf3!important;background:#161b22!important}
+  .sd-grp.on .sd-main{background:none!important;color:#e6edf3!important;font-weight:600!important}
+  .sd-sub{width:100%!important;margin:0!important;padding:6px 18px 6px 32px!important;border:0!important;box-shadow:inset 2px 0 0 transparent;font:400 13.5px var(--font)!important;color:#9aa4b2!important;background:none!important}
+  .sd-sub:hover{color:#e6edf3!important;background:#161b22!important}
+  .sd-sub.on{color:#e6edf3!important;font-weight:500!important;background:#161b22!important;box-shadow:inset 2px 0 0 #f0b429}
+  .sd-game,.sd-who{margin:8px 18px 4px 32px!important;font:500 13px var(--mono)!important}
+  .sd-nest{border-left:0!important;margin-left:0!important;padding-left:0!important}
+  main.wrap{padding-top:22px!important}
+}
+/* phone: bottom bar and sub-tab strip */
+.tabbar{background:#0b0f14!important;border-color:#262c36!important}
+.tabbar .tabs{background:none!important;box-shadow:none!important}
+.tabbar .tabs button{background:none!important;color:#8b949e!important;font-family:var(--font)!important;font-weight:500!important}
+.tabbar .tabs button.on,.tabbar .tabs button[aria-selected="true"]{color:#e6edf3!important;box-shadow:inset 0 2px 0 #f0b429!important}
+header.top,.top{background:#0b0f14!important;border-bottom:1px solid #262c36!important;backdrop-filter:none!important}
+.brand h1,h1{font-family:var(--font)!important;font-style:normal!important;letter-spacing:0!important}
+
+/* ---- headings ---- */
+.view-head h2,.st-title h2,.h2,.inj-top h2{font:700 28px/1.15 var(--font)!important;letter-spacing:-.01em!important;text-transform:none!important}
+.st-season{font:500 12px var(--mono)!important;color:#8b949e!important;letter-spacing:.04em!important}
+.crumb{font:400 13px var(--font)!important;color:#8b949e!important}
+.crumb button,.crumb>button{background:none!important;border:0!important;padding:0!important;color:#7cb7ff!important;font:400 13px var(--font)!important}
+.crumb button:hover,.crumb>button:hover{text-decoration:underline;background:none!important;color:#b3d4ff!important}
+.crumb span+span::before,.crumb button+span::before,.crumb>span+span::before{content:"/"!important;color:#484f58!important}
+.crumb .here{color:#e6edf3!important;font-weight:500!important}
+
+/* ---- sections: no cards, a title row with a rule ---- */
+.panel,.card,.st-card,.team-card,.injt,.mu-sub>.panel,.msub>.card,.lu-one .lu-vs,.pc-def,.ts-cmp-panel{background:none!important;border:0!important;box-shadow:none!important;background-image:none!important}
+.panel-h,.ts-cmp-panel .panel-h{background:none!important;background-image:none!important;border:0!important;border-bottom:1px solid #30363d!important;padding:0 0 9px!important;margin:0 0 12px!important;box-shadow:none!important}
+.panel-h::after,.panel-h::before{display:none!important}
+.panel-h h3,.card>.h2,.h2,.gpt-h,.dvp h3,.bx-team h3{font:600 16px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#e6edf3!important}
+.panel-h h3::before{display:none!important}
+.panel-h .sub,.h2 small{font:400 13px var(--font)!important;color:#8b949e!important;text-transform:none!important}
+.view{gap:26px!important}
+#gp-out,.pp-body,#mpp-log,.pk-log{padding-left:0!important;padding-right:0!important}
+
+/* ---- tables ---- */
+table{font-family:var(--mono)}
+th,.tbl th,.mini th,.pm th,.gpl th,.st-tbl th,table.st th,table.dc th,.bx-tbl th{font:500 12px var(--mono)!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#8b949e!important;background:none!important;border-bottom:1px solid #30363d!important}
+td,.tbl td,.mini td,.pm td,.gpl td,.st-tbl td,table.st td,table.dc td,.bx-tbl td{font-family:var(--mono);font-size:13.5px;border-bottom:1px solid #21262d!important;background:none}
+tbody tr:nth-child(even) td{background:none!important}
+tbody tr:hover td,.tbl tr:hover td,tr.bxr:hover td,.st-tbl tbody tr:hover td{background:#161b22!important}
+td .nm,td a.tml,td.st-tm,td.t .nm,td .pn,td a.plink,.tbl td.t{font-family:var(--font)}
+td.y,td.hit,.tbl td.hit,.plog td.hit,.gpl .y{color:#3fb950!important;background:none!important;font-weight:600}
+td.n,td.miss,.tbl td.miss,.plog td.miss{color:#f85149!important;background:none!important;font-weight:600}
+tr.venue td,.gpl tr.venue td:first-child{background:none!important;box-shadow:none!important}
+.res-w,.tag.w{color:#3fb950!important}.res-l,.tag.l{color:#f85149!important}
+.tag,.tag.w,.tag.l,.tag.final{background:none!important;border:0!important;padding:0!important;font-family:var(--mono)!important}
+
+/* team abbreviations: plain text next to the logo, no coloured chip */
+.abbr,.abbr.team,.abbr.lg{background:none!important;color:#e6edf3!important;box-shadow:none!important;clip-path:none!important;padding:0!important;min-width:0!important;font:500 13.5px var(--mono)!important;letter-spacing:0!important;margin:0!important}
+.abbr.lg{font:600 18px var(--font)!important}
+
+/* rank chips: a thin colour bar and plain number */
+.rk{background:none!important;font-family:var(--mono)!important;font-weight:500!important}
+.edge{background:none!important;font-family:var(--mono)!important}
+
+/* ---- tabs, segments, pills: text with an underline ---- */
+.seg,.subtabs,.st-tabs,#mSubtabs,#mu-subtabs,.lab-tabs,.pc-jump{background:none!important;border:0!important;box-shadow:none!important;gap:4px 22px!important;padding:0!important}
+.seg button,.subtabs button,.lab-tabs button,.pc-jump button,.pills button,.tabs button{background:none!important;border:0!important;clip-path:none!important;color:#9aa4b2!important;font:500 14px var(--font)!important;letter-spacing:0!important;text-transform:none!important;padding:6px 0 7px!important;box-shadow:inset 0 -2px 0 transparent!important}
+.seg button:hover,.subtabs button:hover,.lab-tabs button:hover,.pills button:hover{color:#e6edf3!important}
+.seg button[aria-pressed="true"],.seg button.on,.subtabs button[aria-selected="true"],.lab-tabs button.on,.pc-jump button.on,.pills button[aria-pressed="true"],.tabs button.on,.tabs button[aria-selected="true"]{color:#e6edf3!important;font-weight:600!important;background:none!important;box-shadow:inset 0 -2px 0 #f0b429!important}
+.st-tabs button[aria-pressed="true"]::after,.st-tabs button::after{display:none!important}
+
+/* chips and pickers: text items, the picked one underlined */
+.chips,.stat-chips,.tchips,.pick-list,.pick-more,.team-pills .pk-pills,.lt-pills{gap:4px 18px!important}
+.chip,.tchip,.pchip,.pick-t,.lt-pills button,.team-pills button,.st-pill.chip{background:none!important;border:0!important;box-shadow:inset 0 -2px 0 transparent!important;color:#9aa4b2!important;font:500 13.5px var(--font)!important;padding:5px 0 6px!important;letter-spacing:0!important;text-transform:none!important}
+.chip:hover,.tchip:hover,.pchip:hover,.pick-t:hover{color:#e6edf3!important;background:none!important}
+.chip.on,.tchip.on,.pchip.on,.pick-t.on,.lt-pills button.on,.team-pills button.on{color:#e6edf3!important;font-weight:600!important;background:none!important;box-shadow:inset 0 -2px 0 #f0b429!important}
+.chip .n,.pchip small{color:#8b949e!important;font-family:var(--mono)!important}
+.stat-chips .chip::before{display:none!important}
+
+/* plain buttons */
+.btn,.ghost,.icon,.run-btn,.bx-foot .btn,.pick-tg,.back-lu,.mu-go,.game .go{background:none!important;border:1px solid #30363d!important;color:#e6edf3!important;clip-path:none!important;font:500 13.5px var(--font)!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
+.btn:hover,.ghost:hover,.icon:hover,.run-btn:hover,.pick-tg:hover,.back-lu:hover,.mu-go:hover{background:#161b22!important;border-color:#8b949e!important}
+
+/* inputs */
+select,input,input[type=search],input[type=number]{background-color:#0d1117!important;border:1px solid #30363d!important;color:#e6edf3!important;font-family:var(--font)!important;box-shadow:none!important}
+select:focus,input:focus{border-color:#f0b429!important;outline:0!important}
+.field label,.fld,.pk-ctl .pk-fld>label,.prop-in .field label{font:500 12px var(--font)!important;letter-spacing:.04em!important;color:#8b949e!important}
+
+/* line steppers */
+.stp{background:none!important;border:0!important;box-shadow:none!important;gap:6px!important}
+.stp-b,.stp-j button{background:none!important;border:1px solid #30363d!important;color:#e6edf3!important;box-shadow:none!important;font:500 15px var(--mono)!important}
+.stp-b:hover,.stp-j button:hover{background:#161b22!important;border-color:#8b949e!important;color:#e6edf3!important}
+.stp input{background:#0d1117!important;border:1px solid #30363d!important;color:#f0b429!important;font:600 16px var(--mono)!important}
+.stp-box>label,.stp-box .lab{font:500 12px var(--font)!important;color:#8b949e!important}
+
+/* stat figures (kpis, summary tiles): no boxes, thin separators */
+.kpis,.summary,.hp-sum,.statline,.gpk,.h2k{gap:0!important;border-top:1px solid #30363d;border-bottom:1px solid #30363d}
+.kpi,.summary .stat,.hp-sum .stat,.statline .kv,.gpk>div,.h2k .kpi{background:none!important;background-image:none!important;border:0!important;border-left:1px solid #30363d!important;box-shadow:none!important;padding:10px 16px!important}
+.kpi:first-child,.summary .stat:first-child,.hp-sum .stat:first-child,.statline .kv:first-child,.gpk>div:first-child{border-left:0!important;padding-left:0!important}
+.kpi span,.summary .stat span,.hp-sum .stat span,.statline .kv span:first-child{font:500 12px var(--font)!important;letter-spacing:.04em!important;color:#8b949e!important}
+.kpi b,.summary .stat b,.hp-sum .stat b,.statline .kv span:last-child,.gpk b{font:600 22px/1.25 var(--mono)!important;color:#e6edf3!important;letter-spacing:0!important}
+.kpi i{font:400 12px var(--mono)!important;font-style:normal;color:#8b949e!important}
+.kpi.good b{color:#3fb950!important}.kpi.bad b{color:#f85149!important}
+.kpi.good,.kpi.bad{background:none!important}
+
+/* ---- head-to-head header ---- */
+.vs-head,.mhead{background:none!important;background-image:none!important;border:0!important;border-bottom:1px solid #30363d!important;box-shadow:none!important;padding:8px 0 18px!important}
+.vs-head .big,.mside .nm{font:700 26px/1.15 var(--font)!important;letter-spacing:-.01em!important;text-transform:none!important}
+.vs-head .rec,.mside .rec{font:400 13px var(--mono)!important;color:#8b949e!important}
+.vs-head .vs,.vs{font:400 18px var(--font)!important;color:#6e7681!important;background:none!important}
+.vs-head.pickable .side,.mhead.pickable .mside,.mside[data-side]{background:none!important;border:0!important;box-shadow:inset 0 -2px 0 transparent!important}
+.vs-head.pickable .side:hover,.mside[data-side]:hover{background:#161b22!important}
+.vs-head.pickable .side.sel,.mside.sel{background:none!important;box-shadow:inset 0 -2px 0 #f0b429!important}
+
+/* this week's matchups strip (NFL) */
+.wk-games{background:none!important;border:0!important;border-bottom:1px solid #30363d!important;padding:0 0 12px!important;gap:12px!important}
+.wk-games>span:first-child,.wk-lab{background:none!important;color:#8b949e!important;font:600 12px var(--font)!important;letter-spacing:.08em!important;padding:0!important}
+.wk-games .pk-pills{gap:0!important}
+.wk-games .pk-pills button{border-right:1px solid #21262d!important;padding:6px 16px!important;box-shadow:inset 0 -2px 0 transparent!important;font:500 13px var(--mono)!important;color:#9aa4b2!important}
+.wk-games .pk-pills button.on{background:#161b22!important;color:#e6edf3!important;box-shadow:inset 0 -2px 0 #f0b429!important}
+.wk-games .pk-pills button *{font-family:var(--mono)!important}
+
+/* ---- schedule ---- */
+.game,.game.fut,.game.done{background:none!important;background-image:none!important;border:1px solid #21262d!important;border-left:1px solid #21262d!important;box-shadow:none!important}
+.game:hover,.game.fut:hover{background:#161b22!important;border-color:#30363d!important}
+.game .meta,.gmeta{border-bottom:1px solid #21262d!important;font:500 12px var(--mono)!important;letter-spacing:.02em!important;color:#8b949e!important}
+.sc{font:600 22px var(--mono)!important}
+.tm .nm{font-family:var(--font)}
+.day,.day small{font:600 13px var(--font)!important;letter-spacing:.02em!important;text-transform:none!important;color:#8b949e!important}
+
+/* ---- player banner ---- */
+.pp-hero,.hp-who{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:6px 0 14px!important}
+.pp-hero b,.pp-hero h2,.pp-hero .nm,.hp-who b{font-family:var(--font)!important;font-style:normal!important;text-transform:none!important;letter-spacing:-.01em!important}
+.pp-next{background:none!important;border:0!important;border-top:1px solid #30363d!important;padding:12px 0 0!important}
+.pp-next-h b{background:none!important;color:#f0b429!important;font:600 14px var(--font)!important;padding:0!important;text-transform:none!important}
+
+/* injuries: status labels as coloured text */
+.st-pill{background:none!important;border:1px solid currentColor!important;font:500 11.5px var(--mono)!important;letter-spacing:0!important;padding:1px 6px!important}
+.injt-h{background:none!important;border-bottom:1px solid #30363d!important}
+.injr{border-bottom:1px solid #21262d!important;background:none!important}
+
+/* box score overlay */
+.bx{background:#0d1117!important;border:1px solid #30363d!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important}
+.bx-head,.bx-head2{background:none!important;border-bottom:1px solid #30363d!important}
+.bx-big,.bx-score{font-family:var(--mono)!important}
+
+/* footer */
+footer,.foot{background:none!important;border-top:1px solid #21262d!important;font-family:var(--mono)!important;color:#8b949e!important}
+
+/* legends, ramps, misc */
+.legend,.st-legend{font:400 12px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:#8b949e!important}
+.ramp{clip-path:none!important}
+.upd,.chip.upd{background:none!important;font-family:var(--mono)!important}
+.dvp-cell,.cell{background:none!important;border:0!important;border-left:1px solid #21262d!important}
+.cmp .trk{background:#21262d!important}
+.cmp .fill{background:#59616e!important}
+.cmp .better .fill{background:#f0b429!important}
+
+/* control bands above prop checks: no tinted band, controls sit on the page */
+.prop-in,.gp-in,#ms-props .gp-in,.pk-ctl{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:4px 0 14px!important;justify-content:flex-start!important;border-bottom:1px solid #30363d!important;margin-bottom:18px!important}
+.pk-ctl .pk-fld,.prop-in .pk-fld{align-items:flex-start!important}
+.pk-log,.tablewrap{border:0!important;background:none!important;box-shadow:none!important}
+/* this week's games as a flat strip */
+.wg-pills{gap:0!important}
+.wg-pills button{background:none!important;border:0!important;border-right:1px solid #21262d!important;padding:6px 16px!important;box-shadow:inset 0 -2px 0 transparent!important;color:#9aa4b2!important}
+.wg-pills button:hover{background:#161b22!important}
+.wg-pills button.on{background:#161b22!important;color:#e6edf3!important;box-shadow:inset 0 -2px 0 #f0b429!important}
+.wg-t{font:500 13px var(--mono)!important}
+.wg-pills small,.wg-pills button.on small{font:400 11.5px var(--mono)!important;color:#8b949e!important}
+.wk-lab{background:none!important;color:#8b949e!important;font:600 12px var(--font)!important;letter-spacing:.08em!important;padding:0!important;text-transform:uppercase}
+.vs-head{padding-top:0!important}
+.pos:not(td):not(th){background:none!important;border:1px solid currentColor!important;font:500 12px var(--mono)!important;padding:1px 6px!important}
+.tabbar .tabs button.on,.tabbar .tabs button[aria-selected="true"]{background:none!important}
+.injt-h{font:600 16px var(--font)!important;letter-spacing:0!important;text-transform:none!important}
+.upd::before{background:none!important;color:#f0b429!important}
+.card{padding:0!important;margin-bottom:26px!important}
+.card>h2.h2::before,.h2::before{display:none!important}
+.card>.h2,.card>h2.h2{border-bottom:1px solid #30363d;padding-bottom:9px}
+.pp-hero-pos,.pp-hero .pos{background:none!important;color:#f0b429!important;border:1px solid currentColor!important;font:500 12px var(--mono)!important;letter-spacing:0!important;text-transform:none!important;padding:1px 6px!important}
+.form span{font-family:var(--mono)!important;background:none!important;border:1px solid currentColor}
+
 </style>
 </head>
 <body>
@@ -1000,7 +1231,7 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
           <div class="pk-fld"><div id="gp-mkts"></div></div>
           <div class="field"><label for="gp-line" id="gp-line-lab">Line</label><input id="gp-line" type="number" step="0.5" inputmode="decimal"></div>
         </div>
-        <div class="pk-two" id="gp-out"></div>
+        <div id="gp-out"></div>
       </div>
     </div>
 
@@ -1098,6 +1329,18 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
           <div class="pk-cols">${cols}</div></div>
         <div class="pk-labs">${labs}</div>
         <div class="pk-ch-f">${!PK.avgOnly && dec ? `<b>${hits}/${dec}</b> hit in the last ${r.length}` : ''}<span>avg <b>${fmt(+avg.toFixed(1))}</b></span></div></div>`;
+    },
+    // cover-rate table: one row per team with all / venue / last N rates, average and a small bar per recent game
+    // rows: [{name, line, all:[y,n], ven:[y,n,label], avg, games:[{d, hit}]}] (games oldest first; d = distance from the line)
+    cover(rows, opts = {}) {
+      const rate = (y, n) => { const p = PK.pct(y, n); return p == null ? ['–', ''] : [p + '%', p >= 60 ? 'good' : p <= 40 ? 'bad' : '']; };
+      const mx = Math.max(1, ...rows.flatMap(r => r.games.slice(-N).map(g => Math.abs(g.d))));
+      const sp = gs => `<span class="pk-spark">${gs.slice(-N).map(g => { const h = Math.max(2, Math.round(Math.abs(g.d) / mx * 18)) + 'px', u = `<u class="${g.hit ? '' : 'm'}" style="height:${h}"></u>`;
+        return `<span><i>${g.d > 0 ? u : ''}</i><i>${g.d <= 0 ? u : ''}</i></span>`; }).join('')}</span>`;
+      const body = rows.map(r => { const l = r.games.slice(-N), ly = l.filter(g => g.hit).length, a = rate(...r.all), v = rate(r.ven[0], r.ven[1]), lr = rate(ly, l.length);
+        return `<tr><td>${r.name}${r.line ? `<span>${r.line}</span>` : ''}</td><td class="${a[1]}">${a[0]}<i>${r.all[0]}/${r.all[1]}</i></td><td class="${v[1]}">${v[0]}<i>${r.ven[0]}/${r.ven[1]} ${r.ven[2] || ''}</i></td><td class="${lr[1]}">${ly}/${l.length}</td><td>${r.avg}</td><td class="sp">${sp(r.games)}</td></tr>`; }).join('');
+      return `<div class="pk-cover"><div class="pk-ch-h"><span class="pk-ch-t">${opts.title || 'Hit rate'}</span>${PK.pills([[5, 'Last 5'], [10, 'Last 10']], N, 'pk-n')}</div>
+        <div style="overflow-x:auto"><table><thead><tr><th>Team</th><th>All</th><th>Venue</th><th>Last ${N}</th><th>${opts.avgLab || 'Avg'}</th><th class="sp">Last ${N} games</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
     },
     onN(fn) { subs.push(fn); },
     // a long pill row with arrows either side to scroll through it
@@ -1580,6 +1823,7 @@ function renderMatchup(){
 }
 
 /* ---------- game prop check ---------- */
+const GPS=[];
 const toHalf=x=>Math.floor(x)+0.5;           // totals always end in .5, so no pushes
 const half=x=>Math.round(x*2)/2;
 const sgn=x=>(x>0?"+":"")+x;
@@ -1605,15 +1849,15 @@ function teamFG(t,wk,opp){const ks=((D.kick||{})[String(wk)]||[]).filter(k=>k.t=
   return ks.length?{m:ks.reduce((a,k)=>a+k.fgm,0),a:ks.reduce((a,k)=>a+k.fga,0)}:null}
 function gpBlock(t,{title,chip,metric,hit,line,lineLab,isHome,known,chartT,col,cell}){
   const rows=teamGames(t).map(r=>({r,v:metric(r)})).filter(x=>x.v!=null);
-  const head=`<div class="pk-bh">${logo(t)}${esc(t.split(" ").slice(-1)[0])}</div>`;
+  const nick=esc(t.split(" ").slice(-1)[0]),head=`<div class="pk-bh">${logo(t)}${nick} game log</div>`;
   if(!rows.length)return `<div class="pk-block">${head}<p class="pk-empty">No games yet.</p></div>`;
   const ok=x=>hit(x.v),ven=rows.filter(x=>!x.r.neutral&&x.r.home===isHome);
   const avg=rows.reduce((a,x)=>a+x.v,0)/rows.length;
-  const tiles=`<div class="pk-tiles">${PK.tile("All games",rows.filter(ok).length,rows.length)}${PK.tile(isHome?"Home games":"Away games",ven.filter(ok).length,ven.length,known?"":"no game set")}${PK.stat("Season avg",fmt(avg,"1"),`${rows.length} games`)}</div>`;
-  const ch=PK.chart(rows.map(x=>({v:x.v,hit:ok(x),lab:(x.r.home?"":"@")+ab(x.r.oppT),sub:"W"+x.r.wk,cls:"bxl",attrs:`data-w="${x.r.wk}" data-a="${esc(t)}" data-h="${esc(x.r.oppT)}" title="Box score"`})),line,{lineLab,title:chartT});
+  GPS.push({name:nick+(/points/.test(title)?` <i>${title.replace("points ","")}</i>`:""),line:lineLab,all:[rows.filter(ok).length,rows.length],ven:[ven.filter(ok).length,ven.length,isHome?"home":"away"],
+    avg:col==="Margin"?sgn(+avg.toFixed(1)):fmt(avg,"1"),games:rows.map(x=>({d:x.v-line,hit:ok(x)}))});
   const log=`<div class="scroll pk-log"><table><thead><tr><th>Wk</th><th>Opp</th><th>Score</th><th class="r">${col}</th><th class="c">${hitLab(lineLab)}</th></tr></thead><tbody>${rows.slice().reverse().map(x=>{const r=x.r,h=ok(x);
     return `<tr class="${!r.neutral&&r.home===isHome?"venue":""} bxr" data-w="${r.wk}" data-a="${esc(t)}" data-h="${esc(r.oppT)}" title="Box score"><td class="num">W${r.wk}</td><td>${r.home?"vs":"@"} ${abT(r.oppT)}</td><td class="num"><span class="${r.margin>0?"res-w":r.margin<0?"res-l":"res-t"}">${r.margin>0?"W":r.margin<0?"L":"T"}</span> ${r.own}-${r.opp}</td><td class="r num">${cell?cell(r,x.v):x.v}</td><td class="c ${h?"hit":"miss"}">${h?"✓":"✗"}</td></tr>`}).join("")}</tbody></table></div>`;
-  return `<div class="pk-block">${head}${tiles}${ch}${log}</div>`;
+  return `<div class="pk-block">${head}${log}</div>`;
 }
 const hitLab=l=>l&&/^[+-]/.test(l)?"Cover "+l:"Over "+l;
 function renderGameProps(){
@@ -1623,14 +1867,14 @@ function renderGameProps(){
   const L=parseFloat(inp.value),hs=x=>(x>0?"+":"")+x;
   $("#gp-line-lab").textContent={hcp:`Handicap ${ab(H)}`,tot:"Game total",home:`${ab(H)} points`,away:`${ab(W)} points`,fg:"FG made (each team)"}[m];
   const B=(t,o)=>gpBlock(t,{isHome:t===H,known,...o});
-  let out="";
+  let out="";GPS.length=0;
   if(m==="hcp")out=[[H,L],[W,-L]].map(([t,l])=>B(t,{title:"margin",chip:`${ab(t)} ${hs(l)}`,col:"Margin",cell:(r,v)=>hs(v),metric:r=>r.margin,hit:v=>v+l>0,line:-l,lineLab:`${hs(l)}`,chartT:"Margin"})).join("");
   else if(m==="tot")out=[H,W].map(t=>B(t,{title:"game totals",chip:`o${L}`,col:"Total",metric:r=>r.total,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Game total"})).join("");
   else if(m==="home"||m==="away"){const S=m==="home"?H:W,O=S===H?W:H;
     out=B(S,{title:"points scored",chip:`${ab(S)} scores o${L}`,col:"Scored",metric:r=>r.own,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points scored"})
        +B(O,{title:"points allowed",chip:`${ab(O)} allows o${L}`,col:"Allowed",metric:r=>r.opp,hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"Points allowed"})}
   else out=[H,W].map(t=>B(t,{title:"field goals made",chip:`FG o${L}`,col:"FG",cell:r=>{const k=teamFG(t,r.wk,r.oppT);return k?`<b>${k.m}</b>/${k.a}`:"–"},metric:r=>{const k=teamFG(t,r.wk,r.oppT);return k?k.m:null},hit:v=>v>L,line:L,lineLab:`${L}`,chartT:"FG made"})).join("");
-  $("#gp-out").innerHTML=out;
+  $("#gp-out").innerHTML=PK.cover(GPS,{title:m==="hcp"?"Cover rate":"Over rate",avgLab:{hcp:"Avg margin",tot:"Avg total",home:"Avg points",away:"Avg points",fg:"Avg FG"}[m]})+`<div class="pk-two">${out}</div>`;
 }
 $("#gp-mkts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;GP.m=b.dataset.v;store.set("nflhub.gpm",GP.m);renderGameProps()});
 $("#gp-line").addEventListener("input",()=>{let v=parseFloat($("#gp-line").value);if(isNaN(v))return;if(GP.m!=="hcp"&&v<0.5){v=0.5;$("#gp-line").value=v}GP.l[GP.m]=v;renderGameProps()});
