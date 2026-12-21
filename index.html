@@ -892,6 +892,16 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
 #v-matchup .panel-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold) 40%,transparent 90%)}
 #v-matchup .panel-h h3{font:800 19px var(--display);letter-spacing:.07em;text-transform:uppercase;color:#fff}
 #v-matchup .panel-h h3::before{width:6px!important;height:22px!important;border-radius:3px;background:linear-gradient(180deg,var(--red),#ff7a5c)!important}
+
+/* standings header: title with the season, tabs underneath */
+.st-top{margin:4px 0 18px;border-bottom:1px solid var(--line-2)}
+.st-title h2{font:900 34px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;margin:4px 0 14px}
+.st-season{display:inline-block;font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.st-tabs{display:flex!important;gap:28px!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+.st-tabs button{position:relative;background:none!important;border:0!important;border-radius:0!important;padding:0 0 12px!important;font:700 15px var(--font)!important;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)!important;cursor:pointer;box-shadow:none!important}
+.st-tabs button:hover{color:#fff!important}
+.st-tabs button[aria-pressed="true"]{color:#fff!important}
+.st-tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
 </style>
 </head>
 <body>
@@ -937,9 +947,9 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
 
   <!-- INJURIES -->
   <section class="view" id="v-standings" hidden>
-    <div class="view-head">
-      <div><h2>Standings</h2><p id="st-sub"></p></div>
-      <div class="seg" role="group" aria-label="Standings view">
+    <div class="st-top">
+      <div class="st-title"><span class="st-season">2026 regular season</span><h2>Standings</h2><p id="st-sub"></p></div>
+      <div class="seg st-tabs" role="group" aria-label="Standings view">
         <button data-m="div" aria-pressed="true">Divisions</button><button data-m="AFC" aria-pressed="false">AFC</button><button data-m="NFC" aria-pressed="false">NFC</button>
       </div>
     </div>
@@ -1630,7 +1640,7 @@ PK.onN(()=>{renderGameProps();if(curView==="player")renderPlayer();if(curView===
 $("#mu-a").onchange=e=>{mu.a=e.target.value;$("#mu-wk").value="";renderMatchup()};
 $("#mu-b").onchange=e=>{mu.b=e.target.value;$("#mu-wk").value="";renderMatchup()};
 // on Lineups and Player props the two halves of the head box pick the team to show
-function headPick(){const vh=$("#mu-head .vs-head");if(!vh)return;const sub=muSub.v,on=sub==="lineups"||sub==="pprops";
+function headPick(){const vh=$("#mu-head .vs-head");if(!vh)return;const sub=muSub.v,on=sub==="lineups";
   let mt=null;try{mt=mpp.team}catch(e){}            // Player props state may not exist yet while the page starts
   const cur=sub==="lineups"?(mu.lt===mu.b?mu.b:mu.a):(mt===mu.b?mu.b:mu.a);
   vh.classList.toggle("pickable",on);vh.querySelectorAll(".side").forEach(x=>x.classList.toggle("sel",on&&x.dataset.side===cur))}
