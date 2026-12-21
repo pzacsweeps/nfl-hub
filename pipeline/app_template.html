@@ -832,6 +832,18 @@ td.opp-once{vertical-align:middle;background:rgba(255,255,255,.02);border-left:1
 .st-tabs button:hover{color:#fff!important}
 .st-tabs button[aria-pressed="true"]{color:#fff!important}
 .st-tabs button[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
+#mu-depth table.dc td:not(.dc-e),#mu-depth .lu-vs tbody tr{cursor:pointer}
+table.tot{width:100%;max-width:880px;margin:0 auto 22px;border-collapse:collapse}
+table.tot th,table.tot td{border-bottom:1px solid #21262d!important;padding:10px 10px!important;white-space:nowrap}
+table.tot thead th{border-bottom:1px solid #30363d!important;text-transform:none!important;font:600 16px var(--font)!important;color:#e6edf3!important}
+table.tot thead th.lab{font:500 12px var(--mono)!important;color:#8b949e!important;text-align:center}
+.tot-t{display:inline-flex;align-items:center;gap:8px}.tot-t img{width:26px;height:26px;margin:0!important}
+table.tot td.lab{text-align:center;font:500 13px var(--font);color:#9aa4b2;width:30%}
+table.tot td.lab em{display:block;font:400 11.5px var(--mono);font-style:normal;color:#6e7681;margin-top:2px}
+table.tot td b{font:600 20px var(--mono);color:#9aa4b2}table.tot td b.lead{color:#e6edf3}
+table.tot td.bar{width:22%;padding:0 4px!important}table.tot td.bar i{display:block;height:8px;background:#30363d}table.tot td.bar.l i{margin-left:auto}
+table.tot td.bar i.lead{background:#f0b429}
+table.tot tbody tr:hover td{background:none!important}
 /*THEME-CSS*/
 </style>
 
@@ -1202,6 +1214,9 @@ function openTeamSched(t){closeBox();sch.mode="team";sch.team=t;$("#sch-team").v
 document.addEventListener("click",e=>{const t=e.target.closest("a.tml");if(t){e.preventDefault();e.stopPropagation();openTeamSched(t.dataset.t);return}
   const a=e.target.closest("a.bxl, tr.bxr");if(!a||!a.dataset.w)return;e.preventDefault();e.stopPropagation();openBox(+a.dataset.w,a.dataset.a,a.dataset.h)},true);
 
+// Lineups: a click anywhere on a player's cell (depth chart) or row (vs defence) opens that player, not only on the name
+document.addEventListener("click",e=>{if(e.target.closest("a, button, .st-pill"))return;const box=e.target.closest("#mu-depth");if(!box)return;
+  const c=e.target.closest("table.dc td")||e.target.closest("tr");const l=c&&c.querySelector("a.plink");if(l)l.click()});
 /* ---------- line steppers ----------
    Big − / + buttons either side of every line (1 per tap; hold to keep going, faster the longer you hold),
    quick jumps underneath (e.g. −10 −5 +5 +10), keyboard arrows and the mouse wheel. Every line ends in .5. */
@@ -1393,9 +1408,22 @@ const DV=Object.fromEntries(D.dvpCols.map(c=>[c.key,c]));
 const POSKEY={QB:["qbpy","qbptd"],RB:["rbry","rbrecy"],WR:["wrry","wrrec"],TE:["tery","terec"],K:["pts","tot"]};
 function playerAgg(p){const g=p.games,n=g.length,s=k=>g.reduce((a,x)=>a+(x[k]||0),0);
   return{gp:n,pyds:s("pyds")/n,ptd:s("ptd")/n,int:s("int")/n,ryds:s("ryds")/n,ratt:s("ratt")/n,rec:s("rec")/n,tgt:s("tgt")/n,recyds:s("recyds")/n,td:(s("rtd")+s("rectd"))/n,tot:s("pyds")+s("ryds")+s("recyds"),cmp:s("cmp")/n,patt:s("patt")/n,rtd:s("rtd")/n,rectd:s("rectd")/n}}
+const DC_ROWS={};
 function keyPlayers(team){
   const ps=D.players.filter(p=>p.team===team).map(p=>({p,a:playerAgg(p)}));
-  const out=[];for(const [pos,n] of [["QB",1],["RB",2],["WR",3],["TE",2]])out.push(...ps.filter(x=>x.p.pos===pos).sort((a,b)=>b.a.tot-a.a.tot).slice(0,n));
+  if(!DC_ROWS[team])try{depthChart(team)}catch(e){}
+  const dc=DC_ROWS[team],out=[];
+  for(const [pos,n] of [["QB",1],["RB",2],["WR",3],["TE",2]]){
+    const got=[];
+    // the players on the current depth chart (by recent snaps), skipping anyone Out / on IR
+    if(dc){const row=(dc.rows.find(r=>r[0]===pos)||[,[]])[1];
+      // of the healthy players on it, the ones getting the ball lately (touches + targets over their last 4 games)
+      const touch=q=>{const gs=q.p.games.slice(-4);return gs.length?gs.reduce((t,g)=>t+(g.ratt||0)+(g.tgt||g.rec||0)+(g.patt||0),0)/gs.length:0};
+      const cand=[];for(const d of row){if(dc.down(d.n))continue;const id=pidOf(d.n,team),x=ps.find(q=>q.p.pos===pos&&PID(q.p)===id);if(x&&!cand.includes(x))cand.push(x)}
+      got.push(...(pos==="QB"?cand:cand.sort((x,y)=>touch(y)-touch(x))).slice(0,n))}
+    // top up (no snap data yet) with the busiest healthy players at the position
+    for(const x of ps.filter(q=>q.p.pos===pos).sort((a,b)=>b.a.tot-a.a.tot)){if(got.length>=n)break;if(!got.includes(x)&&!(dc&&dc.down(x.p.name)))got.push(x)}
+    out.push(...got)}
   return out;
 }
 function renderMatchup(){
@@ -1555,6 +1583,7 @@ function depthChart(T){
   const ks=D.players.filter(p=>p.pos==="K"&&p.team===T).map(p=>({p,last:Math.max(0,...p.games.map(g=>g.wk))})).sort((a,b)=>b.last-a.last);
   const kk=ks.find(x=>!down(x.p.name))||ks[0];
   rows.push(["K",kk?[{k:kk.p}]:[]]);
+  DC_ROWS[T]={rows,down};
   const cols=Math.max(3,...rows.map(r=>r[1].length));
   const bars=v=>`<span class="dc-bars" title="Snap % in the last ${v.length} games: ${v.map(x=>Math.round(x*100)+"%").join(", ")}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(x*16))}px"></i>`).join("")}</span>`;
   const kcell=k=>{const i=injOf(k.name),pid=PID(k),sum=f=>k.games.reduce((a,g)=>a+(g[f]||0),0),fa=sum("fga");
@@ -1610,9 +1639,15 @@ function renderH2H(){
   const [wa,la]=sc(r,mA),atH=r.filter(x=>!x.neutral&&x.home===HA),[wh,lh]=sc(atH,mH);
   const atsD=r.filter(x=>x.ats&&x.ats!=="p"),atsW=atsD.filter(x=>x.ats==="y").length;
   const ouD=r.filter(x=>x.ou&&x.ou!=="p"),ov=ouD.filter(x=>x.ou==="o").length;
-  const kpis=`<div class="kpis h2k">${kpi("Head to head",vs(A+" ",wa,la," "+B),"")}${kpi(`At ${HA}`,atH.length?vs(HA+" ",wh,lh," "+AA):"–","")}
-    ${kpi("Avg total",avg("tot").toFixed(1),`<bdi class="avgs">${A} <strong>${avg("af").toFixed(1)}</strong> · ${B} <strong>${avg("bf").toFixed(1)}</strong></bdi>`)}${kpi("Spread covers vs closing line",atsD.length?vs(A+" ",atsW,atsD.length-atsW," "+B):"–","")}
-    ${kpi("Over / under",ouD.length?vs("",ov,ouD.length-ov,""):"–","")}</div>`;
+  // summary as a side-by-side table: A's number, the measure, B's number, with a bar for each side's share
+  const fullT=c=>TEAMS.find(t=>ab(t)===c)||c;
+  const row=(lab,x,y,fx=v=>v,fy=fx)=>{const t=(+x||0)+(+y||0),px=t?Math.round(x/t*100):0,py=t?100-px:0;
+    return `<tr><td class="r"><b class="${+x>+y?"lead":""}">${fx(x)}</b></td><td class="bar l"><i class="${+x>+y?"lead":""}" style="width:${px}%"></i></td><td class="lab">${lab}</td><td class="bar"><i class="${+y>+x?"lead":""}" style="width:${py}%"></i></td><td><b class="${+y>+x?"lead":""}">${fy(y)}</b></td></tr>`};
+  const homeRow=!atH.length?"":HA===A?row(`Wins at ${HA}`,wh,lh):row(`Wins at ${HA}`,lh,wh);
+  const kpis=`<div class="scroll"><table class="tot"><thead><tr><th class="r" colspan="2"><span class="tot-t">${logo(fullT(A))}${A}</span></th><th class="lab">${r.length} meeting${r.length===1?"":"s"}</th><th colspan="2"><span class="tot-t">${B}${logo(fullT(B))}</span></th></tr></thead><tbody>
+    ${row("Head to head wins",wa,la)}${homeRow}${row(`Points per game <em>avg total ${avg("tot").toFixed(1)}</em>`,+avg("af").toFixed(1),+avg("bf").toFixed(1))}
+    ${atsD.length?row("Spread covers vs closing line",atsW,atsD.length-atsW):""}
+    ${ouD.length?row("Over / under",ov,ouD.length-ov,v=>v+" over",v=>v+" under"):""}</tbody></table></div>`;
   const dt=g=>/^\d{4}-/.test(g.date)?new Date(g.date+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):esc(g.date||"");
   const full=c=>TEAMS.find(t=>ab(t)===c)||c;
   const rows=r.map(x=>{const hm=x.hs-x.as,cov=x.sp==null?null:hm>x.sp?"h":hm<x.sp?"a":"p";
@@ -1728,7 +1763,7 @@ function propPanel(p,nextHtml){
   const ch=PK.chart(gs.map(x=>({v:x.v,hit:ok(x),lab:(x.home===false?"@":"")+ab(x.g.opp),sub:"W"+x.g.wk,cls:"bxl",attrs:`data-w="${x.g.wk}" data-a="${esc(x.tm)}" data-h="${esc(x.g.opp)}" title="Box score"`})),line,{title:esc(lab),lineLab:`${line}`});
   return `<div class="panel" id="pp-panel"><div class="panel-h"><h3>Player prop check</h3></div>
     <div class="prop-in pk-ctl">
-      <div class="pk-fld"><div id="pp-stats">${PK.scroll(PK.pills(PSTATS[p.pos],pp.stat))}</div></div>
+      <div class="pk-fld"><div id="pp-stats">${PK.pills(PSTATS[p.pos],pp.stat)}</div></div>
       <div class="field"><label for="pp-line">Line (over)</label><input id="pp-line" type="number" step="1" min="0.5" inputmode="decimal" value="${line}"></div>
     </div>
     <div class="pp-body">${tiles}${ch}${nextHtml||""}</div></div>`;
@@ -1786,7 +1821,7 @@ function renderPlayer(){
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${DCOLS.length}">Opponent defence</th></tr>`;
   const head2=`<tr><th class="stick">Wk</th><th>Opp</th>${cols.map(c=>`<th class="r">${c[0]}</th>`).join("")}<th class="c" title="${esc(plab)} vs your line">Prop ${pp.line}</th>${DCOLS.map((c,i)=>`<th class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${esc(c.label)}</th>`).join("")}</tr>`;
   const games=p.games.map(g=>{const dv=D.dvp[g.opp];
-    return `<tr><td class="stick num"><a class="bxl" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score">${g.wk}</a></td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}<a class="tml" data-t="${esc(g.opp)}" title="Schedule & results">${abT(g.opp)}</a></td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
+    return `<tr class="bxr" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score"><td class="stick num">${g.wk}</td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}<a class="tml" data-t="${esc(g.opp)}" title="Schedule & results">${abT(g.opp)}</a></td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
     ${DCOLS.map((c,i)=>`<td class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}"><div class="cell2">${rk(dv?.rank[c.key],false)}<small>${dv?fmt(dv.val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1"):"–"}</small></div></td>`).join("")}</tr>`}).join("");
   const n=p.games.length;
   const foot=`<tr><td class="stick">Avg</td><td></td>${cols.map(c=>`<td class="r num">${fmt(p.games.reduce((s,g)=>s+g[c[1]],0)/n)}</td>`).join("")}<td class="c num">${p.games.filter(g=>pval(g,pp.stat)>pp.line).length}/${n}</td>${DCOLS.map((c,i)=>{const rs=p.games.map(g=>D.dvp[g.opp]?.rank[c.key]).filter(x=>x!=null);const m=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;return `<td class="c num ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${m==null?"–":rk(Math.round(m),false,"Average opponent rank "+m.toFixed(1))}</td>`}).join("")}</tr>`;
@@ -1824,7 +1859,7 @@ function gameLogTable(p){
   const head1=`<tr><th class="stick" colspan="2"></th><th class="grp" colspan="${cols.length+1}">${esc(p.name)}</th><th class="grp def sep" colspan="${DCOLS.length}">Opponent defence</th></tr>`;
   const head2=`<tr><th class="stick">Wk</th><th>Opp</th>${cols.map(c=>`<th class="r">${c[0]}</th>`).join("")}<th class="c" title="${esc(plab)} vs your line">Prop ${pp.line}</th>${DCOLS.map((c,i)=>`<th class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${esc(c.label)}</th>`).join("")}</tr>`;
   const games=p.games.map(g=>{const dv=D.dvp[g.opp];
-    return `<tr><td class="stick num"><a class="bxl" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score">${g.wk}</a></td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}<a class="tml" data-t="${esc(g.opp)}" title="Schedule & results">${abT(g.opp)}</a></td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
+    return `<tr class="bxr" data-w="${g.wk}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score"><td class="stick num">${g.wk}</td><td>${g.tm&&g.tm!==p.team?`<span class="muted" style="font-size:11px" title="played for ${esc(g.tm)}">for ${ab(g.tm)} </span>`:""}<a class="tml" data-t="${esc(g.opp)}" title="Schedule & results">${abT(g.opp)}</a></td>${cols.map(c=>`<td class="r num" ${c[2]?'style="font-weight:700"':""}>${g[c[1]]}</td>`).join("")}<td class="c num ${pval(g,pp.stat)>pp.line?"hit":"miss"}">${pval(g,pp.stat)} ${pval(g,pp.stat)>pp.line?"✓":"✗"}</td>
     ${DCOLS.map((c,i)=>`<td class="c ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}"><div class="cell2">${rk(dv?.rank[c.key],false)}<small>${dv?fmt(dv.val[c.key],c.key==="qbptd"||c.key==="take"?"2":"1"):"–"}</small></div></td>`).join("")}</tr>`}).join("");
   const n=p.games.length;
   const foot=`<tr><td class="stick">Avg</td><td></td>${cols.map(c=>`<td class="r num">${fmt(p.games.reduce((s,g)=>s+g[c[1]],0)/n)}</td>`).join("")}<td class="c num">${p.games.filter(g=>pval(g,pp.stat)>pp.line).length}/${n}</td>${DCOLS.map((c,i)=>{const rs=p.games.map(g=>D.dvp[g.opp]?.rank[c.key]).filter(x=>x!=null);const m=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null;return `<td class="c num ${i===0?"sep":""} ${hot.has(c.key)?"hot":""}">${m==null?"–":rk(Math.round(m),false,"Average opponent rank "+m.toFixed(1))}</td>`}).join("")}</tr>`;
@@ -1927,7 +1962,7 @@ function renderSide(){
   const msub=mg+SUBS.map(k=>kid(`data-s="${k}"`,SUBL[k],curView==="matchup"&&muSub.v===k)).join("")
     +"";
   const p=PMAP[pl.id];
-  const psub=p?`<div class="sd-who">${logo(p.team)}<b>${esc(p.name)}</b><i>${p.pos}</i></div>`+pcSections(p).map(([id,l])=>kid(`data-j="${id}"`,l,false)).join(""):"";
+  const psub="";
   side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
     <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Head to Head",msub)}${labGrp(psub)}</nav>`;
   spy();
