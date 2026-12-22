@@ -71,6 +71,10 @@
 "name": "Josh Harris",
 "pos": null
 },
+"15683": {
+"name": "Justin Tucker",
+"pos": null
+},
 "15818": {
 "name": "Keenan Allen",
 "pos": "WR"
@@ -155,6 +159,10 @@
 "name": "Chris Boswell",
 "pos": null
 },
+"2094390": {
+"name": "Michael Dansby",
+"pos": null
+},
 "2312707": {
 "name": "John Williams",
 "pos": null
@@ -223,6 +231,10 @@
 "name": "Marcus Mariota",
 "pos": "QB"
 },
+"2577185": {
+"name": "Jake Brendel",
+"pos": null
+},
 "2577417": {
 "name": "Dak Prescott",
 "pos": "QB"
@@ -238,6 +250,10 @@
 "2578570": {
 "name": "Jacoby Brissett",
 "pos": "QB"
+},
+"2579604": {
+"name": "Phillip Dorsett II",
+"pos": "WR"
 },
 "2579621": {
 "name": "Denzel Perryman",
@@ -270,6 +286,10 @@
 "2971275": {
 "name": "Arik Armstead",
 "pos": null
+},
+"2971281": {
+"name": "Pharaoh Brown",
+"pos": "TE"
 },
 "2971282": {
 "name": "DeForest Buckner",
@@ -509,6 +529,10 @@
 },
 "3051942": {
 "name": "Al-Quadin Muhammad",
+"pos": null
+},
+"3052059": {
+"name": "Daniel Ekuale",
 "pos": null
 },
 "3052096": {
@@ -879,6 +903,10 @@
 "name": "AJ Cole",
 "pos": null
 },
+"3691739": {
+"name": "Derwin James Jr.",
+"pos": null
+},
 "3693166": {
 "name": "Josh Sweat",
 "pos": null
@@ -1014,6 +1042,10 @@
 "3915486": {
 "name": "Tyler Conklin",
 "pos": "TE"
+},
+"3915487": {
+"name": "Mike Danna",
+"pos": null
 },
 "3915511": {
 "name": "Joe Burrow",
@@ -1475,6 +1507,10 @@
 "name": "Devin Bush",
 "pos": null
 },
+"4036335": {
+"name": "Cedrick Wilson Jr.",
+"pos": "WR"
+},
 "4036378": {
 "name": "Jordan Love",
 "pos": "QB"
@@ -1695,6 +1731,10 @@
 "name": "Blake Gillikin",
 "pos": null
 },
+"4045299": {
+"name": "Marcelino McCrary-Ball",
+"pos": null
+},
 "4045305": {
 "name": "Ian Thomas",
 "pos": "TE"
@@ -1713,6 +1753,10 @@
 },
 "4046537": {
 "name": "Joshua Metellus",
+"pos": null
+},
+"4046551": {
+"name": "Ben Bredeson",
 "pos": null
 },
 "4046675": {
@@ -1895,6 +1939,10 @@
 "name": "AJ Epenesa",
 "pos": null
 },
+"4240589": {
+"name": "Tristan Wirfs",
+"pos": null
+},
 "4240595": {
 "name": "Marco Wilson",
 "pos": null
@@ -1913,6 +1961,10 @@
 },
 "4240612": {
 "name": "T.J. Slaton Jr.",
+"pos": null
+},
+"4240619": {
+"name": "Zachary Carter",
 "pos": null
 },
 "4240631": {
@@ -1945,6 +1997,10 @@
 },
 "4240849": {
 "name": "Charles Snowden",
+"pos": null
+},
+"4240896": {
+"name": "Micheal Clemons",
 "pos": null
 },
 "4240900": {
@@ -2022,6 +2078,10 @@
 "4241470": {
 "name": "Xavier McKinney",
 "pos": null
+},
+"4241474": {
+"name": "Brian Robinson",
+"pos": "RB"
 },
 "4241476": {
 "name": "Tyrell Shavers",
@@ -2211,6 +2271,10 @@
 "name": "Patrick Johnson",
 "pos": null
 },
+"4243923": {
+"name": "Cameron Sample",
+"pos": null
+},
 "4243956": {
 "name": "Reed Blankenship",
 "pos": null
@@ -2253,6 +2317,10 @@
 },
 "4245273": {
 "name": "Christian Elliss",
+"pos": null
+},
+"4247347": {
+"name": "Zion Johnson",
 "pos": null
 },
 "4247726": {
@@ -2417,6 +2485,10 @@
 },
 "4259651": {
 "name": "Brandon Pili",
+"pos": null
+},
+"4259762": {
+"name": "Jonathan Ford",
 "pos": null
 },
 "4259804": {
@@ -2899,6 +2971,10 @@
 "name": "Percy Butler",
 "pos": null
 },
+"4363408": {
+"name": "Starling Thomas V",
+"pos": null
+},
 "4364623": {
 "name": "Patrick O'Connell",
 "pos": null
@@ -2922,6 +2998,10 @@
 "4366963": {
 "name": "Dylan Laube",
 "pos": "RB"
+},
+"4367199": {
+"name": "Jon Gaines II",
+"pos": null
 },
 "4367202": {
 "name": "Atonio Mafi",
@@ -2947,6 +3027,10 @@
 "name": "Andrei Iosivas",
 "pos": "WR"
 },
+"4368056": {
+"name": "Liam Anderson",
+"pos": null
+},
 "4368113": {
 "name": "Charles Woods",
 "pos": null
@@ -2958,6 +3042,10 @@
 "4369835": {
 "name": "Alontae Taylor",
 "pos": null
+},
+"4369863": {
+"name": "Cedric Tillman",
+"pos": "WR"
 },
 "4369886": {
 "name": "Chris Blair",
@@ -3443,6 +3531,10 @@
 "name": "Cam Hart",
 "pos": null
 },
+"4427479": {
+"name": "Jamal Hill",
+"pos": null
+},
 "4427635": {
 "name": "Adetomiwa Adebawore",
 "pos": null
@@ -3469,6 +3561,10 @@
 },
 "4427729": {
 "name": "Demetrius Knight Jr.",
+"pos": null
+},
+"4427752": {
+"name": "Cam Lampkin",
 "pos": null
 },
 "4427816": {
@@ -3622,6 +3718,10 @@
 "4429025": {
 "name": "Quentin Johnston",
 "pos": "WR"
+},
+"4429036": {
+"name": "Major Burns",
+"pos": null
 },
 "4429040": {
 "name": "Vernon Broughton",
@@ -3925,6 +4025,10 @@
 },
 "4431118": {
 "name": "Ty Hamilton",
+"pos": null
+},
+"4431145": {
+"name": "Maxen Hook",
 "pos": null
 },
 "4431194": {
@@ -4611,6 +4715,10 @@
 "name": "Mekhi Wingo",
 "pos": null
 },
+"4587724": {
+"name": "West Weeks",
+"pos": null
+},
 "4589212": {
 "name": "Jeremy Crawshaw",
 "pos": null
@@ -4855,6 +4963,10 @@
 "name": "Cooper DeJean",
 "pos": null
 },
+"4682641": {
+"name": "Marlen Sewell",
+"pos": null
+},
 "4682648": {
 "name": "Malachi Fields",
 "pos": "WR"
@@ -4865,6 +4977,10 @@
 },
 "4682758": {
 "name": "Tommy Doman Jr.",
+"pos": null
+},
+"4682789": {
+"name": "Logan Taylor",
 "pos": null
 },
 "4682818": {
@@ -4902,6 +5018,10 @@
 "4683153": {
 "name": "Skyler Bell",
 "pos": "WR"
+},
+"4683155": {
+"name": "Jalen Stroman",
+"pos": null
 },
 "4683188": {
 "name": "Mike Green",
@@ -4995,6 +5115,10 @@
 "name": "Jaishawn Barham",
 "pos": null
 },
+"4685272": {
+"name": "Lander Barton",
+"pos": null
+},
 "4685278": {
 "name": "Luther Burden",
 "pos": "WR"
@@ -5021,6 +5145,10 @@
 },
 "4685324": {
 "name": "Caden Curry",
+"pos": null
+},
+"4685326": {
+"name": "Josh Conerly Jr.",
 "pos": null
 },
 "4685327": {
@@ -5347,6 +5475,10 @@
 "name": "Cole Wisniewski",
 "pos": null
 },
+"4693346": {
+"name": "Grey Zabel",
+"pos": null
+},
 "4693370": {
 "name": "Riley Nowakowski",
 "pos": "RB"
@@ -5394,6 +5526,10 @@
 "4695404": {
 "name": "Isaiah Davis",
 "pos": "RB"
+},
+"4695607": {
+"name": "Junior Tafuna",
+"pos": null
 },
 "4695609": {
 "name": "Zemaiah Vaughn",
@@ -5495,6 +5631,10 @@
 "name": "Oscar Delp",
 "pos": "TE"
 },
+"4702577": {
+"name": "Devin Moore",
+"pos": null
+},
 "4702918": {
 "name": "Chandler Rivers",
 "pos": null
@@ -5593,6 +5733,10 @@
 },
 "4775268": {
 "name": "Mike Reid",
+"pos": null
+},
+"4789907": {
+"name": "Armand Membou",
 "pos": null
 },
 "4799994": {
@@ -6226,6 +6370,10 @@
 "5150247": {
 "name": "Malik Benson",
 "pos": "WR"
+},
+"5150662": {
+"name": "Hayden Large",
+"pos": "TE"
 },
 "5151083": {
 "name": "Will Lee III",
