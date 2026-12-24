@@ -851,7 +851,7 @@ table.tot tbody tr:hover td{background:none!important}
   <div class="brand">
     <img class="logo" src="assets/mark.png" alt="NFL" width="47" height="64">
     <span class="brand-bar" aria-hidden="true"></span>
-    <div><h1>NFL <span>Hub</span></h1><div class="brand-tag">Schedule · Head to Head · Props · Injuries</div><div class="status" id="status"></div></div>
+    <div><h1>NFL <span>Hub</span></h1><div class="status" id="status" hidden></div></div>
   </div>
   
 </div></header>
@@ -1230,7 +1230,8 @@ function stepper(id, jumps, min) {
   const wrap = document.createElement('div'); wrap.className = 'stp';
   inp.parentNode.insertBefore(box, inp); box.append(wrap);
   const btn = (t, d) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'stp-b'; b.textContent = t; b.dataset.d = d; b.setAttribute('aria-label', d > 0 ? 'Raise line' : 'Lower line'); return b; };
-  const minus = btn('−', -1), plus = btn('+', 1);
+  { const lb = inp.closest('label'); if (lb) lb.addEventListener('click', e => { if (!e.target.closest('button, input')) e.preventDefault(); }); }   // the caption must not press the first button
+    const minus = btn('−', -1), plus = btn('+', 1);
   wrap.append(minus, inp, plus);
   const jn = document.createElement('div'); jn.className = 'stp-j jneg'; box.insertBefore(jn, wrap);
   const jw = document.createElement('div'); jw.className = 'stp-j jpos'; box.append(jw);
@@ -1245,7 +1246,14 @@ function stepper(id, jumps, min) {
   let t = null, n = 0;
   const stop = () => { clearTimeout(t); t = null; };
   const go = d => { set(cur() + d); n++; t = setTimeout(() => go(d), n < 3 ? 380 : n < 10 ? 140 : 60); };
-  [minus, plus].forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); stop(); n = 0; go(Number(b.dataset.d)); }));
+  // a tap moves one step; holding for half a second keeps going. Acting on the tap (not on touch-down) means scrolling past a button never changes the line.
+  let held = false;
+  [minus, plus].forEach(b => {
+    b.addEventListener('pointerdown', () => { stop(); n = 0; held = false; t = setTimeout(() => { held = true; go(Number(b.dataset.d)); }, 450); });
+    b.addEventListener('click', () => { stop(); if (held) { held = false; return; } set(cur() + Number(b.dataset.d)); });
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    ['touchend', 'touchcancel'].forEach(x => b.addEventListener(x, stop));   // still reaches the button if the page redrew under the finger
+  });
   ['pointerup', 'pointercancel', 'blur'].forEach(x => window.addEventListener(x, stop));
   wrap.addEventListener('pointerleave', stop);
   inp.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); set(cur() + (e.key === 'ArrowUp' ? 1 : -1)); } });
@@ -1963,7 +1971,7 @@ function renderSide(){
     +"";
   const p=PMAP[pl.id];
   const psub="";
-  side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b><small>through Week ${D.lastWeek}</small></div></div>
+  side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}<div><b>NFL <span>Hub</span></b></div></div>
     <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("injuries","Injuries")}${it("matchup","Head to Head",msub)}${labGrp(psub)}</nav>`;
   spy();
 }
