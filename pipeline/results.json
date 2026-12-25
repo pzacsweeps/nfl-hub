@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22T07:01:31Z",
+"updated": "2026-12-25T07:01:15Z",
 "weeks": {
 "1": [
 {
@@ -2049,15 +2049,6 @@
 ],
 "16": [
 {
-"h": "Philadelphia Eagles",
-"a": "Houston Texans",
-"kick": "2026-12-25T01:15Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "Chicago Bears",
 "a": "Green Bay Packers",
 "kick": "2026-12-25T18:00Z",
@@ -2082,6 +2073,15 @@
 "hs": null,
 "as": null,
 "final": false,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Houston Texans",
+"kick": "2026-12-25T01:15Z",
+"hs": 13,
+"as": 17,
+"final": true,
 "neutral": false
 },
 {
@@ -2204,9 +2204,9 @@
 "neutral": false
 },
 {
-"h": "New England Patriots",
-"a": "Denver Broncos",
-"kick": "2027-01-03T05:00Z",
+"h": "Jacksonville Jaguars",
+"a": "Washington Commanders",
+"kick": "2027-01-02T21:30Z",
 "hs": null,
 "as": null,
 "final": false,
@@ -2215,25 +2215,7 @@
 {
 "h": "Los Angeles Chargers",
 "a": "Kansas City Chiefs",
-"kick": "2027-01-03T05:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Tampa Bay Buccaneers",
-"a": "Los Angeles Rams",
-"kick": "2027-01-03T05:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Jacksonville Jaguars",
-"a": "Washington Commanders",
-"kick": "2027-01-03T05:00Z",
+"kick": "2027-01-03T01:00Z",
 "hs": null,
 "as": null,
 "final": false,
@@ -2294,6 +2276,15 @@
 "neutral": false
 },
 {
+"h": "Tampa Bay Buccaneers",
+"a": "Los Angeles Rams",
+"kick": "2027-01-03T18:00Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
 "h": "Carolina Panthers",
 "a": "Seattle Seahawks",
 "kick": "2027-01-03T18:00Z",
@@ -2323,6 +2314,15 @@
 {
 "h": "San Francisco 49ers",
 "a": "Philadelphia Eagles",
+"kick": "2027-01-03T21:25Z",
+"hs": null,
+"as": null,
+"final": false,
+"neutral": false
+},
+{
+"h": "New England Patriots",
+"a": "Denver Broncos",
 "kick": "2027-01-04T01:20Z",
 "hs": null,
 "as": null,
