@@ -2844,15 +2844,8 @@
 ]
 },
 "Chicago Bears": {
-"title": "Week 16 \u00b7 final game statuses \u00b7 Fri Dec 25 \u00b7 inactives 90 min before kickoff",
+"title": "Week 16 \u00b7 game in progress",
 "injuries": [
-{
-"player": "Austin Booker",
-"pos": "DE",
-"injury": "Oblique",
-"status": "No designation",
-"tier": "backup"
-},
 {
 "player": "Coby Bryant",
 "pos": "S",
@@ -2864,7 +2857,7 @@
 "player": "Kyler Gordon",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "OUT",
+"status": "Wk 16: Out",
 "tier": "starter"
 },
 {
@@ -2875,38 +2868,17 @@
 "tier": "backup"
 },
 {
-"player": "Jonah Jackson",
-"pos": "G",
-"injury": null,
-"status": "No designation",
-"tier": "starter"
-},
-{
 "player": "Buddy Johnson",
 "pos": "LB",
 "injury": "Hamstring",
-"status": "OUT",
+"status": "Wk 16: Out",
 "tier": "reserve"
-},
-{
-"player": "Cam Lewis",
-"pos": "S",
-"injury": "Ankle",
-"status": "No designation",
-"tier": "starter"
-},
-{
-"player": "Colston Loveland",
-"pos": "TE",
-"injury": "Knee",
-"status": "No designation",
-"tier": "starter"
 },
 {
 "player": "Clark Phillips III",
 "pos": "CB",
 "injury": "Knee",
-"status": "OUT",
+"status": "Wk 16: Out",
 "tier": "backup"
 },
 {
@@ -2920,7 +2892,7 @@
 "player": "Dillon Thieneman",
 "pos": "S",
 "injury": "Concussion",
-"status": "QUESTIONABLE",
+"status": "Wk 16: Questionable",
 "tier": "starter"
 },
 {
@@ -3197,48 +3169,27 @@
 ]
 },
 "Green Bay Packers": {
-"title": "Week 16 \u00b7 final game statuses \u00b7 Fri Dec 25 \u00b7 inactives 90 min before kickoff",
+"title": "Week 16 \u00b7 game in progress",
 "injuries": [
-{
-"player": "Aaron Banks",
-"pos": "G",
-"injury": "Elbow, Shoulder",
-"status": "No designation",
-"tier": "starter"
-},
 {
 "player": "Warren Brinson",
 "pos": "DT",
 "injury": "Groin",
-"status": "QUESTIONABLE",
+"status": "Wk 16: Questionable",
 "tier": "backup"
 },
 {
 "player": "Brandon Cisse",
 "pos": "CB",
 "injury": "Ankle",
-"status": "OUT",
+"status": "Wk 16: Out",
 "tier": "backup"
 },
 {
 "player": "Kamal Hadden",
 "pos": "CB",
 "injury": "Hamstring",
-"status": "OUT",
-"tier": "backup"
-},
-{
-"player": "Josh Jacobs",
-"pos": "RB",
-"injury": "Illness",
-"status": "No designation",
-"tier": "starter"
-},
-{
-"player": "Skyy Moore",
-"pos": "WR",
-"injury": "Rib",
-"status": "No designation",
+"status": "Wk 16: Out",
 "tier": "backup"
 },
 {
@@ -3247,27 +3198,6 @@
 "injury": "Calf",
 "status": "IR \u00b7 earliest return Wk 17",
 "tier": "reserve"
-},
-{
-"player": "Micah Parsons",
-"pos": "LB",
-"injury": null,
-"status": "No designation",
-"tier": "star"
-},
-{
-"player": "Lukas Van Ness",
-"pos": "LB",
-"injury": null,
-"status": "No designation",
-"tier": "starter"
-},
-{
-"player": "Christian Watson",
-"pos": "WR",
-"injury": null,
-"status": "No designation",
-"tier": "starter"
 },
 {
 "player": "Karl Brooks",
@@ -3294,7 +3224,7 @@
 "player": "McCallan Castles",
 "pos": "TE",
 "injury": "Undisclosed",
-"status": "QUESTIONABLE",
+"status": "Hurt \u00b7 listed questionable for Wk 17",
 "tier": "reserve"
 },
 {
