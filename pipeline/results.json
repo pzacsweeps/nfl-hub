@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26T07:01:16Z",
+"updated": "2026-12-27T07:01:13Z",
 "weeks": {
 "1": [
 {
@@ -2049,60 +2049,6 @@
 ],
 "16": [
 {
-"h": "Indianapolis Colts",
-"a": "Cincinnati Bengals",
-"kick": "2026-12-26T21:30Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Minnesota Vikings",
-"a": "Washington Commanders",
-"kick": "2026-12-27T01:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Philadelphia Eagles",
-"a": "Houston Texans",
-"kick": "2026-12-25T01:15Z",
-"hs": 13,
-"as": 17,
-"final": true,
-"neutral": false
-},
-{
-"h": "Chicago Bears",
-"a": "Green Bay Packers",
-"kick": "2026-12-25T18:00Z",
-"hs": 21,
-"as": 19,
-"final": true,
-"neutral": false
-},
-{
-"h": "Denver Broncos",
-"a": "Buffalo Bills",
-"kick": "2026-12-25T21:30Z",
-"hs": 20,
-"as": 24,
-"final": true,
-"neutral": false
-},
-{
-"h": "Seattle Seahawks",
-"a": "Los Angeles Rams",
-"kick": "2026-12-26T01:15Z",
-"hs": 20,
-"as": 13,
-"final": true,
-"neutral": false
-},
-{
 "h": "Atlanta Falcons",
 "a": "Tampa Bay Buccaneers",
 "kick": "2026-12-27T18:00Z",
@@ -2181,6 +2127,60 @@
 "hs": null,
 "as": null,
 "final": false,
+"neutral": false
+},
+{
+"h": "Philadelphia Eagles",
+"a": "Houston Texans",
+"kick": "2026-12-25T01:15Z",
+"hs": 13,
+"as": 17,
+"final": true,
+"neutral": false
+},
+{
+"h": "Chicago Bears",
+"a": "Green Bay Packers",
+"kick": "2026-12-25T18:00Z",
+"hs": 21,
+"as": 19,
+"final": true,
+"neutral": false
+},
+{
+"h": "Denver Broncos",
+"a": "Buffalo Bills",
+"kick": "2026-12-25T21:30Z",
+"hs": 20,
+"as": 24,
+"final": true,
+"neutral": false
+},
+{
+"h": "Seattle Seahawks",
+"a": "Los Angeles Rams",
+"kick": "2026-12-26T01:15Z",
+"hs": 20,
+"as": 13,
+"final": true,
+"neutral": false
+},
+{
+"h": "Indianapolis Colts",
+"a": "Cincinnati Bengals",
+"kick": "2026-12-26T21:30Z",
+"hs": 23,
+"as": 41,
+"final": true,
+"neutral": false
+},
+{
+"h": "Minnesota Vikings",
+"a": "Washington Commanders",
+"kick": "2026-12-27T01:00Z",
+"hs": 10,
+"as": 17,
+"final": true,
 "neutral": false
 },
 {
