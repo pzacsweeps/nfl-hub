@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-27T07:01:13Z",
+"updated": "2026-12-27T22:01:14Z",
 "weeks": {
 "1": [
 {
@@ -2049,60 +2049,6 @@
 ],
 "16": [
 {
-"h": "Atlanta Falcons",
-"a": "Tampa Bay Buccaneers",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Miami Dolphins",
-"a": "Los Angeles Chargers",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "New Orleans Saints",
-"a": "Arizona Cardinals",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "New York Jets",
-"a": "New England Patriots",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Pittsburgh Steelers",
-"a": "Carolina Panthers",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
-"h": "Baltimore Ravens",
-"a": "Cleveland Browns",
-"kick": "2026-12-27T18:00Z",
-"hs": null,
-"as": null,
-"final": false,
-"neutral": false
-},
-{
 "h": "Las Vegas Raiders",
 "a": "Tennessee Titans",
 "kick": "2026-12-27T21:05Z",
@@ -2118,6 +2064,60 @@
 "hs": null,
 "as": null,
 "final": false,
+"neutral": false
+},
+{
+"h": "Atlanta Falcons",
+"a": "Tampa Bay Buccaneers",
+"kick": "2026-12-27T18:00Z",
+"hs": 9,
+"as": 26,
+"final": true,
+"neutral": false
+},
+{
+"h": "Miami Dolphins",
+"a": "Los Angeles Chargers",
+"kick": "2026-12-27T18:00Z",
+"hs": 20,
+"as": 22,
+"final": true,
+"neutral": false
+},
+{
+"h": "New Orleans Saints",
+"a": "Arizona Cardinals",
+"kick": "2026-12-27T18:00Z",
+"hs": 41,
+"as": 16,
+"final": true,
+"neutral": false
+},
+{
+"h": "New York Jets",
+"a": "New England Patriots",
+"kick": "2026-12-27T18:00Z",
+"hs": 34,
+"as": 0,
+"final": true,
+"neutral": false
+},
+{
+"h": "Pittsburgh Steelers",
+"a": "Carolina Panthers",
+"kick": "2026-12-27T18:00Z",
+"hs": 6,
+"as": 16,
+"final": true,
+"neutral": false
+},
+{
+"h": "Baltimore Ravens",
+"a": "Cleveland Browns",
+"kick": "2026-12-27T18:00Z",
+"hs": 23,
+"as": 20,
+"final": true,
 "neutral": false
 },
 {
