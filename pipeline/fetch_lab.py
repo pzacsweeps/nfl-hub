@@ -96,6 +96,6 @@ out = {"season": SEASON, "week": max(w for v in teams.values() for w, _, _ in v)
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, "data", "lab.json"), "w"), separators=(",", ":"))
 print("lab: week", out["week"], "of", LAST, "| teams", len(teams), "| players", len(P), "| KB", os.path.getsize(os.path.join(ROOT, "data", "lab.json")) // 1024)
-try:                                                   # past seasons, only when somebody new has played
-    sys.path.insert(0, HERE); import fetch_career; fetch_career.main()
-except Exception as e: print("career not updated:", e)
+try:
+    sys.path.insert(0, HERE); import fetch_adv; fetch_adv.main()
+except Exception as e: print("advanced stats not updated:", type(e).__name__, e)
