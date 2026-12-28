@@ -8,7 +8,7 @@ git config user.name "nfl-hub-bot"
 git config user.email "actions@users.noreply.github.com"
 for i in 1 2 3 4; do
   "$@" || exit 1
-  git add -A index.html pipeline/
+  git add -A index.html pipeline/ data/
   if git diff --cached --quiet; then echo "No changes"; exit 0; fi
   git commit -q -m "$msg"
   if git push -q origin HEAD:main; then echo "pushed"; exit 0; fi
