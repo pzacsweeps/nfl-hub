@@ -848,7 +848,7 @@ table.tot tbody tr:hover td{background:none!important}
 
 <header class="top"><div class="wrap top-in">
   <div class="brand">
-    <h1 class="lgo"><img class="logo" src="assets/hublogo.svg" alt="NFL Hub"></h1><div class="status" id="status" hidden></div>
+    <h1 class="lgo"><a href="#schedule"><img class="logo" src="assets/hublogo.svg" alt="NFL Hub"></a></h1><div class="status" id="status" hidden></div>
   </div>
 </div></header>
 <div class="tabbar"><div class="wrap">
@@ -1053,7 +1053,11 @@ function show(v,fromHistory){
 }
 window.addEventListener("popstate",()=>show((location.hash||"").slice(1).split("?")[0]||"schedule",true));
 document.addEventListener("click",()=>{viewScroll[curView]=window.scrollY},true);
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);window.scrollTo({top:0})}));
+/* Head to Head in the menu: the last matchup, on its team comparison */
+function openView(v){show(v);if(v==="matchup")showSub("cmp");window.scrollTo({top:0})}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>openView(b.dataset.v)));
+/* the title: the whole schedule, at the next week */
+$(".lgo a").addEventListener("click",e=>{e.preventDefault();sch.mode="week";sch.week=NEXTWK;renderSchedule();openView("schedule")});
 
 /* ---------- header ---------- */
 $("#status").innerHTML=`<span class="chip">2026 season · through Week ${D.lastWeek}</span><span class="chip">injuries ${esc(D.injUpdatedShort)}</span>`;
@@ -1345,7 +1349,8 @@ function injInfo(raw){
 teamOptions($("#mu-a"));teamOptions($("#mu-b"));
 const mu={a:"Chicago Bears",b:"New England Patriots"};
 {const g=WEEKS[curWk()].games.find(g=>g.home===mu.a&&g.away===mu.b||g.home===mu.b&&g.away===mu.a);
- if(!g&&WEEKS[curWk()].games[0]){mu.a=WEEKS[curWk()].games[0].away;mu.b=WEEKS[curWk()].games[0].home}}
+ if(!g&&WEEKS[curWk()].games[0]){mu.a=WEEKS[curWk()].games[0].away;mu.b=WEEKS[curWk()].games[0].home}
+ const l=(store.get("nflhub.pair")||"").split("|");if(l[0]!==l[1]&&D.summary[l[0]]&&D.summary[l[1]])[mu.a,mu.b]=l}
 $("#mu-wk").innerHTML=`<option value="">Pick a game…</option>`+WEEKS[curWk()].games.map((g,i)=>`<option value="${i}">${ab(g.away)} @ ${ab(g.home)}</option>`).join("");$("#mu-wk-lab").textContent=`Week ${curWk()} matchups`;
 const DV=Object.fromEntries(D.dvpCols.map(c=>[c.key,c]));
 const POSKEY={QB:["qbpy","qbptd"],RB:["rbry","rbrecy"],WR:["wrry","wrrec"],TE:["tery","terec"],K:["pts","tot"]};
@@ -1370,6 +1375,7 @@ function keyPlayers(team){
   return out;
 }
 function renderMatchup(){
+  store.set("nflhub.pair",mu.a+"|"+mu.b);
   $("#mu-a").value=mu.a;$("#mu-b").value=mu.b;
   {const gs=WEEKS[curWk()]?.games||[],i=gs.findIndex(g=>(g.away===mu.a&&g.home===mu.b)||(g.away===mu.b&&g.home===mu.a));$("#mu-wk").value=i>=0?String(i):"";
    $("#mu-wks").innerHTML=PK.scroll(PK.pills(gs.map((g,j)=>[j,`<span class="wg-t">${logo(g.away)}<b>${ab(g.away)}</b><i>@</i><b>${ab(g.home)}</b>${logo(g.home)}</span><small>${g.done?`${g.as}–${g.hs} · final`:g.kick?kickFmt(g.kick):esc(g.date||"TBD")}</small>`]),i,"wg-pills"))}
@@ -2033,7 +2039,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button,[data-v]");if(!b)return;
   if(b.dataset.st){show("standings");const sb=document.querySelector(`#v-standings .seg button[data-m="${b.dataset.st}"]`);sb&&sb.click();return}
   if(b.dataset.s){show("matchup");showSub(b.dataset.s);window.scrollTo({top:0});return}
-  if(b.dataset.v){show(b.dataset.v);window.scrollTo({top:0})}
+  if(b.dataset.v)openView(b.dataset.v)
 });
 function renderCrumbs(){
   const wk=gameWk(mu.a,mu.b);
