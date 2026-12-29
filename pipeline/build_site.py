@@ -69,9 +69,9 @@ head = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="NFL 2026 schedule and results, injury report, matchup analyser, game and player prop checks, and player cards vs full opponent defence ranks. By PZAC Sweeps.">
+<meta name="description" content="NFL 2026 schedule and results, injury report, matchup analyser, game and player prop checks, and player cards vs full opponent defence ranks.">
 <meta property="og:title" content="NFL 2026 Hub">
-<meta property="og:description" content="Schedule, injuries, matchups, prop checks and player cards vs defence-vs-position ranks. By @PZACSweeps.">
+<meta property="og:description" content="Schedule, injuries, matchups, prop checks and player cards vs defence-vs-position ranks.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 """
 i = body.index("</style>") + len("</style>")
