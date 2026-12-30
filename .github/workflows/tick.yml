@@ -36,3 +36,13 @@ jobs:
         run: |
           git pull -q --rebase origin main || true
           pipeline/publish.sh "Injury update (${{ steps.check.outputs.slot }})" bash -c "python3 pipeline/build_data.py pipeline/data.json && python3 pipeline/fetch_injuries.py && python3 pipeline/build_site.py && python3 pipeline/auto.py mark ${{ steps.check.outputs.slot }}"
+      - name: Teams of the players (daily) and transfers (weekly), in season only
+        id: moves
+        if: always()
+        continue-on-error: true
+        run: |
+          git pull -q --rebase --autostash origin main || true
+          python3 pipeline/transfers.py nfl
+      - name: Build with the new rosters
+        if: always() && steps.moves.outputs.moved == 'true'
+        run: pipeline/publish.sh "Rosters and transfers" python3 pipeline/build_site.py

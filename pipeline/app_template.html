@@ -857,6 +857,7 @@ table.tot tbody tr:hover td{background:none!important}
     <button class="tab" role="tab" data-v="standings" id="tab-standings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/></svg><span>Standings</span></button>
     <button class="tab" role="tab" data-v="matchup" id="tab-matchup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4"/></svg><span>Head to Head</span></button>
     <button class="tab" role="tab" data-v="player" id="tab-player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Player Stats</span></button>
+    <button class="tab" role="tab" data-v="moves" id="tab-moves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15M14 4l4 4-4 4M21 16H6M10 12l-4 4 4 4"/></svg><span>Transfers</span></button>
     <button class="tab" role="tab" data-v="teams" id="tab-teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg><span>Stats Lab</span></button>
   </div>
 </div></div>
@@ -939,6 +940,7 @@ table.tot tbody tr:hover td{background:none!important}
 
 
   <!-- STATS LAB: TEAM STATS -->
+  <section class="view" id="v-moves" hidden><div id="tf-body"></div></section>
   <section class="view" id="v-teams" hidden>
     <div class="view-head"><div><div class="lab-tabs"><button data-v="teams" class="on">Team rankings</button><button data-v="team">Teams</button><button data-v="player">Player stats</button><button data-v="duel">Head to head</button></div><h2>Team Rankings</h2></div></div>
     <div class="panel" id="ts-league"></div>
@@ -1035,7 +1037,7 @@ const kickFmt=(k,withDay=true)=>{if(!k)return "";const d=new Date(k);if(isNaN(d)
   return withDay?`${d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})} · ${t}`:t};
 
 /* ---------- tabs ---------- */
-const VIEWS=["schedule","standings","matchup","player","teams","team","duel"],LAB=["teams","team","player","duel"];
+const VIEWS=["schedule","standings","matchup","player","moves","teams","team","duel"],LAB=["teams","team","player","duel"];
 /* Each tab switch is a step in the browser history, so Back / Forward move between tabs;
    every tab remembers its scroll position for when you come back to it. */
 const viewScroll={};let curView="schedule";
@@ -1047,7 +1049,7 @@ function show(v,fromHistory){
   if(!fromHistory&&location.hash!=="#"+v){try{history.pushState({v},"","#"+v)}catch(e){}}
   curView=v;store.set("nflhub.view",v);
   $("#tab-teams").setAttribute("aria-selected",LAB.includes(v));
-  if(v==="teams"&&typeof renderTeams==="function")renderTeams();
+  if(v==="teams"&&typeof renderTeams==="function")renderTeams();if(v==="moves"&&typeof renderMoves==="function")renderMoves();
   if(v==="player"&&!fromHistory)playerList();if(v==="duel")renderDuel();if(v==="team"){if(!fromHistory)tp.t=null;renderTeamPage()}
   if(fromHistory){const y=viewScroll[v]||0;requestAnimationFrame(()=>window.scrollTo({top:y}))}
 }
@@ -1358,7 +1360,7 @@ function playerAgg(p){const g=p.games,n=g.length,s=k=>g.reduce((a,x)=>a+(x[k]||0
   return{gp:n,pyds:s("pyds")/n,ptd:s("ptd")/n,int:s("int")/n,ryds:s("ryds")/n,ratt:s("ratt")/n,rec:s("rec")/n,tgt:s("tgt")/n,recyds:s("recyds")/n,td:(s("rtd")+s("rectd"))/n,tot:s("pyds")+s("ryds")+s("recyds"),cmp:s("cmp")/n,patt:s("patt")/n,rtd:s("rtd")/n,rectd:s("rectd")/n}}
 const DC_ROWS={};
 function keyPlayers(team){
-  const ps=D.players.filter(p=>p.team===team).map(p=>({p,a:playerAgg(p)}));
+  const ps=D.players.filter(p=>p.team===team&&!p.left).map(p=>({p,a:playerAgg(p)}));
   if(!DC_ROWS[team])try{depthChart(team)}catch(e){}
   const dc=DC_ROWS[team],out=[];
   for(const [pos,n] of [["QB",1],["RB",2],["WR",3],["TE",2]]){
@@ -1495,7 +1497,9 @@ function depthChart(T){
   const injOf=n=>{const x=TM[T].injuries.find(i=>sameName(i.player,n));return x?injInfo(x.status):null};
   const down=n=>{const i=injOf(n);return i&&(i.g==="out"||i.g==="ir")};
   // games a player missed (injury, inactive) don't count against him: averages use only the games he played
-  const ps=Object.entries(sn.players).map(([n,p])=>{const v=wks.map(w=>p.w[String(w)]||0),on=v.filter(x=>x>0);
+  // players who have left the team since are out of the chart; a newcomer without a game here yet goes to the end of his row
+  const gone=n=>{const q=PMAP[pidOf(n,T)];return !!q&&(q.left||q.team!==T)},here=Object.entries(sn.players).filter(([n])=>!gone(n));
+  const ps=here.map(([n,p])=>{const v=wks.map(w=>p.w[String(w)]||0),on=v.filter(x=>x>0);
     const all=Object.values(p.w),last=p.w[lastW]||0,a4=on.length?on.reduce((s,x)=>s+x,0)/on.length:0;
     return{n,pos:p.pos,v,g:on.length,a:a4,season:all.length?all.reduce((s,x)=>s+x,0)/all.length:0,last,
       rank:last?0.6*last+0.4*a4:0.4*a4}});   // the most recent game counts most
@@ -1503,7 +1507,7 @@ function depthChart(T){
   // QB: the healthy QB with the most starts (half the snaps or more) in the team's last 8 games; ties go to the
   // most recent starter. A backup who filled in for a few weeks gives way when the starter is healthy again.
   const w8=sn.weeks.slice(-8).map(String);
-  const qbs=Object.entries(sn.players).filter(([,q])=>q.pos==="QB").map(([n,q])=>{const st=w8.filter(w=>(q.w[w]||0)>=0.5);
+  const qbs=here.filter(([,q])=>q.pos==="QB").map(([n,q])=>{const st=w8.filter(w=>(q.w[w]||0)>=0.5);
       return{...(ps.find(x=>x.n===n)||{n,pos:"QB",v:wks.map(w=>q.w[String(w)]||0),g:0,a:0,last:q.w[lastW]||0}),starts:st.length,lastStart:st.length?+st[st.length-1]:0}})
     .filter(q=>q.starts).sort((x,y)=>y.starts-x.starts||y.lastStart-x.lastStart);
   const qb=qbs.find(p=>!down(p.n))||qbs[0];
@@ -1514,10 +1518,11 @@ function depthChart(T){
     let list=pool.filter(p=>p.last>=min||(p.a>=min&&!down(p.n)&&(p.last>0||p.g>=2)));
     // always show a full set (3 WR, 1 RB, 1 TE): top up with the next healthy players by snap share
     for(const p of pool)if(list.filter(x=>!down(x.n)).length<need&&!list.includes(p)&&!down(p.n))list.push(p);
+    for(const q of D.players)if(q.from&&!q.ps&&q.team===T&&q.pos===pos&&list.length<max&&!sn.players[q.name])list.push({n:q.name,pos,v:[],g:0,a:0,last:0,fresh:1});
     list=[...list.filter(p=>!down(p.n)),...list.filter(p=>down(p.n))].slice(0,max);   // anyone Out / on IR goes to the end
     rows.push([pos,list])}
   // kicker: whoever kicked most recently (healthy first), with season FG numbers
-  const ks=D.players.filter(p=>p.pos==="K"&&p.team===T).map(p=>({p,last:Math.max(0,...p.games.map(g=>g.wk))})).sort((a,b)=>b.last-a.last);
+  const ks=D.players.filter(p=>p.pos==="K"&&p.team===T&&!p.left).map(p=>({p,last:Math.max(0,...p.games.map(g=>g.wk))})).sort((a,b)=>b.last-a.last);
   const kk=ks.find(x=>!down(x.p.name))||ks[0];
   rows.push(["K",kk?[{k:kk.p}]:[]]);
   DC_ROWS[T]={rows,down};
@@ -1529,8 +1534,8 @@ function depthChart(T){
   const cell=p=>{if(!p)return `<td class="dc-e">–</td>`;if(p.k)return kcell(p.k);const i=injOf(p.n),pid=pidOf(p.n,T)||"";
     const nm=PMAP[pid]?`<a class="plink" data-p="${esc(pid)}">${esc(p.n)}</a>`:`<span>${esc(p.n)}</span>`;
     const pill=i&&["out","dbt","q","ir"].includes(i.g)?` <span class="st-pill st-${i.k}">${esc(i.pill)}</span>`:"";
-    const big=p.last?`<b>${Math.round(p.last*100)}%</b>`:`<b class="dnp">DNP</b>`;
-    return `<td>${nm}${pill}<span class="dc-sn">${big}${bars(p.v)}<em>avg ${Math.round(p.a*100)}%</em></span></td>`};
+    const big=p.fresh?`<b class="dnp">New</b>`:p.last?`<b>${Math.round(p.last*100)}%</b>`:`<b class="dnp">DNP</b>`;
+    return `<td>${nm}${pill}<span class="dc-sn">${big}${p.fresh?"":`${bars(p.v)}<em>avg ${Math.round(p.a*100)}%</em>`}</span></td>`};
   const hdr=["Starter","2nd","3rd","4th","5th"].slice(0,cols);
   return `<div class="panel"><div class="panel-h"><h3>${logo(T)}${tname(T,esc(T.split(" ").slice(-1)[0]))} depth chart</h3></div>
     <div class="scroll"><table class="dc"><thead><tr><th>Pos</th>${hdr.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
@@ -1611,7 +1616,7 @@ const PMAP=Object.fromEntries(D.players.map(p=>[PID(p),p]));
 const PICKN={QB:1,RB:2,WR:3,TE:2,K:1};
 function relevance(T){
   const sn=(D.snaps||{})[ab(T)],out={};
-  if(sn)for(const [n,q] of Object.entries(sn.players)){const pid=pidOf(n,T);if(!pid)continue;
+  if(sn)for(const [n,q] of Object.entries(sn.players)){const pid=pidOf(n,T);if(!pid||PMAP[pid].left||PMAP[pid].team!==T)continue;
     const on=sn.weeks.map(w=>q.w[String(w)]||0).filter(x=>x>0).slice(-4);
     if(q.pos!==(PMAP[pid]||{}).pos&&!(q.pos==="RB"&&(PMAP[pid]||{}).pos==="RB"))continue;   // a loose name match to someone at another position
     const v=(on.length?on.reduce((a,b)=>a+b,0)/on.length:0)+(q.w[String(sn.weeks[sn.weeks.length-1])]?0.15:0);
@@ -1754,15 +1759,17 @@ function leaders(){
     <div class="scroll ldw"><table class="ld"><thead><tr><th class="no">#</th><th class="t">Player</th><th class="k">${PST[k][1]}</th><th>GP</th>${C.map(c=>`<th>${pl.pos==="QB"||c!=="pyds"&&c!=="ptd"?PST[c][1]:"Pass "+PST[c][1]}</th>`).join("")}</tr></thead><tbody>${l.slice(0,pl.n).map((x,i)=>`<tr><td class="no">${q||pl.team?R[x.id]||"–":R[x.id]}</td><td class="t"><span class="ld-p">${logo(x.p.team)}<span><a class="pn" data-pp="${esc(x.id)}">${esc(x.p.name)}</a>${pinj(x.p)}<small>${tname(x.p.team,esc(nickT(x.p.team)))} · ${x.p.pos}</small></span></span></td><td class="k">${pfmt(k,x.v,per)}</td><td>${x.p.games.length}</td>${C.map(c=>`<td>${pfmt(c,pval2(c,x.p.games,pl.per),pl.per)}</td>`).join("")}</tr>`).join("")||`<tr><td class="t" colspan="${C.length+4}">No player found.</td></tr>`}</tbody></table></div>${l.length>pl.n?'<button class="btn" id="pl-more">Show more</button>':""}</div>`;
 }
 function playerPage(p){
-  const S=PSET[p.pos],gs=p.games,id=pid(p),last=[...gs].reverse(),T=TM[p.team],ng=T.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE"&&!g.res&&!(g.kick&&new Date(g.kick)<Date.now()-144e5));
+  const S=PSET[p.pos],gs=p.games,id=pid(p),last=[...gs].reverse(),T=TM[p.team],ng=p.left?null:T.schedule.find(g=>g.wk>D.lastWeek&&g.opp&&g.opp!=="BYE"&&!g.res&&!(g.kick&&new Date(g.kick)<Date.now()-144e5));
   const info=g=>{const tm=g.tm||p.team,x=(WEEKS[g.wk]?.games||[]).find(q=>q.home===tm||q.away===tm);if(!x)return{h:null};const h=x.home===tm,own=h?x.hs:x.as,opp=h?x.as:x.hs;return{h:x.neutral?null:h,own,opp,w:x.done?own>opp?"W":own<opp?"L":"T":""}};
   const I=new Map(gs.map(g=>[g,info(g)])),SP=[["Season",gs],["Home",gs.filter(g=>I.get(g).h===true)],["Away",gs.filter(g=>I.get(g).h===false)]].filter(x=>x[1].length);
   const cats=catsOf(p),main=(MAINSTAT[p.pos]||[p.pos==="P"?"pavg":"tkl"])[0],tl=S.s.map(k=>{const r=prank(k,p.pos,0)[id];return `<div><span>${PST[k][0]}</span><b>${pfmt(k,pval2(k,gs,0),0)}</b><i>${r&&r<=40&&k!=="int"?PK.ord(r):""}</i></div>`}).join("");
-  const byWk=Object.fromEntries(gs.map(g=>[g.wk,g])),C=S.c,firstWk=gs[0]?.wk||1;
-  const rows=[];for(let w=D.lastWeek;w>=1;w--){const g=byWk[w];if(!g){const x=w>firstWk&&T.schedule.find(q=>q.wk===w);if(x&&!(p.stints&&p.stints.length>1))rows.push(`<tr class="dnp"><td class="t">Wk ${w}</td><td class="t">${x.opp&&x.opp!=="BYE"?`<span class="ld-o"><i>${x.ha==="Away"?"@":"vs"}</i>${logo(x.opp)}${tname(x.opp,esc(nickT(x.opp)))}</span>`:"Bye"}</td><td></td><td class="t" colspan="${C.length}">${x.opp&&x.opp!=="BYE"?"Did not play":""}</td></tr>`);continue}
+  const byWk=Object.fromEntries(gs.map(g=>[g.wk,g])),C=S.c;
+  // the team he was with in a week without a game: the one he played for next, or, after his last game, the team now
+  const atWk=w=>{const n=gs.find(g=>g.wk>w);if(n)return n.tm||p.team;const k=q=>{const x=TM[q].schedule.find(y=>y.wk===w);return x&&(x.kick||x.date)||""};return p.left?(p.leftOn&&k(p.team)&&new Date(k(p.team))<=new Date(p.leftOn)?p.team:null):p.from&&p.since&&k(p.from)&&new Date(k(p.from))<=new Date(p.since)?p.from:p.team};
+  const rows=[];for(let w=D.lastWeek;w>=1;w--){const g=byWk[w];if(!g){const t=atWk(w),x=t&&TM[t].schedule.find(q=>q.wk===w),pl0=x&&x.opp&&x.opp!=="BYE";if(x)rows.push(`<tr class="dnp${pl0?" bxr":""}"${pl0?` data-w="${w}" data-a="${esc(t)}" data-h="${esc(x.opp)}"`:""}><td class="t">Wk ${w}</td><td class="t">${pl0?`<span class="ld-o"><i>${x.ha==="Away"?"@":"vs"}</i>${logo(x.opp)}${tname(x.opp,esc(nickT(x.opp)))}</span>`:"Bye"}</td><td>${pl0&&x.res?esc(x.res):""}</td><td class="t" colspan="${C.length}">${pl0?"DNP":""}</td></tr>`);continue}
     const i=I.get(g);rows.push(`<tr class="bxr" data-w="${w}" data-a="${esc(g.tm||p.team)}" data-h="${esc(g.opp)}" title="Box score"><td class="t">Wk ${w}</td><td class="t"><span class="ld-o"><i>${i.h===false?"@":"vs"}</i>${logo(g.opp)}${tname(g.opp,esc(nickT(g.opp)))}${g.tm&&g.tm!==p.team?` <small>for ${ab(g.tm)}</small>`:""}</span></td><td><span class="res-${i.w}">${i.w||""}</span> ${i.w?i.own+"-"+i.opp:""}</td>${C.map(k=>`<td class="${k===main?"k":""}">${pfmt(k,pval2(k,[g],0),0)}</td>`).join("")}</tr>`)}
   return `<div class="crumb"><button id="pl-back">‹ All players</button></div>
-    <div class="panel pl-h">${logo(p.team,"tl lg")}<div><b>${esc(p.name)}</b><span><a class="tml" data-t="${esc(p.team)}">${esc(p.team)}</a> · ${PSET[p.pos].l.replace(/s$/,"")}${pinj(p)}</span>${p.stints&&p.stints.length>1?`<span>Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(", ")}</span>`:""}</div>${ng?`<a class="pl-n" data-ng="${esc(p.team)}|${esc(ng.opp)}|${ng.wk}"><span>Next game, week ${ng.wk}</span><b>${ng.ha==="Away"?"@":"vs"} ${tname(ng.opp,esc(nickT(ng.opp)))}</b><i>${ng.kick?kickFmt(ng.kick):esc(ng.date||"")}</i></a>`:""}</div>
+    <div class="panel pl-h">${logo(p.team,"tl lg")}<div><b>${esc(p.name)}</b><span><a class="tml" data-t="${esc(p.team)}">${p.left?"Left "+esc(p.team):esc(p.team)}</a> · ${PSET[p.pos].l.replace(/s$/,"")}${p.ps?", practice squad":""}${pinj(p)}</span>${p.stints&&p.stints.length>1?`<span>Traded: ${p.stints.map(st=>`${ab(st.team)} wk ${st.from}${st.to!==st.from?"–"+st.to:""}`).join(", ")}</span>`:""}</div>${ng?`<a class="pl-n" data-ng="${esc(p.team)}|${esc(ng.opp)}|${ng.wk}"><span>Next game, week ${ng.wk}</span><b>${ng.ha==="Away"?"@":"vs"} ${tname(ng.opp,esc(nickT(ng.opp)))}</b><i>${ng.kick?kickFmt(ng.kick):esc(ng.date||"")}</i></a>`:""}</div>
     <div class="pl-k"><div><span>Games</span><b>${gs.length}</b><i></i></div>${tl}</div>
     <nav class="tm-nav">${cats.flatMap(k=>[[k,CATS[k][0]],["a"+k,k==="kick"?"By distance":CATS[k][0]+" advanced"]]).concat([["log","Game log"]]).map(([k,l])=>`<button data-j="${k}">${l}</button>`).join("")}</nav>
     ${cats.map(k=>{const [t,K,m]=CATS[k];return `<div class="panel" id="tm-${k}"><div class="panel-h"><h3>${t}</h3></div><div class="scroll ldw"><table class="ld"><thead><tr><th class="t">Average per game</th><th>GP</th>${K.map(c=>`<th class="${c===m?"k":""}">${PST[c][1].replace(/^(Rec|Rush) /,"")}</th>`).join("")}</tr></thead><tbody>${SP.map(([l,g])=>`<tr><td class="t">${l}</td><td>${g.length}</td>${K.map(c=>`<td class="${c===m?"k":""}">${pfmt(c,pval2(c,g,1),1)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
@@ -1820,7 +1827,7 @@ const ppRerender=()=>renderMPP();
 function openMPP(id){const p=PMAP[id];if(!p)return;mpp.team=p.team;mpp.id=id;if(curView!=="matchup")show("matchup");showSub("pprops");window.scrollTo({top:0})}
 function renderMPP(){
   const A=mu.a,B=mu.b;if(mpp.team!==A&&mpp.team!==B){mpp.team=A;mpp.id=null}
-  const T=mpp.team,O=T===A?B:A,rel=relevance(T),ps=D.players.filter(p=>p.team===T);
+  const T=mpp.team,O=T===A?B:A,rel=relevance(T),ps=D.players.filter(p=>p.team===T&&!p.left);
   const hurt=p=>{const i=TM[T].injuries.find(x=>sameName(x.player,p.name));const g=i&&injInfo(i.status).g;return g==="out"||g==="ir"?1:0};
   const ord=pos=>ps.filter(p=>p.pos===pos).sort((a,b)=>hurt(a)-hurt(b)||(rel[PID(b)]??-1)-(rel[PID(a)]??-1)||b.games.length-a.games.length);
   if(!PMAP[mpp.id]||PMAP[mpp.id].team!==T){const q=ord("QB")[0]||ps[0];mpp.id=q?PID(q):null}
@@ -1884,19 +1891,24 @@ const pget=id=>PMAP[id]||LMAP[id],pid=p=>p.lid||PID(p);
 const nkey=s=>s.normalize("NFD").toLowerCase().replace(/[^a-z ]/g,"").replace(/\b(jr|sr|ii|iii|iv|v)\b/g,"").replace(/\s+/g," ").trim();
 const DGRP={DL:"DL",LB:"LB",DB:"DB"};
 function needLab(fn){if(LAB_D)return fn();
-  (labBusy=labBusy||fetch("data/lab.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-    LAB_D=j;const names=j.names;
+  (labBusy=labBusy||Promise.all([fetch("data/lab.json").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("data/roster.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,ros])=>{
+    LAB_D=j;const names=j.names,RN={};if(ros&&ros.p.length>1500)for(const r of ros.p){(RN[nkey(r[1])]=RN[nkey(r[1])]||[]).push(r);const k="|"+nkey(r[1]).split(" ").pop()+"|"+r[3];(RN[k]=RN[k]||[]).push(r)}
     for(const id in j.players){const p=j.players[id],t=names[p.t],pos=DGRP[p.g]||(p.p==="P"?"P":null);p.pmap=null;
       if(!pos)continue;
       const games=p.w.filter(w=>pos==="P"?w[3].punt:w[3].def||w[3].fum).map(([wk,a,b,l])=>{const d=l.def||Array(13).fill(0),u=l.punt||Array(7).fill(0),g={wk,opp:names[b]};if(names[a]!==t)g.tm=names[a];
         return Object.assign(g,pos==="P"?{pn:u[0],pyd:u[1],pnet:u[2],plng:u[3],pin:u[4],ptb:u[5],pblk:u[6]}:{tkl:d[0]+d[1]+d[2],solo:d[0]+d[1],ast:d[2],tfl:d[3],dsk:d[4],qbh:d[5],dint:d[6],diy:d[7],pd:d[8],ff:d[9],fr:d[10],dtd:d[11]})});
       if(!games.length)continue;
-      const q={name:p.n,team:t,pos,games,lid:"L:"+id};LMAP[q.lid]=q;LPL.push(q)}
+      const q={name:p.n,team:t,pos,games,lid:"L:"+id};
+      if(ros&&ros.p.length>1500){const c=RN[nkey(p.n)]||[],h=c.find(r=>r[3]===t);if(h)q.ps=h[4];else if(c.length===1&&TM[c[0][3]]){games.forEach(g=>{if(!g.tm)g.tm=t});q.from=t;q.team=c[0][3];q.ps=c[0][4]}else if(!c.length&&!RN["|"+nkey(p.n).split(" ").pop()+"|"+t])q.left=1}LMAP[q.lid]=q;LPL.push(q)}
     const by={};D.players.forEach(p=>(by[nkey(p.name)]=by[nkey(p.name)]||[]).push(p));
     for(const id in j.players){const p=j.players[id];if(LMAP["L:"+id]){p.pmap="L:"+id;continue}
       const c=(by[nkey(p.n)]||[]).filter(q=>q.pos===p.p||p.p==="FB"||(by[nkey(p.n)]||[]).length===1);if(c.length===1)p.pmap=PID(c[0]);else{const s=c.find(q=>q.team===names[p.t]);if(s)p.pmap=PID(s)}if(p.pmap)GSID[p.pmap]=id}
   })).then(fn).catch(e=>{labBusy=null;console.error(e);const b=$("#tm-body");if(b&&curView==="team")b.innerHTML='<div class="empty">Could not load. Check your connection and try again.</div>'});
 }
+/* ---------- transfers ---------- */
+function renderMoves(){const by={},f=n=>nkey(n);D.players.forEach(p=>(by[f(p.name)]=by[f(p.name)]||[]).push(p));const N={};D.teams.forEach(t=>{N[ab(t.name)]=t.name});const full=k=>N[k]||N[{WSH:"WAS",WAS:"WSH",LAR:"LA",LA:"LAR",JAX:"JAC",JAC:"JAX"}[k]]||k;
+  PK.transfers($("#tf-body"),{url:"data/transfers.json",id:"x",row:"text",ps:1,teams:()=>D.teams.map(t=>[Object.keys(TFK).find(k=>full(k)===t.name)||ab(t.name),t.name]).sort((a,b)=>a[1].localeCompare(b[1])),crest:k=>TM[full(k)]?logo(full(k)):"",name:k=>TM[full(k)]?nickT(full(k)):k,tlink:(k,x)=>`<a class="tml" data-t="${esc(full(k))}">${x}</a>`,plink:n=>{const c=by[f(n)];return c&&c.length===1&&c[0].games.length?`<a class="pn" data-pp="${esc(PID(c[0]))}">${esc(n)}</a>`:""}})}
+const TFK=Object.fromEntries("ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LAC LAR LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WSH".split(" ").map(k=>[k,1]));
 const tp={t:null,per:1};
 const TSUM={};
 function tsum(t){if(TSUM[t])return TSUM[t];const j=LAB_D,F=j.tf,R=j.teams[t],z=()=>Object.fromEntries(F.map(k=>[k,0])),own=z(),opp=z();
@@ -2032,7 +2044,7 @@ function renderSide(){
   const msub=mg+SUBS.map(k=>kid(`data-s="${k}"`,SUBL[k],curView==="matchup"&&muSub.v===k)).join("")
     +"";
   side.innerHTML=`<div class="sd-brand">${$(".brand .logo").outerHTML}</div>
-    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("matchup","Head to Head",msub)}${labGrp()}</nav>`;
+    <nav>${it("schedule","Schedule")}${it("standings","Standings",stand)}${it("matchup","Head to Head",msub)}${it("moves","Transfers")}${labGrp()}</nav>`;
 }
 document.addEventListener("click",e=>{
   if(!e.target.closest("#side"))return;

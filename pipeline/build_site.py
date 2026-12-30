@@ -58,6 +58,25 @@ if os.path.exists(kp):
             if g["tm"] == P["team"]:
                 del g["tm"]
         dj["players"].append(P)
+# the team of every player now (data/roster.json, every morning): found by ESPN id, then by name, then by surname in the same team (nicknames)
+rp = os.path.join(ROOT, "data", "roster.json")
+if os.path.exists(rp):
+    import re, unicodedata
+    nk = lambda s: re.sub(r"\s+", " ", re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", re.sub(r"[^a-z ]", "", unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()))).strip()
+    RJ = json.load(open(rp)); R, gone = RJ["p"], RJ.get("left", {}); ids, by_id, by_nm = {}, {r[0]: r for r in R}, {}; names = {t["name"] for t in dj["teams"]}
+    for i, e in json.load(open(os.path.join(HERE, "espn_players.json"))).items(): ids.setdefault(nk(e["name"]), []).append(i)
+    for r in R: by_nm.setdefault(nk(r[1]), []).append(r)
+    for p in dj["players"] if len(R) > 1500 else []:
+        n = nk(p["name"]); c = [by_id[i] for i in ids.get(n, []) if i in by_id] + by_nm.get(n, []); c = [r for r in c if r[2] == p["pos"] or p["pos"] in ("K", "RB") and r[2] in ("PK", "FB", "K")] or c
+        r = next((r for r in c if r[3] == p["team"]), None) or next((r for r in R if r[3] == p["team"] and r[2] == p["pos"] and nk(r[1]).split()[-1] == n.split()[-1]), None) or (c[0] if len({r[0] for r in c}) == 1 and c[0][3] in names else None)
+        if not r:
+            p["left"] = 1; q = [gone[i] for i in ids.get(n, []) if i in gone]
+            if q: p["leftOn"] = q[0]
+        elif r[3] != p["team"]:
+            for g in p["games"]: g.setdefault("tm", p["team"])
+            p["from"] = p["team"]; p["team"] = r[3]; p["since"] = r[5]; print("moved:", p["name"], p["from"], "->", p["team"])
+        if r and r[4]: p["ps"] = 1
+    print("left:", ", ".join(p["name"] for p in dj["players"] if p.get("left")))
 sp = os.path.join(HERE, "snaps.json")
 dj["snaps"] = json.load(open(sp)) if os.path.exists(sp) else {}
 body = open(os.path.join(HERE, "app_template.html"), encoding="utf-8").read().replace("/*__DATA__*/null", json.dumps(dj, separators=(",", ":")))
