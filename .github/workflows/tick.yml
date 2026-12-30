@@ -4,6 +4,7 @@ name: Tick
 # reliable than GitHub's own schedule. pipeline/auto.py tick decides what is due (UK time):
 # results the morning after each game, Tuesday stats, Thursday 22:00 and Sunday morning injuries, and an injury pull before every kickoff.
 on:
+  schedule: [{cron: "4,19,34,49 * * * *"}]      # reserve, for when cron-job.org stops
   workflow_dispatch: {}
 
 permissions:
